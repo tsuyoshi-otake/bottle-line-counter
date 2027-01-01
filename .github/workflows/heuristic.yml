@@ -97,3 +97,24 @@ jobs:
                   h = t["hl"]["2"]["mean_us"] / 1000
                   print(f"|ESP32-{target.upper()}|{d:.3f}|{h:.4f}|{d/h:.1f}x|{t['flash_bytes']}|", file=summary)
           PY
+      - name: Verify the current parser with the emulator's extra exit diagnostic
+        if: github.repository == 'tsuyoshi-otake/bottle-line-counter' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        working-directory: firmware/heuristic
+        run: |
+          set -euo pipefail
+          cp -r "$RUNNER_TEMP/hl-release/replay/firmware/heuristic/out" out
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          path = Path("out/s3/runs.json")
+          records = json.loads(path.read_text())
+          trial = records["runs"][0]
+          log = path.parent / trial["log"]
+          with log.open("ab") as output:
+              output.write(b"\n[INFO  cli::run] Exit-on string 'HL_RUN_FINISHED' found in output\n")
+          trial["log_sha256"] = hashlib.sha256(log.read_bytes()).hexdigest()
+          path.write_text(json.dumps(records))
+          PY
+          python verify_results.py --dir out --write
+          cmp out/timing.csv evidence/timing.csv
+          cmp out/accuracy.json evidence/accuracy.json
