@@ -1,0 +1,14 @@
+/build/
+/sdkconfig
+/sdkconfig.old
+/main/dense4.bin
+/frames.bin
+/check
+/uart.txt
+/host.trace
+/comparison.json
+/preview-*.png
+*.mp4
+__pycache__/
+/work/
+/local-results/

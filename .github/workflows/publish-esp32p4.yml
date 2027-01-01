@@ -1,0 +1,62 @@
+name: Publish measured ESP32-P4 replay
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-esp32p4.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'tsuyoshi-otake/bottle-line-counter' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check release bytes, the embedded input and both measured flash hashes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view esp32p4-v0.1.0 >/dev/null 2>&1; then
+            echo "The release already exists. No assets were changed."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, zipfile
+          root = pathlib.Path("assets")
+          root.mkdir()
+          staged = {
+              "bottle-esp32p4-demo.mp4": ["c5331ee9ba02b2eb665e4df18925d933e65fd051"],
+              "esp32p4-replay-v0.1.0.zip": ["665c293f0e3121fba06c238c55a7ab9971f75f11","09944675f08bd85ff2384312eaac2d29fe8ad06a","8774dfb9400281df5f5f94f0a2236a996ed42e71","4b45c1d798d79ebd5c15ca71f7ac6b6b535f878c","71419a3d3504da352b9f798ca843f22a5cedf9f8"],
+          }
+          records = json.loads(pathlib.Path("data/manifest.json").read_text())["files"]
+          runs = json.loads(pathlib.Path("firmware/esp32p4/evidence/runs.json").read_text())
+          sums = []
+          for name, parts in staged.items():
+              file = next(r for r in records if r["path"] == "demo/" + name and r["release_tag"] == "esp32p4-v0.1.0")
+              payload = b"".join(subprocess.check_output(
+                  ["gh", "api", "-H", "Accept: application/vnd.github.raw+json",
+                   f"repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs/{oid}"]) for oid in parts)
+              digest = hashlib.sha256(payload).hexdigest()
+              if len(payload) != file["bytes"] or digest != file["sha256"]:
+                  raise SystemExit(f"Manifest mismatch for {name}")
+              (root / name).write_bytes(payload)
+              sums.append(f"{digest}  {name}\n")
+              print(name, len(payload), digest)
+              if name.endswith(".zip"):
+                  with zipfile.ZipFile(root/name) as z:
+                      assert z.testzip() is None
+                      image = z.read("replay-2.bin")
+                  assert len(image) == 33554432 and image[-4:] == (2).to_bytes(4, "little")
+                  assert hashlib.sha256(image[0x100000:0x100000+16+104*512*192*3]).hexdigest() == runs["source_tensor_sha256"]
+                  for trial in runs["runs"]:
+                      variant = image[:-4] + trial["workers"].to_bytes(4, "little")
+                      assert hashlib.sha256(variant).hexdigest() == trial["image_sha256"]
+          (root / "SHA256SUMS").write_text("".join(sorted(sums)))
+          PY
+          cp LICENSE VIDEO_CREDITS.md THIRD_PARTY_LICENSES.md assets/
+          gh release create esp32p4-v0.1.0 --target "$GITHUB_SHA" --latest=false --title "ESP32-P4 v0.1.0 · Bottle Line Counter" --notes-file docs/release-esp32p4-v0.1.0.md assets/*

@@ -1,6 +1,10 @@
 # テスト、評価、デモの再生成
 
-[READMEへ](../README.md) · [学習手順](training.md) · [ESP32-P4への移植試算](esp32-p4.md)
+[READMEへ](../README.md) · [学習手順](training.md) · [ESP32-P4の実行と測定](../firmware/esp32p4/) · [計算量](esp32-p4.md)
+
+## ESP32-P4の実行ログを検証する
+
+次のテスト環境で `python firmware/esp32p4/verify.py` を実行します。公開済みの4回のログから416枚分の時間、検出枠、通過イベントを再集計して保存済みのCSVとJSONに照合します。エミュレーター自体を実行し直す手順は[再測定する](../firmware/esp32p4/README.md#再測定する)を参照してください。
 
 ## テスト
 

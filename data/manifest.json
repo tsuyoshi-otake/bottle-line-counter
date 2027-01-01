@@ -903,6 +903,53 @@
       "bytes": 530,
       "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
       "modifications": "Real inference overlay, frame extraction, crops, distance markers and summary labels or corresponding numerical observations."
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "CC-BY-3.0",
+      "author": "Work With Sounds / La Fonderie",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "path": "demo/bottle-esp32p4-demo.mp4",
+      "kind": "video_demo",
+      "sha256": "5afdd7b22beaf7adf0e292d1c1dd2531284b285c94a43251b1a947ef51e5b094",
+      "bytes": 3779931,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "modifications": "ESP Emulator dual-worker UART output, sampled images held on original timeline, resized and annotated. Silent H.264 at 1080x1350.",
+      "release_tag": "esp32p4-v0.1.0",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.1.0/bottle-esp32p4-demo.mp4"
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "Multiple, see licenses/ in the ZIP",
+      "author": "Tsuyoshi Otake (code and model), Work With Sounds / La Fonderie (frames), ESP-IDF and linked library authors",
+      "license_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/esp32p4-v0.1.0/THIRD_PARTY_LICENSES.md",
+      "acquired_date": "2027-01-01",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications",
+        "Retain project and component notices and see licenses/ in the ZIP"
+      ],
+      "path": "demo/esp32p4-replay-v0.1.0.zip",
+      "kind": "firmware_replay_archive",
+      "sha256": "5f17aee7b8acd2f531bc6db3e05babb1d40056791c18ab2dac572e83abfdbc1f",
+      "bytes": 24215193,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "modifications": "Dual-worker ESP32-P4 flash image, including model and 104 cropped and resized RGB frames, plus license notices.",
+      "release_tag": "esp32p4-v0.1.0",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.1.0/esp32p4-replay-v0.1.0.zip",
+      "frame_license": "CC-BY-3.0",
+      "frame_license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "model_license": "MIT",
+      "flash_image_sha256": "43effb5483d161bb38496514eb74fc05edae6c3a95c3e5d563572d38abe447a8",
+      "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
+      "rgb_sha256": "313b1bad7b1d8254fbd19329f74b148ecb35dec8934b3490833fe3e4f16d6657"
     }
   ]
 }
