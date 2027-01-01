@@ -2,7 +2,7 @@
 
 **4,422バイトのCNNで、製造ラインを流れる透明なボトルを検出します。** ボトルをIDで追跡し、検出枠の中心が黄色い計測線を右から左へ通過したときに1本だけ加算します。モデルと素材を用意すれば、GPUもインターネット接続も不要です。
 
-[スマホで縦動画を見る](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb-mobile.mp4) · [原映像との比較動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb.mp4) · [学習済みモデル](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/v0.3.0) · [ESP32-P4版](firmware/esp32p4/) · [P4の実行動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.1.0/bottle-esp32p4-demo.mp4)
+[スマホで縦動画を見る](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb-mobile.mp4) · [原映像との比較動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb.mp4) · [学習済みモデル](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/v0.3.0) · [ESP32-P4版](firmware/esp32p4/) · [P4の実行動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.2.0/bottle-esp32p4-demo.mp4)
 
 [![左が工場の原映像、右がAIによる追跡結果。10.20秒で累計2本](docs/images/demo.jpg)](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb.mp4)
 
@@ -52,19 +52,19 @@
 
 ## ESP32-P4で動かす
 
-**Espressif公式のESP Emulatorで、ESP32-P4用のC版がボトル4本を検出・追跡し、4本とも正しく数えました。** 1コアと2コアで各2回実行し、通過したID、推定時刻、加算したフレームが毎回一致しました。各回で重複・漏れ・その他の誤計数は0件です。
+**ESP32-P4版を高速化し、2コアでの処理速度が仮想時間換算で11.48 FPSから25.31 FPSに向上しました。** 4,422バイトのモデルを維持し、旧版と全104枚・441件の検出候補と通過4件が出力精度で一致しました。 1コアと2コアで各2回実行し、通過したID、推定時刻、加算したフレームが毎回一致しました。各回で重複・漏れ・その他の誤計数は0件です。
 
-[実行イメージとデモ動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/esp32p4-v0.1.0) · [Cソース・ビルドと再測定手順](firmware/esp32p4/) · [全416枚分の測定値](firmware/esp32p4/evidence/samples.csv) · [計算量と15 FPSに向けた課題](docs/esp32-p4.md)
+[実行イメージとデモ動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/esp32p4-v0.2.0) · [Cソース・ビルドと再測定手順](firmware/esp32p4/) · [4回・計416枚分の測定値](firmware/esp32p4/evidence/samples.csv) · [計算量と高速化の仕組み](docs/esp32-p4.md)
 
 ### ビルドせずに試す
 
 [ESP Emulator v1.7.0](https://github.com/espressif/esp-emulator/releases/tag/v1.7.0) の `esp-emu` をPATHに入れ、Linuxの空の作業ディレクトリで実行します。[Linux x86-64での導入手順](firmware/esp32p4/README.md#準備)もあります。ZIPはエミュレーター専用です。
 
 ```bash
-base=https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.1.0
-curl -fL "$base/esp32p4-replay-v0.1.0.zip" -o esp32p4-replay-v0.1.0.zip
-echo '5f17aee7b8acd2f531bc6db3e05babb1d40056791c18ab2dac572e83abfdbc1f  esp32p4-replay-v0.1.0.zip' | sha256sum -c -
-unzip -q esp32p4-replay-v0.1.0.zip -d p4-replay
+base=https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.2.0
+curl -fL "$base/esp32p4-replay-v0.2.0.zip" -o esp32p4-replay-v0.2.0.zip
+echo '2c0b3cd9c6b36daf0ad723d7100c38aae650b99d8fe209ecaccc0d0b747fa2c7  esp32p4-replay-v0.2.0.zip' | sha256sum -c -
+unzip -q esp32p4-replay-v0.2.0.zip -d p4-replay
 cd p4-replay
 esp-emu --chip esp32p4 --firmware replay-2.bin --psram-size 32M \
   --timeout 3600s --exit-on P4_RUN_FINISHED --fail-text 'Rebooting...'
@@ -74,19 +74,20 @@ esp-emu --chip esp32p4 --firmware replay-2.bin --psram-size 32M \
 
 ### エミュレーターでの測定結果
 
-測定対象はESP32-P4の400 MHz設定、PSRAM 32 MiB、Dense4の重みをFP32に展開したC実装です。512×192、バッチ1で、各条件104枚×2回。両条件ともP4の2コアを起動し、CNNの処理に使うコア数だけを切り替えました。
+ESP Emulator 1.7.0、400 MHz設定、PSRAM 32 MiB、Dense4の重みをFP32に展開したC実装で測りました。入力512×192、バッチ1。1→2→2→1コアの順に毎回起動し直し、104枚ずつ処理しました。1コアと2コアは、推論に使うコア数です。
 
-| 指標 | 1コアで推論 | 2コアで推論 |
-|---|---:|---:|
-| 推論の平均時間（仮想時間） | 160.09 ms | 83.15 ms |
-| 画像読込から追跡・計数までの平均（仮想時間） | 164.01 ms | 87.07 ms |
-| 同区間の処理速度（仮想時間換算） | 6.10 FPS | 11.48 FPS |
-| PC上で104枚を処理した平均経過時間（起動・ログ・終了込み） | 116.37秒 | 114.57秒 |
-| PC上での実行速度 | 0.89 FPS | 0.91 FPS |
+| 仮想時間の平均 | 旧版・2コア | 新版・1コア | 新版・2コア |
+|---|---:|---:|---:|
+| 推論 | 83.15 ms | 78.33 ms | **39.44 ms** |
+| 画像読込から追跡・計数まで | 87.07 ms | 78.40 ms | **39.50 ms** |
+| 同区間の処理速度 | 11.48 FPS | 12.76 FPS | **25.31 FPS** |
+| 通過一致 | 4/4本 | 4/4本 | 4/4本 |
 
-仮想時間では2コアで**推論が1.93倍、画像読込から計数までが1.88倍**になりました。目標の15 FPSには1枚66.67 ms以内が必要です。現状は約20.40 ms超過しています。PC上の実行時間は両条件でほぼ同じです。**実機の速度・消費電力・カメラ入力は未測定です。**
+[旧版の測定](firmware/esp32p4/evidence/v0.1.0/summary.json)と比べ、2コアで読込から計数までの時間が54.6%短縮し、処理速度は**2.20倍**になりました。畳み込みでは隣り合う画素をまとめて計算し、入力変換も両コアで分担します。RGB画像のコピーを省き、後段の特徴マップには入力の計算領域を再利用しました。
 
-原映像をPCで5フレームおきに切り出し、RGB画像104枚をフラッシュに収めました。位置や正解を入力せず、検出から計数までをP4用コードで実行しています。動画は実行ログを原映像の時間軸に合わせたもので、毎秒5枚は入力の抽出頻度です。同じ録画を繰り返しているため、評価対象は4本です。
+ホストPC上の経過時間は起動・UART出力・終了を含め、新版の2コアで104枚あたり平均76.69秒（1.36 FPS）です。**実機の速度・消費電力・カメラ入力は未検証です。** 32 MiBの仮想フラッシュ用に実験的な32ビットマッピングを有効にしているため、ZIPはエミュレーター専用です。
+
+[新しいデモ動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.2.0/bottle-esp32p4-demo.mp4)は、元映像から毎秒5枚を抽出し、実際の追跡ID、計数済みの色、通過時刻と処理時間を重ねて元の時間軸で表示します。PCで切り出した画像をフラッシュに収め、検出から計数までをP4用コードで実行します。入力に正解や検出枠は含みません。同じ動画を繰り返しているため、評価対象は4本です。
 
 ## 使い方
 

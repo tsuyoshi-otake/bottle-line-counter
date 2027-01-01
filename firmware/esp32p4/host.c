@@ -7,6 +7,7 @@ void parallel_channels(ChannelWork work) {
     work(0);
     work(1);
 }
+void parallel_pixels(ChannelWork work) { parallel_channels(work); }
 int main(void) {
     FILE *file = fopen("frames.bin", "rb"), *weights = fopen("main/dense4.bin", "rb");
     uint32_t header[4];
@@ -26,6 +27,7 @@ int main(void) {
                    boxes[j].score);
         puts("");
         track(boxes, n, i * header[2], i * header[2] / (float)header[3]);
+        print_tracks(i * header[2], n);
         print_events();
     }
     printf("END count=%u\n", counted());

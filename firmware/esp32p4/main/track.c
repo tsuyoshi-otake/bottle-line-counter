@@ -15,6 +15,16 @@ typedef struct {
 } Track;
 static Track tracks[64];
 static unsigned next_id, total;
+static Track *assigned[MAX_DET];
+// Export the association in FRAME order after timing. Unmatched candidates use ID zero.
+void print_tracks(int frame, int n) {
+    printf("TRACK %d %d", frame, n);
+    for (int i = 0; i < n; ++i) {
+        const Track *t = assigned[i];
+        printf(" %d,%d", t ? t->id : 0, t && t->done);
+    }
+    printf("\n");
+}
 typedef struct {
     int id, frame;
     long at, confirmed, y;
@@ -89,7 +99,8 @@ static void observe(Track *t, Box b, int frame, float now) {
 }
 
 void track(const Box *boxes, int n, int frame, float now) {
-    bool used[MAX_DET] = {0};
+    for (int j = 0; j < n; ++j)
+        assigned[j] = NULL;
     for (int i = 0; i < 64; i++) {
         if (now - tracks[i].seen > .80001f)
             tracks[i].id = 0;
@@ -104,7 +115,7 @@ void track(const Box *boxes, int n, int frame, float now) {
                 if (!t->id || t->updated || (pass && t->hits < 2))
                     continue;
                 for (int j = 0; j < n; j++) {
-                    if (used[j] || ((boxes[j].score < .35f) != pass))
+                    if (assigned[j] || ((boxes[j].score < .35f) != pass))
                         continue;
                     float c = cost(t, boxes[j], now, pass);
                     if (c < best) {
@@ -117,16 +128,17 @@ void track(const Box *boxes, int n, int frame, float now) {
             if (ti < 0)
                 break;
             observe(&tracks[ti], boxes[di], frame, now);
-            used[di] = true;
+            assigned[di] = &tracks[ti];
         }
     }
     for (int j = 0; j < n; j++)
-        if (!used[j] && boxes[j].score >= .35f) {
+        if (!assigned[j] && boxes[j].score >= .35f) {
             int i = 0;
             while (i < 64 && tracks[i].id)
                 i++;
             if (i == 64)
                 abort();
+            assigned[j] = &tracks[i];
             tracks[i] = (Track){.id = ++next_id, .hits = 1, .last = boxes[j], .seen = now};
         }
 }

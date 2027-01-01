@@ -950,6 +950,55 @@
       "flash_image_sha256": "43effb5483d161bb38496514eb74fc05edae6c3a95c3e5d563572d38abe447a8",
       "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
       "rgb_sha256": "313b1bad7b1d8254fbd19329f74b148ecb35dec8934b3490833fe3e4f16d6657"
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "CC-BY-3.0",
+      "author": "Work With Sounds / La Fonderie",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "path": "demo/esp32p4-v0.2.0/bottle-esp32p4-demo.mp4",
+      "kind": "video_demo",
+      "sha256": "753850540758d0c6c6d7eafb7a6c29b7dda4ec54284344e5954d6d5c36a6c3f4",
+      "bytes": 4029499,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "modifications": "Re-rendered from ESP Emulator v0.2.0 firmware UART with track IDs, completion flags, line crossing times and a speed comparison with the v0.1.0 release. Sampled, cropped, annotated. Silent H.264, 1080x1440.",
+      "release_tag": "esp32p4-v0.2.0",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.2.0/bottle-esp32p4-demo.mp4",
+      "uart_sha256": "f803a43ba5086f5296801cb817af8c1e222d17d03a390860d15216a2989ab2ee",
+      "baseline_sha256": "b80e912b64427c9fdf7e356e94c920a8facd7c8ac7ca29adbde3c2970457b058"
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "Multiple, see licenses/ in the ZIP",
+      "author": "Tsuyoshi Otake (code and model), Work With Sounds / La Fonderie (frames), ESP-IDF and linked library authors",
+      "license_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/esp32p4-v0.2.0/THIRD_PARTY_LICENSES.md",
+      "acquired_date": "2027-01-01",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications",
+        "Retain project and component notices and see licenses/ in the ZIP"
+      ],
+      "path": "demo/esp32p4-v0.2.0/esp32p4-replay-v0.2.0.zip",
+      "kind": "firmware_replay_archive",
+      "sha256": "2c0b3cd9c6b36daf0ad723d7100c38aae650b99d8fe209ecaccc0d0b747fa2c7",
+      "bytes": 24222666,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "modifications": "Dual-worker ESP32-P4 flash image, including model and 104 cropped and resized RGB frames, plus license notices.",
+      "release_tag": "esp32p4-v0.2.0",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.2.0/esp32p4-replay-v0.2.0.zip",
+      "frame_license": "CC-BY-3.0",
+      "frame_license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "model_license": "MIT",
+      "flash_image_sha256": "6a43961c12837a4d1ee9617db16eff7b5132f75d9df04099b6a7d4ba200a25c7",
+      "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
+      "rgb_sha256": "313b1bad7b1d8254fbd19329f74b148ecb35dec8934b3490833fe3e4f16d6657"
     }
   ]
 }

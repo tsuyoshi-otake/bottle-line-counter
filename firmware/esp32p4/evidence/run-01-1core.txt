@@ -12,12 +12,12 @@ ESP-ROM:esp32p4-eco5-20250430
 Build:Apr 30 2025
 rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
 SPI mode:DIO, clock div:1
-load:0x4ffb60d0,len:0x13cc
-load:0x4ffab2c0,len:0xf68
-load:0x4ffadfc0,len:0x36b4
+load:0x4ffb60d0,len:0x1400
+load:0x4ffab2c0,len:0x1038
+load:0x4ffadfc0,len:0x3780
 entry 0x4ffab2ca
 I (6) boot: ESP-IDF v6.1.1 2nd stage bootloader
-I (6) boot: compile time Jan  1 2027 22:43:37
+I (6) boot: compile time Jan  1 2027 23:08:24
 I (6) boot: chip revision: v3.1
 I (6) boot.esp32p4: SPI Speed      : 80MHz
 I (6) boot.esp32p4: SPI Mode       : DIO
@@ -28,272 +28,378 @@ I (6) boot:  0              nvs        WiFi data 01 02 00009000 00006000
 I (6) boot:  1         phy_init          RF data 01 01 0000f000 00001000
 I (6) boot:  2          factory      factory app 00 00 00010000 000f0000
 I (6) boot:  3           frames     Unknown data 01 40 00100000 01f00000
-I (6) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=09398h ( 37784) map
-I (9) esp_image: segment 1: paddr=000193c0 vaddr=30100000 size=00224h (   548) load
-I (9) esp_image: segment 2: paddr=000195ec vaddr=30100230 size=00048h (    72) load
-I (9) esp_image: segment 3: paddr=0001963c vaddr=4ff20000 size=069dch ( 27100) load
-I (11) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=14c40h ( 85056) map
-I (16) esp_image: segment 5: paddr=00034c68 vaddr=4ff269dc size=06e08h ( 28168) load
-I (19) esp_image: segment 6: paddr=0003ba78 vaddr=4ff2d800 size=028a8h ( 10408) load
+I (7) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=09b60h ( 39776) map
+I (9) esp_image: segment 1: paddr=00019b88 vaddr=30100000 size=00224h (   548) load
+I (9) esp_image: segment 2: paddr=00019db4 vaddr=30100230 size=00048h (    72) load
+I (9) esp_image: segment 3: paddr=00019e04 vaddr=4ff20000 size=06214h ( 25108) load
+I (11) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=17858h ( 96344) map
+I (17) esp_image: segment 5: paddr=00037880 vaddr=4ff26214 size=075d0h ( 30160) load
+I (19) esp_image: segment 6: paddr=0003ee58 vaddr=4ff2d800 size=028a8h ( 10408) load
 I (22) boot: Loaded app from partition at offset 0x10000
-W (22) pmu_pvt: blk_version is less than 2, pvt auto dbias init not supported in efuse.
-I (23) hex_psram: vendor id    : 0x0d (AP)
-I (23) hex_psram: Latency      : 0x01 (Fixed)
-I (23) hex_psram: DriveStr.    : 0x00 (25 Ohm)
-I (23) hex_psram: dev id       : 0x01 (generation 2)
-I (23) hex_psram: density      : 0x07 (256 Mbit)
-I (23) hex_psram: good-die     : 0x06 (Pass)
-I (23) hex_psram: SRF          : 0x00 (Slow Refresh)
-I (23) hex_psram: BurstType    : 0x00 ( Wrap)
-I (23) hex_psram: BurstLen     : 0x03 (2048 Byte)
-I (23) hex_psram: BitMode      : 0x01 (X16 Mode)
-I (23) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
-I (23) hex_psram: DriveStrength: 0x00 (1/1)
-I (23) MSPI Timing: Enter psram timing tuning
-I (98) esp_psram: Found 32MB PSRAM device
-I (98) esp_psram: Speed: 200MHz
-I (98) hex_psram: psram CS IO is dedicated
-I (98) cpu_start: Multicore app
-I (106) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+W (23) pmu_pvt: blk_version is less than 2, pvt auto dbias init not supported in efuse.
+I (24) hex_psram: vendor id    : 0x0d (AP)
+I (24) hex_psram: Latency      : 0x01 (Fixed)
+I (24) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+I (24) hex_psram: dev id       : 0x01 (generation 2)
+I (24) hex_psram: density      : 0x07 (256 Mbit)
+I (24) hex_psram: good-die     : 0x06 (Pass)
+I (24) hex_psram: SRF          : 0x00 (Slow Refresh)
+I (24) hex_psram: BurstType    : 0x00 ( Wrap)
+I (24) hex_psram: BurstLen     : 0x03 (2048 Byte)
+I (24) hex_psram: BitMode      : 0x01 (X16 Mode)
+I (24) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+I (24) hex_psram: DriveStrength: 0x00 (1/1)
+I (24) MSPI Timing: Enter psram timing tuning
+I (99) esp_psram: Found 32MB PSRAM device
+I (99) esp_psram: Speed: 200MHz
+I (99) hex_psram: psram CS IO is dedicated
+I (99) cpu_start: Multicore app
+I (107) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
 I (107) cpu_start: Pro cpu start user code
 I (107) cpu_start: cpu freq: 400000000 Hz
 I (107) app_init: Application information:
 I (107) app_init: Project name:     bottle_p4
-I (107) app_init: App version:      v0.3.0-1-g469e2bd
-I (107) app_init: Compile time:     Jan  1 2027 22:43:35
-I (107) app_init: ELF file SHA256:  d74bcd107...
+I (107) app_init: App version:      esp32p4-v0.1.0-1-g77dd394-dirty
+I (107) app_init: Compile time:     Jan  1 2027 23:08:29
+I (107) app_init: ELF file SHA256:  66f4e11eb...
 I (107) app_init: ESP-IDF:          v6.1.1
 I (107) efuse_init: Min chip rev:     v3.1
 I (107) efuse_init: Max chip rev:     v3.99 
 I (107) efuse_init: Chip rev:         v3.1
 I (107) heap_init: Initializing. RAM available for dynamic allocation:
-I (107) heap_init: At 4FF41840 len 00079780 (485 KiB): RETENT_RAM
+I (107) heap_init: At 4FF41CD0 len 000792F0 (484 KiB): RETENT_RAM
 I (107) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
 I (107) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
 I (107) heap_init: At 30100278 len 00001D88 (7 KiB): SPM
 I (107) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
-I (107) spi_flash: detected chip: gd
-I (107) spi_flash: flash io: dio
-I (107) sleep_gpio: Configure to isolate all GPIO pins in sleep state
-I (107) sleep_gpio: Enable automatic switching of GPIO sleep configuration
-I (107) sleep_clock: System sleep clock ICG setting initialization
+I (108) spi_flash: detected chip: gd
+I (108) spi_flash: flash io: dio
+I (108) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (108) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (108) sleep_clock: System sleep clock ICG setting initialization
 I (108) main_task: Started on CPU0
 I (108) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
 I (108) main_task: Calling app_main()
 DENSE4 chip=esp32p4 cores=2 primary=0 model_bytes=4422 input=512x192 frames=104 stride=5 source_fps=25 workers=1
 FRAME 0 6 15403,5936,1650,5309,8251 13964,5937,1630,5209,8097 12525,5939,1596,5203,8090 16841,5941,1598,5328,6740 17963,5940,935,4087,1415 9063,4201,850,2040,1103
-TIME frame=0 read_us=3904 infer_us=160096 track_us=4 cpu0_infer_cycles=64038286
+TRACK 0 6 1,0 2,0 3,0 4,0 0,0 0,0
+TIME frame=0 read_us=45 infer_us=78341 track_us=4 cpu0_infer_cycles=31336217
 FRAME 5 6 15403,5936,1651,5317,8254 13964,5937,1630,5209,8118 12525,5939,1593,5199,8059 16841,5940,1599,5316,6779 17962,5940,937,4094,1433 9063,4201,850,2038,1099
-TIME frame=5 read_us=3902 infer_us=160096 track_us=28 cpu0_infer_cycles=64038132
+TRACK 5 6 1,0 2,0 3,0 4,0 0,0 0,0
+TIME frame=5 read_us=46 infer_us=78341 track_us=29 cpu0_infer_cycles=31336335
 FRAME 10 7 15403,5936,1653,5325,8281 13964,5937,1625,5195,8097 12526,5940,1584,5193,7966 16842,5941,1594,5295,6815 13375,5913,1218,5453,1625 17961,5940,937,4085,1461 9064,4201,858,2031,1149
-TIME frame=10 read_us=3905 infer_us=160096 track_us=29 cpu0_infer_cycles=64038623
+TRACK 10 7 1,0 2,0 3,0 4,0 0,0 0,0 0,0
+TIME frame=10 read_us=46 infer_us=78342 track_us=29 cpu0_infer_cycles=31336683
 FRAME 15 7 15403,5936,1653,5315,8291 13964,5937,1623,5185,8090 12526,5940,1579,5179,7942 16842,5940,1601,5318,6882 13375,5913,1221,5454,1669 17960,5940,941,4107,1469 9064,4202,876,2053,1244
-TIME frame=15 read_us=3902 infer_us=160097 track_us=28 cpu0_infer_cycles=64038574
+TRACK 15 7 1,0 2,0 3,0 4,0 0,0 0,0 0,0
+TIME frame=15 read_us=45 infer_us=78343 track_us=29 cpu0_infer_cycles=31336777
 FRAME 20 6 15403,5936,1649,5287,8245 13964,5937,1627,5200,8151 12526,5940,1576,5167,7908 16842,5940,1597,5304,6813 17961,5940,939,4096,1468 9064,4202,875,2050,1243
-TIME frame=20 read_us=3902 infer_us=160096 track_us=28 cpu0_infer_cycles=64038192
+TRACK 20 6 1,0 2,0 3,0 4,0 0,0 0,0
+TIME frame=20 read_us=45 infer_us=78342 track_us=28 cpu0_infer_cycles=31336395
 FRAME 25 6 15403,5936,1651,5304,8293 13964,5937,1624,5198,8121 12526,5940,1574,5173,7876 16842,5940,1602,5313,6902 17960,5940,941,4124,1451 9064,4201,871,2047,1221
-TIME frame=25 read_us=3905 infer_us=160096 track_us=28 cpu0_infer_cycles=64038335
+TRACK 25 6 1,0 2,0 3,0 4,0 0,0 0,0
+TIME frame=25 read_us=46 infer_us=78339 track_us=29 cpu0_infer_cycles=31335500
 FRAME 30 6 15403,5936,1653,5308,8280 13964,5937,1624,5201,8116 12526,5940,1575,5186,7868 16842,5940,1599,5301,6874 17959,5940,942,4120,1484 9064,4201,870,2044,1218
-TIME frame=30 read_us=3903 infer_us=160095 track_us=29 cpu0_infer_cycles=64038192
+TRACK 30 6 1,0 2,0 3,0 4,0 0,0 0,0
+TIME frame=30 read_us=46 infer_us=78341 track_us=28 cpu0_infer_cycles=31336395
 FRAME 35 6 15403,5936,1656,5318,8315 13964,5937,1626,5211,8103 12526,5940,1577,5224,7839 16842,5940,1600,5303,6840 17958,5940,943,4125,1480 9065,4202,889,2011,1403
-TIME frame=35 read_us=3905 infer_us=160095 track_us=29 cpu0_infer_cycles=64038334
+TRACK 35 6 1,0 2,0 3,0 4,0 0,0 0,0
+TIME frame=35 read_us=46 infer_us=78341 track_us=28 cpu0_infer_cycles=31336394
 FRAME 40 6 15403,5936,1648,5285,8310 13964,5937,1622,5196,8125 12526,5940,1573,5146,7902 16842,5940,1596,5270,6885 17960,5940,939,4091,1500 9070,4203,822,1552,1291
-TIME frame=40 read_us=3903 infer_us=160095 track_us=29 cpu0_infer_cycles=64038225
+TRACK 40 6 1,0 2,0 3,0 4,0 0,0 0,0
+TIME frame=40 read_us=45 infer_us=78341 track_us=29 cpu0_infer_cycles=31336428
 FRAME 45 5 15403,5935,1654,5309,8339 13964,5937,1623,5185,8175 12526,5940,1561,5059,7949 16842,5940,1599,5288,6887 17959,5940,942,4106,1485
-TIME frame=45 read_us=3902 infer_us=160092 track_us=28 cpu0_infer_cycles=64036604
+TRACK 45 5 1,0 2,0 3,0 4,0 0,0
+TIME frame=45 read_us=47 infer_us=78337 track_us=28 cpu0_infer_cycles=31334807
 FRAME 50 5 15403,5935,1658,5326,8346 13964,5937,1631,5221,8176 12526,5940,1567,5094,7885 16842,5940,1604,5324,6878 17957,5940,945,4108,1447
-TIME frame=50 read_us=3902 infer_us=160092 track_us=28 cpu0_infer_cycles=64036746
+TRACK 50 5 1,0 2,0 3,0 4,0 0,0
+TIME frame=50 read_us=46 infer_us=78337 track_us=28 cpu0_infer_cycles=31334806
 FRAME 55 6 15403,5935,1658,5336,8417 13964,5937,1630,5225,8210 12526,5939,1582,5146,7999 16841,5940,1608,5338,6900 17956,5940,949,4146,1462 10209,5072,993,3695,1053
-TIME frame=55 read_us=3902 infer_us=160096 track_us=28 cpu0_infer_cycles=64038244
+TRACK 55 6 1,0 2,0 3,0 4,0 0,0 0,0
+TIME frame=55 read_us=47 infer_us=78341 track_us=28 cpu0_infer_cycles=31336447
 FRAME 60 5 15403,5935,1650,5299,8358 13964,5937,1625,5199,8176 12526,5940,1570,5073,8014 16842,5941,1593,5279,6856 17960,5940,940,4089,1478
-TIME frame=60 read_us=3903 infer_us=160092 track_us=28 cpu0_infer_cycles=64036691
+TRACK 60 5 1,0 2,0 3,0 4,0 0,0
+TIME frame=60 read_us=48 infer_us=78334 track_us=29 cpu0_infer_cycles=31333856
 FRAME 65 6 15403,5935,1648,5299,8357 13964,5937,1627,5215,8152 12526,5939,1595,5185,8110 16842,5940,1596,5290,6875 9070,4205,917,1752,1729 17959,5940,941,4110,1482
-TIME frame=65 read_us=3901 infer_us=160096 track_us=28 cpu0_infer_cycles=64038206
+TRACK 65 6 1,0 2,0 3,0 4,0 0,0 0,0
+TIME frame=65 read_us=47 infer_us=78338 track_us=28 cpu0_infer_cycles=31335514
 FRAME 70 5 13677,5937,1598,5082,8392 15115,5936,1635,5230,8138 12526,5939,1568,4936,7999 16556,5940,1596,5233,7418 11651,5650,1103,4333,1729
-TIME frame=70 read_us=3904 infer_us=160093 track_us=28 cpu0_infer_cycles=64036960
+TRACK 70 5 2,0 1,0 3,0 4,0 0,0
+TIME frame=70 read_us=45 infer_us=78338 track_us=28 cpu0_infer_cycles=31335020
 FRAME 75 7 14827,5936,1641,5121,8153 13675,5937,1655,5287,8069 12237,5938,1601,5076,8036 16267,5941,1563,5244,6870 9937,5081,1153,4002,4183 7629,6225,797,2732,1311 8509,8364,479,553,1132
-TIME frame=75 read_us=3902 infer_us=160096 track_us=33 cpu0_infer_cycles=64038477
+TRACK 75 7 1,0 2,0 3,0 4,0 5,0 0,0 0,0
+TIME frame=75 read_us=47 infer_us=78341 track_us=32 cpu0_infer_cycles=31336680
 FRAME 80 6 13100,5934,1644,5312,8568 15981,5938,1592,5077,8219 14539,5936,1643,5126,7877 11949,5939,1586,5120,7862 9926,5075,886,3805,1118 9062,4200,834,2091,1022
-TIME frame=80 read_us=3902 infer_us=160093 track_us=32 cpu0_infer_cycles=64037047
+TRACK 80 6 2,0 4,0 1,0 3,0 0,0 0,0
+TIME frame=80 read_us=46 infer_us=78338 track_us=33 cpu0_infer_cycles=31335250
 FRAME 85 5 12811,5935,1643,5325,8474 15689,5935,1690,5355,8170 14251,5936,1654,5127,8042 11658,5651,1560,4777,6907 9061,4199,856,2104,1012
-TIME frame=85 read_us=3904 infer_us=160089 track_us=32 cpu0_infer_cycles=64035523
+TRACK 85 5 2,0 4,0 1,0 3,0 0,0
+TIME frame=85 read_us=46 infer_us=78334 track_us=33 cpu0_infer_cycles=31333583
 FRAME 90 5 12525,5936,1624,5254,8493 11089,5650,1513,4734,8344 15402,5936,1668,5370,8100 13963,5937,1639,5184,7933 9064,4202,919,2167,1340
-TIME frame=90 read_us=3902 infer_us=160089 track_us=32 cpu0_infer_cycles=64035492
+TRACK 90 5 2,0 3,0 4,0 1,0 0,0
+TIME frame=90 read_us=46 infer_us=78334 track_us=32 cpu0_infer_cycles=31333695
 FRAME 95 5 11088,5649,1529,4644,8376 12525,5938,1609,5225,8251 15403,5936,1657,5323,8150 13963,5937,1640,5187,8071 9075,4211,1056,1844,2927
-TIME frame=95 read_us=3905 infer_us=160089 track_us=32 cpu0_infer_cycles=64035525
+TRACK 95 5 3,0 2,0 4,0 1,0 0,0
+TIME frame=95 read_us=47 infer_us=78334 track_us=33 cpu0_infer_cycles=31333585
 FRAME 100 5 11087,5648,1543,4703,8447 12525,5938,1598,5170,8169 15403,5936,1654,5310,8138 13964,5936,1639,5200,8127 9064,4484,847,1457,1133
-TIME frame=100 read_us=3902 infer_us=160088 track_us=28 cpu0_infer_cycles=64035366
+TRACK 100 5 3,0 2,0 4,0 1,0 0,0
+TIME frame=100 read_us=46 infer_us=78332 track_us=28 cpu0_infer_cycles=31332674
 FRAME 105 4 11088,5649,1529,4619,8294 15402,5936,1668,5359,8218 13963,5936,1648,5257,8162 12525,5939,1603,5233,8079
-TIME frame=105 read_us=3904 infer_us=160085 track_us=28 cpu0_infer_cycles=64034138
+TRACK 105 4 3,0 4,0 1,0 2,0
+TIME frame=105 read_us=46 infer_us=78331 track_us=28 cpu0_infer_cycles=31332198
 FRAME 110 5 11087,5648,1538,4672,8435 13963,5936,1645,5259,8210 15403,5936,1651,5318,8208 12525,5938,1599,5191,8171 9067,4782,845,1744,1025
-TIME frame=110 read_us=3902 infer_us=160089 track_us=28 cpu0_infer_cycles=64035384
+TRACK 110 5 3,0 1,0 4,0 2,0 0,0
+TIME frame=110 read_us=44 infer_us=78335 track_us=29 cpu0_infer_cycles=31333587
 FRAME 115 4 11087,5648,1540,4683,8437 12525,5938,1599,5164,8226 13964,5936,1641,5221,8218 15403,5937,1645,5306,8174
-TIME frame=115 read_us=3902 infer_us=160084 track_us=28 cpu0_infer_cycles=64033879
+TRACK 115 4 3,0 2,0 1,0 4,0
+TIME frame=115 read_us=47 infer_us=78330 track_us=28 cpu0_infer_cycles=31332082
 FRAME 120 5 11087,5649,1538,4692,8386 12525,5938,1605,5192,8301 15403,5936,1656,5341,8257 13963,5936,1646,5236,8139 9070,4207,959,1816,1740
-TIME frame=120 read_us=3905 infer_us=160089 track_us=28 cpu0_infer_cycles=64035509
+TRACK 120 5 3,0 2,0 4,0 1,0 0,0
+TIME frame=120 read_us=46 infer_us=78334 track_us=28 cpu0_infer_cycles=31333569
 FRAME 125 5 12525,5936,1618,5109,8398 13964,5936,1629,5086,8150 15403,5938,1628,5245,7859 11087,5650,1516,4465,7716 9067,4207,1057,2345,2206
-TIME frame=125 read_us=3901 infer_us=160095 track_us=28 cpu0_infer_cycles=64037998
+TRACK 125 5 2,0 1,0 4,0 3,0 0,0
+TIME frame=125 read_us=46 infer_us=78341 track_us=28 cpu0_infer_cycles=31336201
 FRAME 130 7 13388,5936,1620,5221,8311 12237,5937,1623,5168,8227 14828,5937,1617,5061,8198 10229,4794,1371,4064,6692 15680,5906,1294,5468,2126 7919,6226,784,2476,1448 9351,4208,925,2621,1089
-TIME frame=130 read_us=3905 infer_us=160097 track_us=26 cpu0_infer_cycles=64038680
+TRACK 130 7 1,0 2,0 4,0 6,0 0,0 0,0 0,0
+TIME frame=130 read_us=46 infer_us=78342 track_us=26 cpu0_infer_cycles=31336740
 FRAME 135 4 13387,5934,1651,5244,8552 11949,5939,1592,5182,8001 14539,5936,1642,5156,7865 9366,4503,1424,2142,5783
-TIME frame=135 read_us=3903 infer_us=160084 track_us=29 cpu0_infer_cycles=64033919
+TRACK 135 4 1,0 2,0 4,0 7,0
+TIME frame=135 read_us=47 infer_us=78328 track_us=28 cpu0_infer_cycles=31331227
 FRAME 140 4 14252,5935,1625,5114,8420 12811,5935,1648,5291,8402 11660,5650,1572,4813,7510 9081,4216,1367,2405,6832
-TIME frame=140 read_us=3902 infer_us=160085 track_us=38 cpu0_infer_cycles=64033932
+TRACK 140 4 4,0 1,0 2,0 7,0
+TIME frame=140 read_us=46 infer_us=78330 track_us=38 cpu0_infer_cycles=31332135
 FRAME 145 4 12523,5933,1661,5371,8694 11088,5650,1522,4756,8378 13963,5936,1651,5294,8245 9081,4215,1372,2413,6975
-TIME frame=145 read_us=3905 infer_us=160085 track_us=38 cpu0_infer_cycles=64033973
+TRACK 145 4 1,0 3,0 4,0 7,0
+TIME frame=145 read_us=47 infer_us=78330 track_us=37 cpu0_infer_cycles=31332033
 FRAME 150 4 11087,5647,1558,4785,8518 13963,5934,1662,5320,8416 12524,5938,1635,5310,8114 9081,4217,1332,2161,5910
-TIME frame=150 read_us=3902 infer_us=160085 track_us=37 cpu0_infer_cycles=64033816
+TRACK 150 4 3,0 4,0 1,0 7,0
+TIME frame=150 read_us=46 infer_us=78330 track_us=37 cpu0_infer_cycles=31332019
 FRAME 155 4 11086,5646,1564,4821,8591 13963,5936,1651,5287,8245 12813,5937,1608,4997,8136 9082,4502,1330,1653,6221
-TIME frame=155 read_us=3902 infer_us=160085 track_us=33 cpu0_infer_cycles=64033901
+TRACK 155 4 3,0 4,0 1,0 7,0
+TIME frame=155 read_us=47 infer_us=78330 track_us=33 cpu0_infer_cycles=31331961
 FRAME 160 4 11086,5646,1561,4800,8596 13963,5934,1654,5289,8424 12524,5937,1634,5300,8180 9081,4502,1349,1715,6178
-TIME frame=160 read_us=3902 infer_us=160085 track_us=32 cpu0_infer_cycles=64033771
+TRACK 160 4 3,0 4,0 1,0 7,0
+TIME frame=160 read_us=45 infer_us=78330 track_us=32 cpu0_infer_cycles=31331974
 FRAME 165 4 11086,5646,1563,4818,8630 13963,5935,1652,5282,8418 12524,5937,1628,5254,8221 9082,4501,1350,1750,6401
-TIME frame=165 read_us=3904 infer_us=160085 track_us=27 cpu0_infer_cycles=64033913
+TRACK 165 4 3,0 4,0 1,0 7,0
+TIME frame=165 read_us=47 infer_us=78330 track_us=28 cpu0_infer_cycles=31331973
 FRAME 170 4 11086,5646,1568,4850,8662 13963,5935,1654,5293,8412 12524,5937,1625,5245,8259 9082,4502,1324,1665,6388
-TIME frame=170 read_us=3902 infer_us=160084 track_us=28 cpu0_infer_cycles=64033771
+TRACK 170 4 3,0 4,0 1,0 7,0
+TIME frame=170 read_us=45 infer_us=78328 track_us=28 cpu0_infer_cycles=31331079
 FRAME 175 4 11086,5646,1564,4827,8614 13963,5934,1656,5300,8445 12524,5937,1634,5296,8210 9083,4218,1273,1963,5980
-TIME frame=175 read_us=3902 infer_us=160085 track_us=27 cpu0_infer_cycles=64033848
+TRACK 175 4 3,0 4,0 1,0 7,0
+TIME frame=175 read_us=47 infer_us=78330 track_us=28 cpu0_infer_cycles=31332051
 FRAME 180 4 12523,5934,1654,5250,8602 11086,5645,1537,4689,8591 13963,5934,1666,5243,8386 9080,4215,1326,2178,6049
-TIME frame=180 read_us=3904 infer_us=160092 track_us=27 cpu0_infer_cycles=64036551
+TRACK 180 4 1,0 3,0 4,0 7,0
+TIME frame=180 read_us=45 infer_us=78337 track_us=28 cpu0_infer_cycles=31334611
 FRAME 185 8 12236,5935,1650,5228,8414 13675,5936,1656,5211,8321 7628,5363,1590,4738,7317 10225,4794,1354,4265,5529 12805,5815,1166,5650,1946 9064,4206,1026,2443,1646 8194,5652,1170,5252,1508 11068,5645,1088,4391,1058
-TIME frame=185 read_us=3902 infer_us=160101 track_us=30 cpu0_infer_cycles=64040170
+TRACK 185 8 1,0 4,0 8,0 9,0 0,0 7,0 0,0 3,0
+TIME frame=185 read_us=47 infer_us=78346 track_us=30 cpu0_infer_cycles=31338373
 FRAME 190 4 11948,5936,1633,5287,8489 13387,5937,1629,5220,8040 7057,5655,1499,5015,7574 9366,4502,1448,2211,6339
-TIME frame=190 read_us=3905 infer_us=160089 track_us=36 cpu0_infer_cycles=64035538
+TRACK 190 4 1,0 4,0 8,0 7,0
+TIME frame=190 read_us=46 infer_us=78334 track_us=36 cpu0_infer_cycles=31333598
 FRAME 195 5 6479,5935,1574,5096,8561 13387,5935,1640,5226,8414 11663,5651,1526,4694,8111 9368,4214,1371,2567,7069 12508,5935,1341,5204,1983
-TIME frame=195 read_us=3903 infer_us=160088 track_us=39 cpu0_infer_cycles=64035353
+TRACK 195 5 8,0 4,0 1,0 7,0 0,0
+TIME frame=195 read_us=47 infer_us=78334 track_us=39 cpu0_infer_cycles=31333556
 FRAME 200 4 6188,5643,1620,5207,8822 13099,5937,1655,5245,8041 11374,5651,1559,4864,7862 9082,4214,1346,2273,7263
+TRACK 200 4 8,1 4,0 1,0 7,0
 CROSS id=8 frame=200 at_ms=7783 confirm_ms=8000 y_px=591 count=1
-TIME frame=200 read_us=3902 infer_us=160085 track_us=37 cpu0_infer_cycles=64033929
+TIME frame=200 read_us=45 infer_us=78331 track_us=37 cpu0_infer_cycles=31332132
 FRAME 205 5 11087,5648,1543,4734,8455 12811,5938,1629,5113,7540 5896,5882,1690,5516,6708 9082,4217,1316,2072,6265 13376,5905,1108,5469,1217
-TIME frame=205 read_us=3904 infer_us=160089 track_us=37 cpu0_infer_cycles=64035290
+TRACK 205 5 1,0 4,0 8,1 7,0 0,0
+TIME frame=205 read_us=47 infer_us=78331 track_us=38 cpu0_infer_cycles=31332455
 FRAME 210 4 5612,5932,1645,5417,8550 11087,5647,1541,4731,8544 12524,5938,1630,5269,7929 9081,4502,1353,1717,6222
-TIME frame=210 read_us=3902 infer_us=160084 track_us=28 cpu0_infer_cycles=64033675
+TRACK 210 4 8,1 1,0 4,0 7,0
+TIME frame=210 read_us=46 infer_us=78330 track_us=28 cpu0_infer_cycles=31331878
 FRAME 215 4 5035,5878,1651,5523,8594 11087,5647,1538,4706,8501 12524,5938,1636,5283,7996 9082,4502,1331,1713,6482
-TIME frame=215 read_us=3903 infer_us=160085 track_us=28 cpu0_infer_cycles=64033883
+TRACK 215 4 8,1 1,0 4,0 7,0
+TIME frame=215 read_us=47 infer_us=78330 track_us=27 cpu0_infer_cycles=31331943
 FRAME 220 4 11087,5647,1547,4760,8553 12523,5937,1647,5319,8014 9082,4502,1328,1698,6463 4741,5914,1538,5452,4499
-TIME frame=220 read_us=3902 infer_us=160084 track_us=28 cpu0_infer_cycles=64033577
+TRACK 220 4 1,0 4,0 7,0 8,1
+TIME frame=220 read_us=45 infer_us=78330 track_us=28 cpu0_infer_cycles=31331780
 FRAME 225 4 11087,5647,1547,4754,8542 12524,5937,1642,5296,8039 9082,4501,1327,1704,6622 4452,5845,1615,5589,4755
-TIME frame=225 read_us=3905 infer_us=160085 track_us=27 cpu0_infer_cycles=64033825
+TRACK 225 4 1,0 4,0 7,0 8,1
+TIME frame=225 read_us=46 infer_us=78330 track_us=28 cpu0_infer_cycles=31331885
 FRAME 230 4 11087,5647,1543,4731,8515 12523,5937,1660,5387,7988 9082,4217,1316,1988,6174 4451,5652,1557,5704,4146
-TIME frame=230 read_us=3902 infer_us=160085 track_us=28 cpu0_infer_cycles=64033728
+TRACK 230 4 1,0 4,0 7,0 8,1
+TIME frame=230 read_us=45 infer_us=78330 track_us=28 cpu0_infer_cycles=31331931
 FRAME 235 5 11086,5645,1540,4731,8658 12524,5936,1648,5263,8358 9081,4214,1358,2123,6972 3583,5936,1183,4761,1285 4158,5936,1164,5219,1149
-TIME frame=235 read_us=3902 infer_us=160088 track_us=23 cpu0_infer_cycles=64035114
+TRACK 235 5 1,0 4,0 7,0 0,0 8,1
+TIME frame=235 read_us=46 infer_us=78334 track_us=24 cpu0_infer_cycles=31333317
 FRAME 240 7 12235,5932,1647,5349,8758 7630,5365,1553,4679,7067 3313,5660,1251,4437,4517 10504,5078,1324,4104,3020 11073,5649,1330,4831,2597 9062,4203,1007,2257,1365 3871,5935,1161,4876,1259
-TIME frame=240 read_us=3904 infer_us=160096 track_us=26 cpu0_infer_cycles=64038331
+TRACK 240 7 4,0 10,0 8,1 0,0 1,0 7,0 0,0
+TIME frame=240 read_us=47 infer_us=78338 track_us=26 cpu0_infer_cycles=31335496
 FRAME 245 4 11948,5928,1644,5424,8472 7056,5658,1460,5116,6693 9368,4218,1361,2483,6093 3017,5657,1301,4680,2946
-TIME frame=245 read_us=3902 infer_us=160085 track_us=26 cpu0_infer_cycles=64033824
+TRACK 245 4 4,0 10,0 7,0 8,1
+TIME frame=245 read_us=47 infer_us=78328 track_us=26 cpu0_infer_cycles=31331275
 FRAME 250 4 6767,5935,1541,5011,8585 11663,5940,1537,5017,7853 9368,4214,1371,2573,7029 2729,5655,1374,4520,3741
-TIME frame=250 read_us=3904 infer_us=160085 track_us=33 cpu0_infer_cycles=64034086
+TRACK 250 4 10,0 4,0 7,0 8,1
+TIME frame=250 read_us=45 infer_us=78331 track_us=33 cpu0_infer_cycles=31332146
 FRAME 255 5 6190,5648,1601,5249,8519 11376,5652,1518,4758,7976 9082,4215,1347,2231,6803 2160,5660,1248,4455,4060 7623,5941,938,4255,1165
+TRACK 255 5 10,1 4,0 7,0 8,1 0,0
 CROSS id=10 frame=255 at_ms=10083 confirm_ms=10200 y_px=582 count=2
-TIME frame=255 read_us=3902 infer_us=160087 track_us=34 cpu0_infer_cycles=64035110
+TIME frame=255 read_us=46 infer_us=78334 track_us=34 cpu0_infer_cycles=31333313
 FRAME 260 6 11086,5648,1572,4847,8324 5896,5850,1732,5580,7130 9081,4217,1314,2102,5950 1866,5655,1358,4848,3687 7623,5941,966,4233,1219 12510,6222,1055,4499,1191
-TIME frame=260 read_us=3903 infer_us=160091 track_us=34 cpu0_infer_cycles=64036400
+TRACK 260 6 1,0 10,1 7,0 8,1 0,0 0,0
+TIME frame=260 read_us=45 infer_us=78337 track_us=34 cpu0_infer_cycles=31334603
 FRAME 265 6 5610,5894,1684,5493,8778 11086,5648,1572,4866,8369 1582,5655,1406,4474,5583 9080,4501,1340,1651,5221 12511,6223,1081,4542,1358 4738,5938,1045,4408,1191
-TIME frame=265 read_us=3902 infer_us=160092 track_us=34 cpu0_infer_cycles=64036648
+TRACK 265 6 10,1 1,0 8,1 7,0 0,0 0,0
+TIME frame=265 read_us=46 infer_us=78337 track_us=34 cpu0_infer_cycles=31334708
 FRAME 270 5 5036,5908,1634,5463,8485 11086,5648,1572,4862,8383 9080,4501,1355,1714,5785 1004,5655,1110,4214,2431 12511,6223,1076,4539,1333
-TIME frame=270 read_us=3903 infer_us=160087 track_us=27 cpu0_infer_cycles=64034967
+TRACK 270 5 10,1 1,0 7,0 8,1 0,0
+TIME frame=270 read_us=46 infer_us=78333 track_us=27 cpu0_infer_cycles=31333170
 FRAME 275 5 11085,5647,1585,4925,8422 9081,4502,1343,1663,6044 4739,5842,1629,5595,4456 718,5656,1221,4304,3700 12511,6223,1093,4575,1386
-TIME frame=275 read_us=3904 infer_us=160088 track_us=32 cpu0_infer_cycles=64034971
+TRACK 275 5 1,0 7,0 10,1 8,1 0,0
+TIME frame=275 read_us=46 infer_us=78333 track_us=33 cpu0_infer_cycles=31333031
 FRAME 280 6 11085,5647,1588,4939,8445 9081,4501,1355,1716,5956 4451,5828,1648,5624,4684 519,5659,1037,4262,4385 12511,6223,1094,4596,1376 7623,5941,898,3901,1098
-TIME frame=280 read_us=3902 infer_us=160091 track_us=28 cpu0_infer_cycles=64036410
+TRACK 280 6 1,0 7,0 10,1 8,1 0,0 0,0
+TIME frame=280 read_us=46 infer_us=78334 track_us=29 cpu0_infer_cycles=31333718
 FRAME 285 6 11085,5647,1594,4969,8448 9081,4217,1318,2015,5760 4453,5652,1572,5679,4763 12511,6223,1102,4627,1381 432,5658,799,3644,1235 7624,5941,917,4007,1145
-TIME frame=285 read_us=3904 infer_us=160092 track_us=23 cpu0_infer_cycles=64036608
+TRACK 285 6 1,0 7,0 10,1 0,0 8,1 0,0
+TIME frame=285 read_us=46 infer_us=78337 track_us=23 cpu0_infer_cycles=31334668
 FRAME 290 4 11086,5645,1559,4836,8641 9081,4213,1358,2302,7136 3867,5933,1273,5011,1291 12221,5936,1062,4889,1002
-TIME frame=290 read_us=3903 infer_us=160083 track_us=15 cpu0_infer_cycles=64033343
+TRACK 290 4 1,0 7,0 0,0 0,0
+TIME frame=290 read_us=45 infer_us=78329 track_us=16 cpu0_infer_cycles=31331546
 FRAME 295 5 7630,5364,1577,4785,7522 3306,5942,1406,4705,4371 11071,5649,1351,4927,2362 10502,5077,1181,3980,1945 8191,5650,1177,5529,1264
-TIME frame=295 read_us=3902 infer_us=160088 track_us=17 cpu0_infer_cycles=64034942
+TRACK 295 5 11,0 12,0 1,0 0,0 0,0
+TIME frame=295 read_us=46 infer_us=78333 track_us=17 cpu0_infer_cycles=31333145
 FRAME 300 3 7056,5656,1506,5150,7404 9365,4219,1286,2493,4505 3013,5655,1156,4776,1545
-TIME frame=300 read_us=3904 infer_us=160081 track_us=18 cpu0_infer_cycles=64032318
+TRACK 300 3 11,0 7,0 0,0
+TIME frame=300 read_us=46 infer_us=78326 track_us=17 cpu0_infer_cycles=31330378
 FRAME 305 4 6766,5934,1560,5114,8691 9081,4216,1313,2291,6093 2730,5655,1361,4517,3748 12222,5936,1047,4789,1039
-TIME frame=305 read_us=3902 infer_us=160084 track_us=27 cpu0_infer_cycles=64033462
+TRACK 305 4 11,0 7,0 12,0 0,0
+TIME frame=305 read_us=47 infer_us=78329 track_us=26 cpu0_infer_cycles=31331665
 FRAME 310 4 6187,5877,1699,5526,8474 9080,4216,1292,2191,5538 2157,5660,1064,4546,2017 12222,5936,1046,4814,1043
+TRACK 310 4 11,1 7,0 12,0 0,0
 CROSS id=11 frame=310 at_ms=12282 confirm_ms=12400 y_px=591 count=3
-TIME frame=310 read_us=3905 infer_us=160084 track_us=17 cpu0_infer_cycles=64033535
+TIME frame=310 read_us=46 infer_us=78329 track_us=18 cpu0_infer_cycles=31331595
 FRAME 315 4 5895,5850,1751,5581,7345 9074,4214,1222,2070,3423 1863,5655,1124,4742,1687 12221,5935,1053,4720,1067
-TIME frame=315 read_us=3902 infer_us=160083 track_us=18 cpu0_infer_cycles=64033241
+TRACK 315 4 11,1 7,0 12,0 0,0
+TIME frame=315 read_us=46 infer_us=78327 track_us=19 cpu0_infer_cycles=31330549
 FRAME 320 4 5610,5887,1679,5506,8837 1585,5657,1340,4312,5367 9076,4499,1287,1457,3778 12222,5935,1043,4637,1073
-TIME frame=320 read_us=3903 infer_us=160083 track_us=18 cpu0_infer_cycles=64033341
+TRACK 320 4 11,1 12,0 7,0 0,0
+TIME frame=320 read_us=45 infer_us=78329 track_us=18 cpu0_infer_cycles=31331544
 FRAME 325 4 5323,5903,1662,5473,8505 9076,4498,1278,1477,3847 1291,5654,1206,4308,2832 12511,6223,1001,4356,1042
-TIME frame=325 read_us=3903 infer_us=160084 track_us=14 cpu0_infer_cycles=64033470
+TRACK 325 4 11,1 7,0 12,0 0,0
+TIME frame=325 read_us=46 infer_us=78329 track_us=15 cpu0_infer_cycles=31331530
 FRAME 330 4 9078,4500,1334,1548,4578 4739,5861,1608,5558,4480 710,5652,975,4317,1146 12221,5935,1066,4747,1100
-TIME frame=330 read_us=3902 infer_us=160084 track_us=14 cpu0_infer_cycles=64033206
+TRACK 330 4 7,0 11,1 12,0 0,0
+TIME frame=330 read_us=46 infer_us=78328 track_us=15 cpu0_infer_cycles=31331409
 FRAME 335 4 4451,5826,1683,5628,5216 9078,4500,1345,1637,4813 505,5659,1010,4179,3929 12221,5935,1064,4774,1075
-TIME frame=335 read_us=3904 infer_us=160083 track_us=18 cpu0_infer_cycles=64033481
+TRACK 335 4 11,1 7,0 12,0 0,0
+TIME frame=335 read_us=46 infer_us=78329 track_us=18 cpu0_infer_cycles=31331541
 FRAME 340 4 4454,5652,1571,5559,5045 9079,4215,1187,1750,4010 12511,6223,1027,4432,1109 429,5656,794,3629,1070
-TIME frame=340 read_us=3902 infer_us=160084 track_us=15 cpu0_infer_cycles=64033315
+TRACK 340 4 11,1 7,0 0,0 12,0
+TIME frame=340 read_us=46 infer_us=78328 track_us=15 cpu0_infer_cycles=31331518
 FRAME 345 2 9080,4214,1365,2242,6621 4159,5937,1287,5325,1727
-TIME frame=345 read_us=3905 infer_us=160077 track_us=10 cpu0_infer_cycles=64030855
+TRACK 345 2 7,0 11,1
+TIME frame=345 read_us=47 infer_us=78322 track_us=10 cpu0_infer_cycles=31328915
 FRAME 350 5 7632,5366,1511,4663,7607 3308,5942,1449,4717,5249 3871,5935,1222,4915,1505 9927,5075,947,3744,1448 12221,5936,1058,4915,1005
-TIME frame=350 read_us=3902 infer_us=160087 track_us=12 cpu0_infer_cycles=64034579
+TRACK 350 5 13,0 11,1 0,0 0,0 0,0
+TIME frame=350 read_us=46 infer_us=78330 track_us=12 cpu0_infer_cycles=31331887
 FRAME 355 3 7054,5658,1459,5314,5986 3017,5658,1249,4789,2655 12220,5935,1073,4907,1037
-TIME frame=355 read_us=3902 infer_us=160080 track_us=13 cpu0_infer_cycles=64031962
+TRACK 355 3 13,0 11,1 0,0
+TIME frame=355 read_us=46 infer_us=78326 track_us=13 cpu0_infer_cycles=31330165
 FRAME 360 3 6765,5649,1593,5262,8283 2730,5655,1361,4523,3731 12221,5936,1082,4922,1086
-TIME frame=360 read_us=3904 infer_us=160080 track_us=14 cpu0_infer_cycles=64032175
+TRACK 360 3 13,0 11,1 0,0
+TIME frame=360 read_us=45 infer_us=78326 track_us=14 cpu0_infer_cycles=31330235
 FRAME 365 4 6189,5647,1621,5325,8603 2159,5660,1154,4594,2917 7622,5941,982,4439,1185 12221,5936,1066,4881,1052
+TRACK 365 4 13,1 11,1 0,0 0,0
 CROSS id=13 frame=365 at_ms=14482 confirm_ms=14600 y_px=565 count=4
-TIME frame=365 read_us=3901 infer_us=160084 track_us=12 cpu0_infer_cycles=64033253
+TIME frame=365 read_us=47 infer_us=78329 track_us=13 cpu0_infer_cycles=31331456
 FRAME 370 4 5894,5837,1702,5607,6150 1863,5655,1203,4811,2181 7621,5940,978,4402,1083 12221,5935,1077,4833,1076
-TIME frame=370 read_us=3904 infer_us=160083 track_us=10 cpu0_infer_cycles=64033201
+TRACK 370 4 13,1 11,1 0,0 0,0
+TIME frame=370 read_us=46 infer_us=78328 track_us=10 cpu0_infer_cycles=31331261
 FRAME 375 4 5610,5879,1687,5522,8753 1586,5657,1363,4364,6038 4740,5939,1117,4481,1585 12510,6223,1016,4422,1050
-TIME frame=375 read_us=3902 infer_us=160083 track_us=11 cpu0_infer_cycles=64033160
+TRACK 375 4 13,1 11,1 0,0 0,0
+TIME frame=375 read_us=46 infer_us=78329 track_us=11 cpu0_infer_cycles=31331363
 FRAME 380 2 5035,5892,1645,5496,8253 1289,5654,1184,4385,2452
-TIME frame=380 read_us=3903 infer_us=160077 track_us=9 cpu0_infer_cycles=64030758
+TRACK 380 2 13,1 11,1
+TIME frame=380 read_us=45 infer_us=78323 track_us=9 cpu0_infer_cycles=31328961
 FRAME 385 3 4736,5804,1597,5672,3489 715,5656,1090,4492,2123 12219,5934,1101,4873,1088
-TIME frame=385 read_us=3905 infer_us=160080 track_us=11 cpu0_infer_cycles=64031917
+TRACK 385 3 13,1 11,1 0,0
+TIME frame=385 read_us=46 infer_us=78323 track_us=12 cpu0_infer_cycles=31329082
 FRAME 390 3 4739,5649,1669,5499,5216 525,5659,1049,4354,4671 12220,5934,1085,4808,1061
-TIME frame=390 read_us=3902 infer_us=160080 track_us=11 cpu0_infer_cycles=64031798
+TRACK 390 3 13,1 11,1 0,0
+TIME frame=390 read_us=45 infer_us=78325 track_us=11 cpu0_infer_cycles=31330001
 FRAME 395 4 4740,5649,1659,5454,5561 9067,4203,956,1752,1599 431,5656,862,3701,1375 12220,5935,1109,4900,1157
-TIME frame=395 read_us=3904 infer_us=160084 track_us=9 cpu0_infer_cycles=64033259
+TRACK 395 4 13,1 0,0 11,1 0,0
+TIME frame=395 read_us=47 infer_us=78328 track_us=10 cpu0_infer_cycles=31331319
 FRAME 400 3 3869,5936,1406,5340,1931 9063,4203,1055,2419,1850 12221,5936,1101,4979,1147
-TIME frame=400 read_us=3902 infer_us=160079 track_us=7 cpu0_infer_cycles=64031745
+TRACK 400 3 0,0 0,0 0,0
+TIME frame=400 read_us=46 infer_us=78325 track_us=6 cpu0_infer_cycles=31329948
 FRAME 405 2 3308,5942,1504,4887,5733 12221,5936,1084,4978,1111
-TIME frame=405 read_us=3904 infer_us=160077 track_us=6 cpu0_infer_cycles=64030666
+TRACK 405 2 14,0 0,0
+TIME frame=405 read_us=47 infer_us=78322 track_us=5 cpu0_infer_cycles=31328726
 FRAME 410 3 3015,5657,1309,5075,2601 12220,5935,1123,5038,1176 7620,5652,992,4279,1130
-TIME frame=410 read_us=3902 infer_us=160080 track_us=6 cpu0_infer_cycles=64031691
+TRACK 410 3 0,0 0,0 0,0
+TIME frame=410 read_us=47 infer_us=78324 track_us=6 cpu0_infer_cycles=31329894
 FRAME 415 4 2732,5655,1479,4723,5283 7625,5943,1011,4236,1608 12221,5936,1137,5097,1249 9058,4197,923,2249,1131
-TIME frame=415 read_us=3902 infer_us=160083 track_us=10 cpu0_infer_cycles=64033006
+TRACK 415 4 14,0 0,0 0,0 0,0
+TIME frame=415 read_us=46 infer_us=78326 track_us=10 cpu0_infer_cycles=31330314
 FRAME 420 5 2157,5660,1152,4743,2469 7625,5943,999,4220,1496 12221,5936,1129,5036,1248 3296,5937,1158,4944,1210 9058,4197,918,2249,1074
-TIME frame=420 read_us=3904 infer_us=160087 track_us=8 cpu0_infer_cycles=64034642
+TRACK 420 5 14,0 0,0 0,0 0,0 0,0
+TIME frame=420 read_us=46 infer_us=78330 track_us=8 cpu0_infer_cycles=31331950
 FRAME 425 4 1863,5655,1258,4966,2461 9065,4204,1029,2261,1921 7623,5942,970,4168,1286 12221,5936,1118,4944,1227
-TIME frame=425 read_us=3902 infer_us=160083 track_us=7 cpu0_infer_cycles=64032960
+TRACK 425 4 14,0 0,0 0,0 0,0
+TIME frame=425 read_us=47 infer_us=78328 track_us=7 cpu0_infer_cycles=31331163
 FRAME 430 2 1585,5656,1429,4541,6297 12511,6223,1071,4530,1294
-TIME frame=430 read_us=3904 infer_us=160077 track_us=6 cpu0_infer_cycles=64030675
+TRACK 430 2 14,0 0,0
+TIME frame=430 read_us=46 infer_us=78322 track_us=6 cpu0_infer_cycles=31328735
 FRAME 435 2 1287,5652,1216,4408,2337 12219,5934,1106,4869,1112
-TIME frame=435 read_us=3902 infer_us=160076 track_us=7 cpu0_infer_cycles=64030504
+TRACK 435 2 14,0 0,0
+TIME frame=435 read_us=47 infer_us=78321 track_us=7 cpu0_infer_cycles=31328707
 FRAME 440 2 993,5646,1198,4244,1720 12219,5934,1128,4948,1167
-TIME frame=440 read_us=3902 infer_us=160076 track_us=7 cpu0_infer_cycles=64030504
+TRACK 440 2 14,0 0,0
+TIME frame=440 read_us=46 infer_us=78322 track_us=7 cpu0_infer_cycles=31328707
 FRAME 445 2 509,5658,1018,4300,3606 12219,5934,1110,4877,1123
-TIME frame=445 read_us=3905 infer_us=160077 track_us=6 cpu0_infer_cycles=64030640
+TRACK 445 2 14,0 0,0
+TIME frame=445 read_us=46 infer_us=78322 track_us=7 cpu0_infer_cycles=31328700
 FRAME 450 3 9072,4207,1022,1764,2477 12510,6223,1078,4583,1271 7621,5940,951,4137,1094
-TIME frame=450 read_us=3902 infer_us=160080 track_us=5 cpu0_infer_cycles=64031730
+TRACK 450 3 0,0 0,0 0,0
+TIME frame=450 read_us=46 infer_us=78323 track_us=5 cpu0_infer_cycles=31329038
 FRAME 455 3 9068,4207,1144,2426,2858 12221,5936,1109,5030,1142 7622,5941,935,4139,1078
-TIME frame=455 read_us=3904 infer_us=160080 track_us=5 cpu0_infer_cycles=64031782
+TRACK 455 3 0,0 0,0 0,0
+TIME frame=455 read_us=46 infer_us=78325 track_us=6 cpu0_infer_cycles=31329842
 FRAME 460 4 9058,4198,959,2340,1150 7623,5944,972,4402,1119 12221,5936,1099,5067,1107 11354,5646,1123,4788,1033
-TIME frame=460 read_us=3901 infer_us=160083 track_us=5 cpu0_infer_cycles=64032940
+TRACK 460 4 0,0 0,0 0,0 0,0
+TIME frame=460 read_us=45 infer_us=78328 track_us=6 cpu0_infer_cycles=31331143
 FRAME 465 3 7621,5653,1036,4381,1334 12221,5936,1153,5102,1297 9925,5074,932,3800,1239
-TIME frame=465 read_us=3902 infer_us=160079 track_us=5 cpu0_infer_cycles=64031705
+TRACK 465 3 0,0 0,0 0,0
+TIME frame=465 read_us=46 infer_us=78325 track_us=6 cpu0_infer_cycles=31329908
 FRAME 470 3 7627,5945,1075,4350,2080 12220,5936,1170,5173,1322 9059,4197,920,2244,1149
-TIME frame=470 read_us=3905 infer_us=160080 track_us=4 cpu0_infer_cycles=64031873
+TRACK 470 3 0,0 0,0 0,0
+TIME frame=470 read_us=46 infer_us=78325 track_us=4 cpu0_infer_cycles=31329933
 FRAME 475 2 7627,5945,1110,4420,2339 12221,5936,1173,5181,1354
-TIME frame=475 read_us=3903 infer_us=160076 track_us=4 cpu0_infer_cycles=64030562
+TRACK 475 2 0,0 0,0
+TIME frame=475 read_us=46 infer_us=78322 track_us=4 cpu0_infer_cycles=31328765
 FRAME 480 3 7625,5944,1069,4385,1864 12221,5936,1156,5022,1367 9059,4201,989,2432,1268
-TIME frame=480 read_us=3905 infer_us=160079 track_us=4 cpu0_infer_cycles=64031872
+TRACK 480 3 0,0 0,0 0,0
+TIME frame=480 read_us=45 infer_us=78325 track_us=4 cpu0_infer_cycles=31329932
 FRAME 485 3 12511,6223,1094,4605,1358 7623,5941,991,4202,1329 9065,4201,893,1562,1034
-TIME frame=485 read_us=3902 infer_us=160080 track_us=4 cpu0_infer_cycles=64031752
+TRACK 485 3 0,0 0,0 0,0
+TIME frame=485 read_us=47 infer_us=78323 track_us=4 cpu0_infer_cycles=31329060
 FRAME 490 1 12510,6223,1078,4596,1205
-TIME frame=490 read_us=3902 infer_us=160073 track_us=4 cpu0_infer_cycles=64029444
+TRACK 490 1 0,0
+TIME frame=490 read_us=46 infer_us=78319 track_us=4 cpu0_infer_cycles=31327647
 FRAME 495 1 12219,5934,1156,5096,1182
-TIME frame=495 read_us=3902 infer_us=160074 track_us=4 cpu0_infer_cycles=64029588
+TRACK 495 1 0,0
+TIME frame=495 read_us=47 infer_us=78319 track_us=4 cpu0_infer_cycles=31327648
 FRAME 500 1 12219,5934,1156,5071,1210
-TIME frame=500 read_us=3903 infer_us=160073 track_us=4 cpu0_infer_cycles=64029445
+TRACK 500 1 0,0
+TIME frame=500 read_us=46 infer_us=78319 track_us=3 cpu0_infer_cycles=31327648
 FRAME 505 2 12511,6223,1089,4596,1319 7622,5940,968,4149,1204
-TIME frame=505 read_us=3904 infer_us=160077 track_us=4 cpu0_infer_cycles=64030658
+TRACK 505 2 0,0 0,0
+TIME frame=505 read_us=46 infer_us=78322 track_us=4 cpu0_infer_cycles=31328718
 FRAME 510 3 7625,5943,1058,4349,1784 9061,4201,957,2261,1324 12220,5935,1125,5014,1179
-TIME frame=510 read_us=3903 infer_us=160079 track_us=4 cpu0_infer_cycles=64031675
+TRACK 510 3 0,0 0,0 0,0
+TIME frame=510 read_us=46 infer_us=78325 track_us=4 cpu0_infer_cycles=31329878
 FRAME 515 3 7625,5944,983,4310,1380 12221,5936,1084,4996,1093 11355,5646,1112,4729,1055
-TIME frame=515 read_us=3904 infer_us=160080 track_us=4 cpu0_infer_cycles=64031827
+TRACK 515 3 0,0 0,0 0,0
+TIME frame=515 read_us=47 infer_us=78324 track_us=4 cpu0_infer_cycles=31329887
+INPUT core0_halves=208 core1_halves=0
 RESULT frames=104 core0_groups=2704 core1_groups=0 count=4
-MEMORY rgb_bytes=294912 workspace_bytes=2144256 psram_low_water_bytes=31094260 internal_low_water_bytes=477136
+SOURCE mapped_rgb_bytes=294912 copy_bytes=0
+MEMORY rgb_bytes=294912 workspace_bytes=1769472 psram_low_water_bytes=31782392 internal_low_water_bytes=492276
 P4_RUN_FINISHED
-I (17188) main_task: Returned from app_main()
+I (8288) main_task: Returned from app_main()

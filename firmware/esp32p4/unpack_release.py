@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 def verify_archive(archive):
     manifest = json.loads((ROOT.parents[1]/"data/manifest.json").read_text())["files"]
     release = next(item for item in manifest if item["kind"] == "firmware_replay_archive"
-                   and item.get("release_tag") == "esp32p4-v0.1.0")
+                   and item.get("release_tag") == "esp32p4-v0.2.0")
     record = json.loads((ROOT/"evidence/runs.json").read_text())
     if archive.stat().st_size != release["bytes"] or hashlib.sha256(archive.read_bytes()).hexdigest() != release["sha256"]:
         raise ValueError("Unexpected ZIP size or SHA-256")

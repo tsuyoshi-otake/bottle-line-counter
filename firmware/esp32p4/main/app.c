@@ -16,6 +16,8 @@ extern const uint8_t model[] asm("_binary_dense4_bin_start");
 extern const uint8_t model_end[] asm("_binary_dense4_bin_end");
 static TaskHandle_t coordinator, secondary;
 static ChannelWork work_fn;
+static volatile unsigned *active_groups;
+static volatile unsigned inputs[2];
 static volatile unsigned groups[2];
 static uint32_t workers;
 
@@ -26,24 +28,28 @@ static void worker(void *arg) {
     for (;;) {
         ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
         work_fn(1);
-        groups[1]++;
+        active_groups[1]++;
         xTaskNotifyGive(coordinator);
     }
 }
 
-void parallel_channels(ChannelWork work) {
+static void distribute(ChannelWork work, volatile unsigned *counts) {
     if (workers == 1) {
         work(0);
         work(1);
-        groups[0] += 2;
+        counts[0] += 2;
         return;
     }
+    active_groups = counts;
     work_fn = work;
     xTaskNotifyGive(secondary);
     work(0);
-    groups[0]++;
+    counts[0]++;
     ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 }
+
+void parallel_channels(ChannelWork work) { distribute(work, groups); }
+void parallel_pixels(ChannelWork work) { distribute(work, inputs); }
 
 void app_main(void) {
     const esp_partition_t *part = esp_partition_find_first(ESP_PARTITION_TYPE_DATA, 0x40, "frames");
@@ -58,10 +64,11 @@ void app_main(void) {
         n > (part->size - sizeof header - sizeof workers) / INPUT_N || !stride || !fps ||
         (workers != 1 && workers != 2))
         abort();
-    uint8_t *rgb = heap_caps_malloc(INPUT_N, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    const void *mapped;
+    esp_partition_mmap_handle_t handle;
     float *scratch =
         heap_caps_malloc(WORK_FLOATS * sizeof(float), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
-    if (!rgb || !load_dense(model, model_end - model, scratch))
+    if (!load_dense(model, model_end - model, scratch))
         abort();
     printf("DENSE4 chip=esp32p4 cores=%d primary=%d model_bytes=%u input=512x192 frames=%u "
            "stride=%u source_fps=%u workers=%u\n",
@@ -76,12 +83,16 @@ void app_main(void) {
         Box boxes[MAX_DET];
         int frame = i * stride;
         int64_t start = esp_timer_get_time();
-        ESP_ERROR_CHECK(esp_partition_read(part, sizeof header + i * INPUT_N, rgb, INPUT_N));
+        // Map only this input. Charge both the mapping and the release to this frame.
+        ESP_ERROR_CHECK(esp_partition_mmap(part, sizeof header + i * INPUT_N, INPUT_N,
+                                           ESP_PARTITION_MMAP_DATA, &mapped, &handle));
         int64_t loaded = esp_timer_get_time();
         uint32_t c0 = esp_cpu_get_cycle_count();
-        int num = infer(rgb, boxes);
+        int num = infer(mapped, boxes);
         uint32_t cycles = esp_cpu_get_cycle_count() - c0;
         int64_t inferred = esp_timer_get_time();
+        esp_partition_munmap(handle);
+        int64_t released = esp_timer_get_time();
         track(boxes, num, frame, frame / (float)fps);
         int64_t tracked = esp_timer_get_time();
 
@@ -92,16 +103,21 @@ void app_main(void) {
                    lroundf(boxes[j].score * 10000));
         }
         printf("\n");
+        print_tracks(frame, num);
         print_events();
         printf("TIME frame=%d read_us=%lld infer_us=%lld track_us=%lld cpu0_infer_cycles=%u\n",
-               frame, (long long)(loaded - start), (long long)(inferred - loaded),
-               (long long)(tracked - inferred), (unsigned)cycles);
+               frame, (long long)(loaded - start + released - inferred),
+               (long long)(inferred - loaded), (long long)(tracked - released), (unsigned)cycles);
         fflush(stdout);
     }
     if (groups[0] != n * 13 * (3 - workers) || groups[1] != n * 13 * (workers - 1))
         abort();
+    if (inputs[0] != n * (3 - workers) || inputs[1] != n * (workers - 1))
+        abort();
+    printf("INPUT core0_halves=%u core1_halves=%u\n", inputs[0], inputs[1]);
     printf("RESULT frames=%u core0_groups=%u core1_groups=%u count=%u\n", n, groups[0], groups[1],
            counted());
+    printf("SOURCE mapped_rgb_bytes=%u copy_bytes=0\n", INPUT_N);
     printf("MEMORY rgb_bytes=%u workspace_bytes=%u psram_low_water_bytes=%u "
            "internal_low_water_bytes=%u\n",
            INPUT_N, (unsigned)(WORK_FLOATS * sizeof(float)),

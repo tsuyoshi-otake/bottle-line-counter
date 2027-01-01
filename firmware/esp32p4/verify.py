@@ -55,6 +55,29 @@ def frames(text):
     return records
 
 
+def associations(text, boxes, crossings):
+    """Return per-candidate track IDs and counted flags, in detector order."""
+    tracks = {}
+    for line in text.splitlines():
+        if line.startswith("TRACK "):
+            _, index, n, *items = line.split()
+            i = int(index)
+            require(i in boxes and i not in tracks and int(n) == len(boxes[i]) == len(items),
+                    f"Invalid TRACK at {i}")
+            tracks[i] = [tuple(map(int, item.split(","))) for item in items]
+    require(list(tracks) == list(boxes), "Incomplete TRACK records")
+    for tid, i, *_ in crossings:
+        require(i in tracks and (tid, 1) in tracks[i], f"Inconsistent TRACK and CROSS at {i}")
+    for i, items in tracks.items():
+        seen = set()
+        counted = {tid for tid, when, *_ in crossings if when <= i}
+        for tid, done in items:
+            require(tid >= 0 and (not tid or tid not in seen), f"Duplicate or invalid TRACK at {i}")
+            require(done == int(tid in counted), f"Invalid counted flag at {i}")
+            seen.add(tid)
+    return tracks
+
+
 def statistics_for(rows, trials):
     """All samples, including frame zero. P95 uses nearest rank."""
     n = len(rows)
@@ -70,6 +93,7 @@ def statistics_for(rows, trials):
                 guest_total_fps=1e6 / stats["total_us"]["mean"],
                 guest_total_over_5fps_budget=sum(r["total_us"] * 5 > 1_000_000 for r in rows),
                 guest_total_over_15fps_budget=sum(r["total_us"] * 15 > 1_000_000 for r in rows),
+                guest_total_over_25fps_budget=sum(r["total_us"] * 25 > 1_000_000 for r in rows),
                 host_mean_process_s=wall / len(trials), host_fps=n / wall,
                 host_peak_rss_kib=max(r["host_peak_rss_kib"] for r in trials))
 
@@ -90,6 +114,11 @@ def check_run(trial, directory, native, crossings):
     require(events(text) == crossings, "CROSS events differ from the native run")
     actual = frames(text)
     require(list(actual) == INDICES, "Frame indices differ")
+    assignments = associations(text, actual, crossings)
+    require(lines.count(f"INPUT core0_halves={104*(3-workers)} core1_halves={104*(workers-1)}") == 1,
+            "Unexpected pixel worker assignment")
+    require(lines.count("SOURCE mapped_rgb_bytes=294912 copy_bytes=0") == 1,
+            "Replay input does not use a mapped frame")
     max_px = max_score = 0.
     for frame, boxes in actual.items():
         require(len(boxes) == len(native[frame]), f"Box count differs at {frame}")
@@ -106,7 +135,7 @@ def check_run(trial, directory, native, crossings):
     mem = dict(zip(("rgb_bytes", "workspace_bytes", "psram_low_water_bytes", "internal_low_water_bytes"), memory))
     metrics = dict(sequence=seq, workers=workers, max_xywh_error_px=round(max_px, 7),
                    max_score_error=round(max_score, 8), memory=mem, **statistics_for(rows, [trial]))
-    return rows, metrics
+    return rows, metrics, assignments, actual
 
 
 def compute(directory, host):
@@ -117,12 +146,27 @@ def compute(directory, host):
     native, crossings = frames(host.read_text()), events(host.read_text())
     require(list(native) == INDICES, "Incomplete native reference")
     meta = json.loads((directory / "runs.json").read_text())
+    host_associations = associations(host.read_text(), native, crossings)
+    baseline_dir = ROOT / "evidence" / "v0.1.0"
+    baseline = json.loads((baseline_dir / "summary.json").read_text())
+    reference = json.loads((baseline_dir / "runs.json").read_text())
+    require(sha(baseline_dir / "runs.json") == baseline["runs_sha256"], "Baseline runs changed")
+    for key in ("model_sha256", "source_tensor_sha256"):
+        require(meta[key] == reference[key], f"Changed input: {key}")
+    old_log = baseline_dir / "run-02-2core.txt"
+    require(sha(old_log) == reference["runs"][1]["log_sha256"], "Baseline UART changed")
+    old_text = old_log.read_text()
+    old_frames = frames(old_text)
+    require(events(old_text) == crossings, "Crossings differ from v0.1.0")
+    require(baseline["gt_sha256"] == sha(gt), "Ground truth changed")
     trials = meta["runs"]
     require(trials and "".join(str(t["workers"]) for t in trials) == meta["order"], "Incomplete run order")
     rows, individual = [], []
     for seq, trial in enumerate(trials, 1):
         require(trial["sequence"] == seq, "Wrong trial sequence")
-        samples, results = check_run(trial, directory, native, crossings)
+        samples, results, assigned, detected = check_run(trial, directory, native, crossings)
+        require(assigned == host_associations, "TRACK assignments differ from native reference")
+        require(detected == old_frames, "Reported detections differ from v0.1.0")
         rows.extend(samples)
         individual.append(results)
     predictions = [dict(track_id=tid, frame_index=f, timestamp=t/1000, confirmed_at=c/1000,
@@ -138,7 +182,14 @@ def compute(directory, host):
     if len(by_workers) == 2:
         a, b = by_workers["1"], by_workers["2"]
         speedup = {k: b[k]/a[k] for k in ("guest_infer_fps", "guest_total_fps", "host_fps")}
-    report = dict(scope="Single previously seen video. The same four crossings are replayed per run. "
+    comparisons = {}
+    for key, stats in by_workers.items():
+        prev = baseline["by_workers"][key]
+        comparisons[key] = dict(guest_infer_speedup=stats["guest_infer_fps"] / prev["guest_infer_fps"],
+                                guest_total_speedup=stats["guest_total_fps"] / prev["guest_total_fps"],
+                                guest_total_time_reduction_percent=100 * (1 - prev["guest_total_fps"] / stats["guest_total_fps"]))
+    report = dict(baseline="esp32p4-v0.1.0", same_reported_detections_and_events=True,
+                  comparisons=comparisons, scope="Single previously seen video. The same four crossings are replayed per run. "
                         "Guest times are simulated. Host time includes startup, serial output and exit. "
                         "No camera input or physical ESP32-P4 performance measurement.",
                   runs_sha256=sha(directory/"runs.json"), host_trace_sha256=sha(host), gt_sha256=sha(gt),
@@ -166,7 +217,7 @@ def main():
             (directory/name).write_text(content)
         else:
             require((directory/name).read_text() == content, f"Report differs: {name}")
-    print(json.dumps({key: summary[key] for key in ("by_workers", "dual_over_single")}, indent=2))
+    print(json.dumps({key: summary[key] for key in ("by_workers", "dual_over_single", "comparisons")}, indent=2))
     score = summary["evaluation_per_run"]
     print(f'Matched {score["tp"]}/{score["ground_truth_count"]} events per run, FP={score["fp"]}, FN={score["fn"]}')
 

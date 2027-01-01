@@ -7,8 +7,8 @@
   "order": "1221",
   "workers_meaning": "CNN execution workers. Both runs boot the dual-core P4.",
   "host_scope": "Linux perf_counter_ns around the emulator process, including boot, UART and exit.",
-  "app_sha256": "909df263a4aa59ea3a957581a061a727a44bb8e90c3189e229877703f9a8f40a",
-  "app_bytes": 189264,
+  "app_sha256": "09644c4de242371d7bc910cd0ebce3dc61ec2a10897e3e36fbef800f6e192f7a",
+  "app_bytes": 202544,
   "source_tensor_sha256": "313b1bad7b1d8254fbd19329f74b148ecb35dec8934b3490833fe3e4f16d6657",
   "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
   "runs": [
@@ -31,11 +31,11 @@
         "--fail-text",
         "Rebooting..."
       ],
-      "image_sha256": "3eb567f8f53fd05a9784cd3ad6be5719122988f501d407daf36dfefefb022165",
-      "log_sha256": "f4ff09f10a1d7e90080132238c15ff7b8399e35f8cd64c20358f649d363b39f7",
-      "host_wall_ns": 114791658251,
-      "user_s": 114.154598,
-      "system_s": 0.23019099999999998,
+      "image_sha256": "2c0a3792810fd7fb8b2232ab0bee8277f80669c104115df4ff48333a1669cb21",
+      "log_sha256": "bdadc6ad8c06a411c56fd1096ea3b570aefcd236f261a2283df88249c19ac4c9",
+      "host_wall_ns": 75579062091,
+      "user_s": 75.032383,
+      "system_s": 0.159475,
       "host_peak_rss_kib": 143232
     },
     {
@@ -57,11 +57,11 @@
         "--fail-text",
         "Rebooting..."
       ],
-      "image_sha256": "43effb5483d161bb38496514eb74fc05edae6c3a95c3e5d563572d38abe447a8",
-      "log_sha256": "194e2543cc25951b0a05eb8f7e54a4d2a7e7d56c13a3e69c0a4b7168844a811e",
-      "host_wall_ns": 111370207242,
-      "user_s": 110.864579,
-      "system_s": 0.20538299999999998,
+      "image_sha256": "6a43961c12837a4d1ee9617db16eff7b5132f75d9df04099b6a7d4ba200a25c7",
+      "log_sha256": "f803a43ba5086f5296801cb817af8c1e222d17d03a390860d15216a2989ab2ee",
+      "host_wall_ns": 76477511194,
+      "user_s": 76.035292,
+      "system_s": 0.14982399999999998,
       "host_peak_rss_kib": 143232
     },
     {
@@ -83,11 +83,11 @@
         "--fail-text",
         "Rebooting..."
       ],
-      "image_sha256": "43effb5483d161bb38496514eb74fc05edae6c3a95c3e5d563572d38abe447a8",
-      "log_sha256": "194e2543cc25951b0a05eb8f7e54a4d2a7e7d56c13a3e69c0a4b7168844a811e",
-      "host_wall_ns": 117767543372,
-      "user_s": 117.138168,
-      "system_s": 0.198931,
+      "image_sha256": "6a43961c12837a4d1ee9617db16eff7b5132f75d9df04099b6a7d4ba200a25c7",
+      "log_sha256": "f803a43ba5086f5296801cb817af8c1e222d17d03a390860d15216a2989ab2ee",
+      "host_wall_ns": 76909380609,
+      "user_s": 76.283364,
+      "system_s": 0.28335899999999997,
       "host_peak_rss_kib": 143232
     },
     {
@@ -109,11 +109,11 @@
         "--fail-text",
         "Rebooting..."
       ],
-      "image_sha256": "3eb567f8f53fd05a9784cd3ad6be5719122988f501d407daf36dfefefb022165",
-      "log_sha256": "f4ff09f10a1d7e90080132238c15ff7b8399e35f8cd64c20358f649d363b39f7",
-      "host_wall_ns": 117954379644,
-      "user_s": 117.31,
-      "system_s": 0.193414,
+      "image_sha256": "2c0a3792810fd7fb8b2232ab0bee8277f80669c104115df4ff48333a1669cb21",
+      "log_sha256": "bdadc6ad8c06a411c56fd1096ea3b570aefcd236f261a2283df88249c19ac4c9",
+      "host_wall_ns": 72523716726,
+      "user_s": 72.117422,
+      "system_s": 0.114396,
       "host_peak_rss_kib": 143232
     }
   ]
