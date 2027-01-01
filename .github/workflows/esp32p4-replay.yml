@@ -32,13 +32,13 @@ jobs:
         run: |
           set -euo pipefail
           cd firmware/esp32p4
-          base=https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.1.0
-          for asset in esp32p4-replay-v0.1.0.zip bottle-esp32p4-demo.mp4 SHA256SUMS; do
+          base=https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.2.0
+          for asset in esp32p4-replay-v0.2.0.zip bottle-esp32p4-demo.mp4 SHA256SUMS; do
             curl --retry 3 -fsSL "$base/$asset" -o "$asset"
           done
           sha256sum -c SHA256SUMS
-          echo '5afdd7b22beaf7adf0e292d1c1dd2531284b285c94a43251b1a947ef51e5b094  bottle-esp32p4-demo.mp4' | sha256sum -c -
-          python unpack_release.py esp32p4-replay-v0.1.0.zip
+          echo '753850540758d0c6c6d7eafb7a6c29b7dda4ec54284344e5954d6d5c36a6c3f4  bottle-esp32p4-demo.mp4' | sha256sum -c -
+          python unpack_release.py esp32p4-replay-v0.2.0.zip
       - name: Get Espressif ESP Emulator 1.7.0 and verify its archive
         run: |
           set -euo pipefail
@@ -57,7 +57,7 @@ jobs:
           [[ "$ORDER" == 2 || "$ORDER" == 1221 ]]
           esp-emu --version
           python benchmark.py --order "$ORDER" --out local-results
-          grep -ahE '^(DENSE4|WORKER|CROSS|RESULT|MEMORY|P4_RUN_FINISHED)' local-results/run-*.txt
+          grep -ahE '^(DENSE4|WORKER|CROSS|INPUT|SOURCE|RESULT|MEMORY|P4_RUN_FINISHED)' local-results/run-*.txt
       - name: Compare detections and crossings against native C and the original labels
         run: |
           set -euo pipefail
@@ -72,13 +72,15 @@ jobs:
           report = json.loads(Path("local-results/summary.json").read_text())
           score = report["evaluation_per_run"]
           assert (score["tp"], score["fp"], score["fn"]) == (4, 0, 0)
+          assert report["same_reported_detections_and_events"]
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
-              print("### ESP32-P4 replay of the published image", file=out)
-              print("104 RGB inputs per trial. 4/4 events matched on the same known recording. No physical hardware was timed.\n", file=out)
-              print("|CNN workers|Trials|Guest inference ms|Guest read-to-count ms|Guest FPS|Host process FPS|", file=out)
-              print("|---:|---:|---:|---:|---:|---:|", file=out)
+              print("### ESP32-P4 v0.2.0 replay of the published image", file=out)
+              print("104 inputs. 441 reported detections match v0.1.0. 4/4 events match the known recording. No physical hardware was timed.\n", file=out)
+              print("|CNN workers|Trials|Guest inference ms|Guest read-to-count ms|Guest FPS|vs v0.1.0 (guest)|Host process FPS|", file=out)
+              print("|---:|---:|---:|---:|---:|---:|---:|", file=out)
               for key, stats in report["by_workers"].items():
                   infer = stats["guest"]["infer_us"]["mean"] / 1000
                   total = stats["guest"]["total_us"]["mean"] / 1000
-                  print(f"|{key}|{stats['runs']}|{infer:.3f}|{total:.3f}|{stats['guest_total_fps']:.3f}|{stats['host_fps']:.3f}|", file=out)
+                  gain = report['comparisons'][key]['guest_total_speedup']
+                  print(f"|{key}|{stats['runs']}|{infer:.3f}|{total:.3f}|{stats['guest_total_fps']:.3f}|{gain:.3f}x|{stats['host_fps']:.3f}|", file=out)
           PY
