@@ -4,6 +4,7 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+import os
 import platform
 import shutil
 import subprocess
@@ -40,10 +41,12 @@ def run(chip, target):
              '--exit-on','HL_RUN_FINISHED','--fail-text','Rebooting...']
         with (target/name).open('wb') as out:
             t=time.perf_counter_ns()
+            # Pin emulator verbosity so diagnostics do not repeat the exit marker.
             subprocess.run(cmd,cwd=ROOT,stdout=out,stderr=subprocess.STDOUT,
+                           env={**os.environ, 'RUST_LOG': 'warn'},
                            stdin=subprocess.DEVNULL,timeout=180,check=True)
             ns=time.perf_counter_ns()-t
-        assert b'HL_RUN_FINISHED' in (target/name).read_bytes()
+        assert (target/name).read_bytes().splitlines().count(b'HL_RUN_FINISHED') == 1
         meta['runs'].append(dict(log=name,workers=w,command=cmd,host_wall_ns=ns,
                                  log_sha256=digest(target/name),image_sha256=digest(image)))
         print(name,ns,flush=True)

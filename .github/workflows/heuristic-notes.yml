@@ -1,0 +1,28 @@
+name: Document the emulator log level for the v0.1.0 download
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/heuristic-notes.yml']
+permissions:
+  contents: write
+jobs:
+  update-notes:
+    if: github.repository == 'tsuyoshi-otake/bottle-line-counter' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Append log instructions only if the original notes still match the release tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          notes=docs/release-heuristic-v0.1.0.md
+          tag=heuristic-v0.1.0
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$notes?ref=$tag" > original.md
+          echo "04bd29f90f23209572423246268a03b7948af9ba8fba4943adbb1a266b0a4e3f  original.md" | sha256sum -c -
+          test "$(gh release view "$tag" --json body --jq .body)" = "$(cat original.md)"
+          gh release edit "$tag" --notes-file "$notes"
+          test "$(gh release view "$tag" --json body --jq .body)" = "$(cat "$notes")"

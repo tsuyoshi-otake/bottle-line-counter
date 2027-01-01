@@ -6,6 +6,8 @@
 
 [比較動画を見る](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-dense4-vs-hl.mp4) · [単一Cファイル 4,596 B](firmware/heuristic/bottle-hl5k.c) · [実行用ZIP](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-hl5k-esp32-v0.1.0.zip) · [学習方法・測定条件・再現手順](firmware/heuristic/) · [リリース](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/heuristic-v0.1.0)
 
+[実行用ZIPの再現手順](firmware/heuristic/)を使う場合は、実行前に `export RUST_LOG=warn` を設定してください。v0.1.0のログ照合に必要です。
+
 ## ESP32で2つの方式を比較する
 
 EspressifのESP Emulator v1.7.0で、同じ実写104枚を2コアで処理しました。画像のマッピングから検出・追跡・計数、マッピング解放までの**1枚あたりの平均仮想処理時間**です。撮影、動画復号、切り出し、縮小、描画、ログ出力は含みません。実機の速度は未測定です。

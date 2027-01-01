@@ -1,5 +1,7 @@
 ## 整数演算だけでボトルを検出・追跡・計数
 
+**再現時のログ設定**　ZIPを使う際は、リプレイの前に `export RUST_LOG=warn` を実行してください。ESP Emulator 1.7.0の既定の情報ログでは、終了文字列がもう一度引用され、ZIP内の集計スクリプトが二重終了と判定する場合があります。[最新の再現手順](https://github.com/tsuyoshi-otake/bottle-line-counter/tree/main/firmware/heuristic/)にこの設定を追記しました。配布イメージ・計測結果に変更はありません。
+
 [比較動画（20.68秒）](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-dense4-vs-hl.mp4) · [実行用ZIP](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-hl5k-esp32-v0.1.0.zip) · [単一Cファイル](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-hl5k.c) · [実行手順と測定記録](https://github.com/tsuyoshi-otake/bottle-line-counter/tree/heuristic-v0.1.0/firmware/heuristic)
 
 ESP Emulator 1.7.0で、製造ラインの同じ104枚を2コアで処理しました。表の数値は画像マッピングから計数・解放までの1枚あたりの平均仮想時間です。

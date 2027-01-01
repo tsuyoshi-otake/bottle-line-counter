@@ -143,6 +143,8 @@ python firmware/heuristic/verify_results.py
 
 ### エミュレーターで両方式を実行
 
+**v0.1.0のZIPで実行する前に `export RUST_LOG=warn` を設定してください。** ESP Emulatorの既定の情報ログは終了文字列を引用するため、ZIP内の検証器が終了を二重に検出することがあります。以下は計測時と同じログレベルを使います。既に実行済みの場合は新しい出力先を使ってください。mainの検証器はシリアル出力の終了行を完全一致で識別します。
+
 [公式配布版](https://github.com/espressif/esp-emulator/releases/tag/v1.7.0) のLinux x86-64版を導入し、同じシェルで続ける。既に導入済みなら `esp-emu --version` から実行する。ネットワーク接続が必要なのはツールやPython依存の取得時だけ。再実行時は新しい出力先を指定する。
 
 ```bash
@@ -151,6 +153,7 @@ curl -fL "https://github.com/espressif/esp-emulator/releases/download/v1.7.0/$em
 echo "1f76d0a7857846cbbb5d2f0c2ab56bc1c3109097722e003b859b9c6b544dc95d  $emu.tar.gz" | sha256sum -c -
 tar -xzf "$emu.tar.gz"
 export PATH="$PWD/$emu:$PATH"
+export RUST_LOG=warn
 esp-emu --version
 cd firmware/heuristic
 python run.py s3 --out out/s3

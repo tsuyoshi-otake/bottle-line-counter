@@ -66,8 +66,10 @@ def validate(path):
                     stream=parse_log(file)
                     if algo=='hl':
                         require(stream==host,'Changed HL result at '+str(file))
-                        require(f'HL chip=esp32{chip} workers={workers} input=512x192 frames=104 stride=5 source_fps=25' in text
-                                and text.count('HL_RUN_FINISHED')==1,'Invalid S3/P4 replay')
+                        lines = text.splitlines()
+                        start = f'HL chip=esp32{chip} workers={workers} input=512x192 frames=104 stride=5 source_fps=25'
+                        require(lines.count(start) == 1 and lines.count('HL_RUN_FINISHED') == 1,
+                                f'Expected one firmware header and completion line in {file}')
                     else:
                         require(stream==parse_log(dense/ref['runs'][1]['log']),'Changed Dense4 track output')
                     rows=(PATTERN if algo=='hl' else BASE).findall(text)

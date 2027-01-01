@@ -75,6 +75,8 @@ jobs:
           echo "1f76d0a7857846cbbb5d2f0c2ab56bc1c3109097722e003b859b9c6b544dc95d  $emu.tar.gz" | sha256sum -c -
           tar -xzf "$emu.tar.gz"
           export PATH="$PWD/$emu:$PATH"
+          # Match the logging level used when the byte-exact reference traces were captured.
+          export RUST_LOG=warn
           cd replay/firmware/heuristic
           python run.py s3 --out out/s3
           python run.py p4 --out out/p4
