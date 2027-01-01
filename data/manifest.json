@@ -999,6 +999,76 @@
       "flash_image_sha256": "6a43961c12837a4d1ee9617db16eff7b5132f75d9df04099b6a7d4ba200a25c7",
       "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
       "rgb_sha256": "313b1bad7b1d8254fbd19329f74b148ecb35dec8934b3490833fe3e4f16d6657"
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "CC-BY-3.0",
+      "author": "Work With Sounds / La Fonderie",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "path": "docs/images/esp32s3.webp",
+      "kind": "demo_preview",
+      "sha256": "43420c7e4e42f867e69853b80702d7c88aa5270e117ee3d3d43023af3bb12ac8",
+      "bytes": 303436,
+      "parent_source_sha256": "d0f2bf750d2144278719031afda035b2f937545170cd0a5a1ddc921a2017258e",
+      "modifications": "Animated preview from 7.00 to 11.40 s of the ESP32-S3 demo, reduced to 432x576 at 5 FPS.",
+      "release_tag": "esp32s3-v0.1.0",
+      "uart_sha256": "04451293ca215fff023d55d76d0fdc7f4fcaf03bdf23a422ef59f3f17a11fa2c",
+      "baseline_sha256": "5f41d10dfbd44da89e2ddcfee06f22ed39a2a22d5a3b93e6b66b0989e30c1717"
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "CC-BY-3.0",
+      "author": "Work With Sounds / La Fonderie",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "path": "demo/esp32s3-v0.1.0/bottle-esp32s3-demo.mp4",
+      "kind": "video_demo",
+      "sha256": "d0f2bf750d2144278719031afda035b2f937545170cd0a5a1ddc921a2017258e",
+      "bytes": 4027013,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "modifications": "Silent H.264 at 1080x1440. Sampled and resized real video with boxes, track IDs, line events and one/two-worker simulated throughput from the ESP32-S3 replay.",
+      "release_tag": "esp32s3-v0.1.0",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0/bottle-esp32s3-demo.mp4",
+      "uart_sha256": "04451293ca215fff023d55d76d0fdc7f4fcaf03bdf23a422ef59f3f17a11fa2c",
+      "baseline_sha256": "5f41d10dfbd44da89e2ddcfee06f22ed39a2a22d5a3b93e6b66b0989e30c1717"
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "Multiple, see licenses/ in the ZIP",
+      "author": "Tsuyoshi Otake (code and model), Work With Sounds / La Fonderie (frames), ESP-IDF and linked library authors",
+      "license_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/esp32s3-v0.1.0/THIRD_PARTY_LICENSES.md",
+      "acquired_date": "2027-01-01",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications",
+        "Retain project and component notices and see licenses/ in the ZIP"
+      ],
+      "path": "demo/esp32s3-v0.1.0/esp32s3-replay-v0.1.0.zip",
+      "kind": "firmware_replay_archive",
+      "sha256": "467228dfebac9d84b83d2de80de8e78752665654947454c1bef5b4447abd2947",
+      "bytes": 24204946,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "modifications": "ESP32-S3 dual-worker flash replay with 104 cropped and resized RGB frames, model and licenses.",
+      "release_tag": "esp32s3-v0.1.0",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0/esp32s3-replay-v0.1.0.zip",
+      "frame_license": "CC-BY-3.0",
+      "frame_license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "model_license": "MIT",
+      "flash_image_sha256": "1c2dac2e020e3beaf6fc49c5c82b51bb2e1437ee0f5284d4f748f6280492e8d9",
+      "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
+      "rgb_sha256": "313b1bad7b1d8254fbd19329f74b148ecb35dec8934b3490833fe3e4f16d6657"
     }
   ]
 }

@@ -4,3 +4,6 @@
 *.png binary
 firmware/esp32p4/evidence/run-*.txt -text -diff
 firmware/esp32p4/evidence/v0.1.0/run-*.txt -text -diff
+*.webp binary
+firmware/esp32s3/evidence/run-*.txt -text -diff
+firmware/esp32s3/direct/run-*.txt -text -diff

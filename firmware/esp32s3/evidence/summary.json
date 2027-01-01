@@ -1,0 +1,460 @@
+{
+  "baseline": "esp32p4-v0.2.0",
+  "same_reported_detections_and_events": true,
+  "comparisons": {
+    "1": {
+      "guest_infer_speedup": 0.5985630779422427,
+      "guest_total_speedup": 0.5985048388083019,
+      "guest_total_time_reduction_percent": -67.08302676234422
+    },
+    "2": {
+      "guest_infer_speedup": 0.5988617247765041,
+      "guest_total_speedup": 0.5987433792264815,
+      "guest_total_time_reduction_percent": -67.01646058982784
+    }
+  },
+  "scope": "Single previously seen video. The same four crossings are replayed per run. Guest times are simulated. Host time includes startup, serial output and exit. No camera input or physical ESP32-S3 performance measurement.",
+  "runs_sha256": "ba6499d8a83c0672e4f447b8fb76e48a22ec75ee6890113b2e373eedff5f3b2e",
+  "host_trace_sha256": "adea668e5503b5b72a377bf031ae863db44c57817552b59ad2db80e26d4e9914",
+  "gt_sha256": "a36bcf25bd61e085b6ca3cfde11c0292075025432c07547539f15505cbff9481",
+  "frames_per_run": 104,
+  "candidates_per_run": 441,
+  "predictions_per_run": [
+    {
+      "track_id": 8,
+      "frame_index": 200,
+      "timestamp": 7.783,
+      "confirmed_at": 8.0,
+      "point": [
+        652.8,
+        591
+      ],
+      "count": 1,
+      "direction": 1
+    },
+    {
+      "track_id": 10,
+      "frame_index": 255,
+      "timestamp": 10.083,
+      "confirmed_at": 10.2,
+      "point": [
+        652.8,
+        582
+      ],
+      "count": 2,
+      "direction": 1
+    },
+    {
+      "track_id": 11,
+      "frame_index": 310,
+      "timestamp": 12.282,
+      "confirmed_at": 12.4,
+      "point": [
+        652.8,
+        591
+      ],
+      "count": 3,
+      "direction": 1
+    },
+    {
+      "track_id": 13,
+      "frame_index": 365,
+      "timestamp": 14.482,
+      "confirmed_at": 14.6,
+      "point": [
+        652.8,
+        565
+      ],
+      "count": 4,
+      "direction": 1
+    }
+  ],
+  "evaluation_per_run": {
+    "ground_truth_count": 4,
+    "predicted_count": 4,
+    "absolute_error": 0,
+    "relative_error": 0.0,
+    "relative_error_percent": 0.0,
+    "net_count_agreement": 1.0,
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "duplicate_count": 0,
+    "missed_count": 0,
+    "false_count": 0,
+    "duplicate_rate_per_gt": 0.0,
+    "missed_rate_per_gt": 0.0,
+    "false_rate_per_gt": 0.0,
+    "event_error_rate_per_gt": 0.0,
+    "matching": {
+      "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+      "time_tolerance_s": 0.25,
+      "line_coordinate_tolerance_px": 80.0,
+      "normal_axis_tolerance_px": 80.0,
+      "time_definition": "geometric crossing timestamp, not confirmed_at",
+      "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+    },
+    "matches": [
+      {
+        "gt_index": 0,
+        "prediction_index": 0,
+        "gt_id": 1,
+        "track_id": 8,
+        "gt_timestamp": 7.88,
+        "predicted_timestamp": 7.783,
+        "absolute_time_error_s": 0.09699999999999953,
+        "line_coordinate_error_px": 8.0
+      },
+      {
+        "gt_index": 1,
+        "prediction_index": 1,
+        "gt_id": 2,
+        "track_id": 10,
+        "gt_timestamp": 10.12,
+        "predicted_timestamp": 10.083,
+        "absolute_time_error_s": 0.036999999999999034,
+        "line_coordinate_error_px": 1.0
+      },
+      {
+        "gt_index": 2,
+        "prediction_index": 2,
+        "gt_id": 3,
+        "track_id": 11,
+        "gt_timestamp": 12.34,
+        "predicted_timestamp": 12.282,
+        "absolute_time_error_s": 0.05799999999999983,
+        "line_coordinate_error_px": 8.0
+      },
+      {
+        "gt_index": 3,
+        "prediction_index": 3,
+        "gt_id": 4,
+        "track_id": 13,
+        "gt_timestamp": 14.54,
+        "predicted_timestamp": 14.482,
+        "absolute_time_error_s": 0.05799999999999983,
+        "line_coordinate_error_px": 18.0
+      }
+    ],
+    "duplicates": [],
+    "false_events": [],
+    "missed_events": [],
+    "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it."
+  },
+  "individual": [
+    {
+      "sequence": 1,
+      "workers": 1,
+      "max_xywh_error_px": 0.05,
+      "max_score_error": 5e-05,
+      "memory": {
+        "rgb_bytes": 294912,
+        "workspace_bytes": 1769472,
+        "psram_low_water_bytes": 6616832,
+        "internal_low_water_bytes": 255108
+      },
+      "runs": 1,
+      "samples": 104,
+      "guest": {
+        "read_us": {
+          "mean": 40.01923076923077,
+          "p50": 40.0,
+          "p95": 40,
+          "maximum": 44
+        },
+        "infer_us": {
+          "mean": 130864.65384615384,
+          "p50": 130860.0,
+          "p95": 130900,
+          "maximum": 130916
+        },
+        "track_us": {
+          "mean": 84.54807692307692,
+          "p50": 113.0,
+          "p95": 169,
+          "maximum": 176
+        },
+        "total_us": {
+          "mean": 130989.22115384616,
+          "p50": 131014.0,
+          "p95": 131073,
+          "maximum": 131090
+        },
+        "cpu0_infer_cycles": {
+          "mean": 31407470.028846152,
+          "p50": 31406499.5,
+          "p95": 31415781,
+          "maximum": 31419889
+        }
+      },
+      "guest_infer_fps": 7.64148278858868,
+      "guest_total_fps": 7.634215939229879,
+      "guest_total_over_5fps_budget": 0,
+      "guest_total_over_15fps_budget": 104,
+      "guest_total_over_25fps_budget": 104,
+      "host_mean_process_s": 34.172671828,
+      "host_fps": 3.0433675342524933,
+      "host_peak_rss_kib": 143232
+    },
+    {
+      "sequence": 2,
+      "workers": 2,
+      "max_xywh_error_px": 0.05,
+      "max_score_error": 5e-05,
+      "memory": {
+        "rgb_bytes": 294912,
+        "workspace_bytes": 1769472,
+        "psram_low_water_bytes": 6616832,
+        "internal_low_water_bytes": 246808
+      },
+      "runs": 1,
+      "samples": 104,
+      "guest": {
+        "read_us": {
+          "mean": 40.00961538461539,
+          "p50": 40.0,
+          "p95": 40,
+          "maximum": 41
+        },
+        "infer_us": {
+          "mean": 65853.68269230769,
+          "p50": 65850.0,
+          "p95": 65890,
+          "maximum": 65925
+        },
+        "track_us": {
+          "mean": 84.53846153846153,
+          "p50": 113.0,
+          "p95": 169,
+          "maximum": 176
+        },
+        "total_us": {
+          "mean": 65978.23076923077,
+          "p50": 66000.5,
+          "p95": 66068,
+          "maximum": 66099
+        },
+        "cpu0_infer_cycles": {
+          "mean": 15804772.173076924,
+          "p50": 15803877.0,
+          "p95": 15813444,
+          "maximum": 15821904
+        }
+      },
+      "guest_infer_fps": 15.185179615122863,
+      "guest_total_fps": 15.156514328152527,
+      "guest_total_over_5fps_budget": 0,
+      "guest_total_over_15fps_budget": 0,
+      "guest_total_over_25fps_budget": 104,
+      "host_mean_process_s": 30.705493239,
+      "host_fps": 3.3870161013374105,
+      "host_peak_rss_kib": 143232
+    },
+    {
+      "sequence": 3,
+      "workers": 2,
+      "max_xywh_error_px": 0.05,
+      "max_score_error": 5e-05,
+      "memory": {
+        "rgb_bytes": 294912,
+        "workspace_bytes": 1769472,
+        "psram_low_water_bytes": 6616832,
+        "internal_low_water_bytes": 246808
+      },
+      "runs": 1,
+      "samples": 104,
+      "guest": {
+        "read_us": {
+          "mean": 40.00961538461539,
+          "p50": 40.0,
+          "p95": 40,
+          "maximum": 41
+        },
+        "infer_us": {
+          "mean": 65853.68269230769,
+          "p50": 65850.0,
+          "p95": 65890,
+          "maximum": 65925
+        },
+        "track_us": {
+          "mean": 84.53846153846153,
+          "p50": 113.0,
+          "p95": 169,
+          "maximum": 176
+        },
+        "total_us": {
+          "mean": 65978.23076923077,
+          "p50": 66000.5,
+          "p95": 66068,
+          "maximum": 66099
+        },
+        "cpu0_infer_cycles": {
+          "mean": 15804772.173076924,
+          "p50": 15803877.0,
+          "p95": 15813444,
+          "maximum": 15821904
+        }
+      },
+      "guest_infer_fps": 15.185179615122863,
+      "guest_total_fps": 15.156514328152527,
+      "guest_total_over_5fps_budget": 0,
+      "guest_total_over_15fps_budget": 0,
+      "guest_total_over_25fps_budget": 104,
+      "host_mean_process_s": 33.360243567,
+      "host_fps": 3.1174832339316896,
+      "host_peak_rss_kib": 143232
+    },
+    {
+      "sequence": 4,
+      "workers": 1,
+      "max_xywh_error_px": 0.05,
+      "max_score_error": 5e-05,
+      "memory": {
+        "rgb_bytes": 294912,
+        "workspace_bytes": 1769472,
+        "psram_low_water_bytes": 6616832,
+        "internal_low_water_bytes": 255108
+      },
+      "runs": 1,
+      "samples": 104,
+      "guest": {
+        "read_us": {
+          "mean": 40.01923076923077,
+          "p50": 40.0,
+          "p95": 40,
+          "maximum": 44
+        },
+        "infer_us": {
+          "mean": 130864.65384615384,
+          "p50": 130860.0,
+          "p95": 130900,
+          "maximum": 130916
+        },
+        "track_us": {
+          "mean": 84.54807692307692,
+          "p50": 113.0,
+          "p95": 169,
+          "maximum": 176
+        },
+        "total_us": {
+          "mean": 130989.22115384616,
+          "p50": 131014.0,
+          "p95": 131073,
+          "maximum": 131090
+        },
+        "cpu0_infer_cycles": {
+          "mean": 31407470.028846152,
+          "p50": 31406499.5,
+          "p95": 31415781,
+          "maximum": 31419889
+        }
+      },
+      "guest_infer_fps": 7.64148278858868,
+      "guest_total_fps": 7.634215939229879,
+      "guest_total_over_5fps_budget": 0,
+      "guest_total_over_15fps_budget": 104,
+      "guest_total_over_25fps_budget": 104,
+      "host_mean_process_s": 33.479154006,
+      "host_fps": 3.1064106333559542,
+      "host_peak_rss_kib": 143232
+    }
+  ],
+  "by_workers": {
+    "1": {
+      "runs": 2,
+      "samples": 208,
+      "guest": {
+        "read_us": {
+          "mean": 40.01923076923077,
+          "p50": 40.0,
+          "p95": 40,
+          "maximum": 44
+        },
+        "infer_us": {
+          "mean": 130864.65384615384,
+          "p50": 130860.0,
+          "p95": 130900,
+          "maximum": 130916
+        },
+        "track_us": {
+          "mean": 84.54807692307692,
+          "p50": 113.0,
+          "p95": 169,
+          "maximum": 176
+        },
+        "total_us": {
+          "mean": 130989.22115384616,
+          "p50": 131014.0,
+          "p95": 131073,
+          "maximum": 131090
+        },
+        "cpu0_infer_cycles": {
+          "mean": 31407470.028846152,
+          "p50": 31406499.5,
+          "p95": 31415781,
+          "maximum": 31419889
+        }
+      },
+      "guest_infer_fps": 7.64148278858868,
+      "guest_total_fps": 7.634215939229879,
+      "guest_total_over_5fps_budget": 0,
+      "guest_total_over_15fps_budget": 208,
+      "guest_total_over_25fps_budget": 208,
+      "host_mean_process_s": 33.825912917,
+      "host_fps": 3.0745659475677414,
+      "host_peak_rss_kib": 143232
+    },
+    "2": {
+      "runs": 2,
+      "samples": 208,
+      "guest": {
+        "read_us": {
+          "mean": 40.00961538461539,
+          "p50": 40.0,
+          "p95": 40,
+          "maximum": 41
+        },
+        "infer_us": {
+          "mean": 65853.68269230769,
+          "p50": 65850.0,
+          "p95": 65890,
+          "maximum": 65925
+        },
+        "track_us": {
+          "mean": 84.53846153846153,
+          "p50": 113.0,
+          "p95": 169,
+          "maximum": 176
+        },
+        "total_us": {
+          "mean": 65978.23076923077,
+          "p50": 66000.5,
+          "p95": 66068,
+          "maximum": 66099
+        },
+        "cpu0_infer_cycles": {
+          "mean": 15804772.173076924,
+          "p50": 15803877.0,
+          "p95": 15813444,
+          "maximum": 15821904
+        }
+      },
+      "guest_infer_fps": 15.185179615122863,
+      "guest_total_fps": 15.156514328152527,
+      "guest_total_over_5fps_budget": 0,
+      "guest_total_over_15fps_budget": 0,
+      "guest_total_over_25fps_budget": 208,
+      "host_mean_process_s": 32.032868403,
+      "host_fps": 3.2466652280899075,
+      "host_peak_rss_kib": 143232
+    }
+  },
+  "dual_over_single": {
+    "guest_infer_fps": 1.9872032739247252,
+    "guest_total_fps": 1.9853400072518095,
+    "host_fps": 1.0559751468848186
+  }
+}

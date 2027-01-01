@@ -1,5 +1,7 @@
 # ESP32-P4でボトルを数える
 
+[ESP32-S3との同一入力での性能比較](../esp32s3/README.md#速度と処理範囲) · [S3のデモ動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0/bottle-esp32s3-demo.mp4)
+
 [実行イメージ](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.2.0/esp32p4-replay-v0.2.0.zip) · [スマホ向け動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.2.0/bottle-esp32p4-demo.mp4) · [測定結果](evidence/summary.json) · [フレーム別CSV](evidence/samples.csv) · [PC版](../../README.md)
 
 **Espressif公式のESP EmulatorでESP32-P4向けのCコードを動かし、実写映像の通過4件をすべて照合できました。** v0.2.0ではモデルを4,422バイトに保ち、2コアの仮想時間で画像読込から追跡・計数までを87.07 msから39.50 msに短縮しました。処理速度は11.48 FPSから**25.31 FPS（2.20倍）**になりました。実機、カメラ入力、消費電力は未検証です。

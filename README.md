@@ -2,7 +2,9 @@
 
 **4,422バイトのCNNで、製造ラインを流れる透明なボトルを検出します。** ボトルをIDで追跡し、検出枠の中心が黄色い計測線を右から左へ通過したときに1本だけ加算します。モデルと素材を用意すれば、GPUもインターネット接続も不要です。
 
-[スマホで縦動画を見る](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb-mobile.mp4) · [原映像との比較動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb.mp4) · [学習済みモデル](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/v0.3.0) · [ESP32-P4版](firmware/esp32p4/) · [P4の実行動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.2.0/bottle-esp32p4-demo.mp4)
+[スマホで縦動画を見る](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb-mobile.mp4) · [原映像との比較動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb.mp4) · [学習済みモデル](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/v0.3.0)
+
+[ESP32-S3版](firmware/esp32s3/) · [S3の実行動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0/bottle-esp32s3-demo.mp4) · [ESP32-P4版](firmware/esp32p4/) · [P4の実行動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32p4-v0.2.0/bottle-esp32p4-demo.mp4)
 
 [![左が工場の原映像、右がAIによる追跡結果。10.20秒で累計2本](docs/images/demo.jpg)](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb.mp4)
 
@@ -49,6 +51,45 @@
 5 KBの上限は5,000バイトで、対象は推論用モデルファイルです。PC版は重みを起動時にFP32へ展開し、パラメータだけで28,244バイトを使います。作業用メモリとプログラムは別途必要です。互換性確認用のONNXは44,365バイトです。[バイト単位の内訳](reports/v3/audit/cnn_dense4_audit.json)
 
 [tiny-vision](https://github.com/tsuyoshi-otake/tiny-vision) を参考に、ASCII文字の累乗を64ビットで意図的にオーバーフローさせ、3×3のフィルターを生成する [Power8](src/detection/tiny5k_codec.py) も実装しました。検証区間の正解2件に対してPower8は3件、Dense4は2件と判定したため、デモにはDense4を採用しました。
+
+## ESP32-S3とESP32-P4を比較する
+
+**同じ4,422バイトのモデルで、ESP32-S3は15.16 FPS、ESP32-P4は25.31 FPSでした。** EspressifのESP Emulator v1.7.0で、画像の読み込みから検出・追跡・計数までの仮想時間を測りました。実機やカメラの速度は未測定です。
+
+| 対象と設定 | 1コア | 2コア | 2コアの平均処理時間 | 通過イベント |
+|---|---:|---:|---:|---:|
+| S3 移植直後（240 MHz・PSRAM 8 MiB） | 6.71 FPS | 13.31 FPS | 75.12 ms | 4/4本 |
+| [S3 v0.1.0](firmware/esp32s3/)（240 MHz・PSRAM 8 MiB） | 7.63 FPS | **15.16 FPS** | 65.98 ms | 4/4本 |
+| [P4 v0.2.0](firmware/esp32p4/)（400 MHz・PSRAM 32 MiB） | 12.76 FPS | **25.31 FPS** | 39.50 ms | 4/4本 |
+
+各構成で同じ512×192のRGB画像104枚を使い、推論を1→2→2→1コアの順で実行しました。S3では1×1畳み込みを12画素ずつ処理し、活性化関数の補間に使う傾きを事前計算して、2コアの処理速度を移植直後から13.8%改善しました。
+
+**S3とP4の検出候補441件、追跡ID、通過時刻はログの出力精度で一致**しました。各回とも重複・漏れ・余分な計数は0件です。元映像から毎秒5枚を抽出しており、全試行で同じ4本を評価しています。ホストPCの実経過時間は、S3最適化後の2コアで起動・ログ出力・終了を含めて104枚あたり平均32.03秒でした。
+
+### ESP32-S3のデモ動画
+
+[![S3の実行結果。透明ボトルが計測線を越えるとIDの表示が緑に変わり、2本目を加算する](docs/images/esp32s3.webp)](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0/bottle-esp32s3-demo.mp4)
+
+[全編を見る（MP4・20.68秒）](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0/bottle-esp32s3-demo.mp4) · [S3のリリース](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/esp32s3-v0.1.0) · [計測ログと集計](firmware/esp32s3/evidence/) · [各通過時刻と再測定手順](firmware/esp32s3/README.md)
+
+動画は実写に2コアでの検出結果を重ね、元の時間軸で再生しています。映像は [Capping machine in action](https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm)（Work With Sounds / La Fonderie、[CC BY 3.0](VIDEO_CREDITS.md)）を加工しました。
+
+### ESP32-S3をビルドせずに試す
+
+[ESP Emulator v1.7.0の導入手順](firmware/esp32s3/README.md#準備) に沿って `esp-emu` をPATHに追加し、Linuxの空の作業ディレクトリで実行します。**リプレイ用の32 MiBイメージはエミュレーター専用です。実機に書き込まないでください。**
+
+```bash
+set -e
+base=https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0
+curl -fL "$base/esp32s3-replay-v0.1.0.zip" -o esp32s3-replay-v0.1.0.zip
+echo '467228dfebac9d84b83d2de80de8e78752665654947454c1bef5b4447abd2947  esp32s3-replay-v0.1.0.zip' | sha256sum -c -
+unzip -q esp32s3-replay-v0.1.0.zip -d s3-replay
+(cd s3-replay && sha256sum -c SHA256SUMS)
+esp-emu --chip esp32s3 --firmware s3-replay/replay-2.bin --psram-size 8M \
+  --timeout 3600s --exit-on S3_RUN_FINISHED --fail-text 'Rebooting...'
+```
+
+`CROSS` が4行、`RESULT frames=104 core0_groups=1352 core1_groups=1352 count=4`、最後に `S3_RUN_FINISHED` が出れば完了です。[実行ログ](firmware/esp32s3/evidence/run-02-2core.txt)で通過IDと時刻を確認できます。
 
 ## ESP32-P4で動かす
 

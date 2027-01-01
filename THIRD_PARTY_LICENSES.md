@@ -23,9 +23,9 @@
 
 配布アプリに第三者の実行ファイルを組み込む場合、ライブラリ、コーデック、特許の条件は配布先と利用形態に応じて別途確認してください。
 
-## ESP32-P4 版の配布物
+## ESP32-S3・ESP32-P4 版の配布物
 
-[ESP32-P4 向けリリース](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/esp32p4-v0.2.0) の独自コードとDense4モデルはMITです。フラッシュイメージに含まれる104枚のRGB画像とデモ動画には[原映像のCC BY 3.0](VIDEO_CREDITS.md)が適用されます。再配布時はZIP内のライセンス表示も保持してください。
+[ESP32-S3 向けリリース](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/esp32s3-v0.1.0) と [ESP32-P4 向けリリース](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/esp32p4-v0.2.0) の独自コードとDense4モデルはMITです。フラッシュイメージに含まれる104枚のRGB画像とデモ動画には[原映像のCC BY 3.0](VIDEO_CREDITS.md)が適用されます。再配布時はZIP内のライセンス表示も保持してください。
 
 - [ESP-IDF v6.1.1](https://github.com/espressif/esp-idf/tree/v6.1.1) のリンク済みコンポーネントはApache-2.0、FreeRTOSはMITなど、各コンポーネントの条件に従います。ブートローダーとアプリについて、esp-idf-sbomで生成した著作権表示・ライセンス一覧をZIP内の `licenses/` に収めました。複数から選択できる場合はApache-2.0を優先しました。
 - ツールチェーンは今回の自動集計の対象外だったため、Picolibc、Newlib、GCCランタイムのライセンスと例外条項を別途同梱しました。ライセンス一覧はビルド時の構成に基づきます。
