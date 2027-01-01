@@ -70,7 +70,7 @@ esp-emu --chip esp32p4 --firmware replay-2.bin --psram-size 32M \
   --timeout 3600s --exit-on P4_RUN_FINISHED --fail-text 'Rebooting...'
 ```
 
-`CROSS` が4行出た後、`RESULT frames=104 core0_groups=1352 core1_groups=1352 count=4` と `P4_RUN_FINISHED` が出れば完了です。[実際の出力例](firmware/esp32p4/evidence/run-02-2core.txt)
+`CROSS` が4行出た後、`RESULT frames=104 core0_groups=1352 core1_groups=1352 count=4` と `P4_RUN_FINISHED` が出れば完了です。[実際の出力例](firmware/esp32p4/evidence/run-02-2core.txt) · [GitHub Actionsでの再実行](https://github.com/tsuyoshi-otake/bottle-line-counter/actions/workflows/esp32p4-replay.yml)
 
 ### エミュレーターでの測定結果
 
