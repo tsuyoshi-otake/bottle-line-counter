@@ -35,7 +35,63 @@ jobs:
         run: |
           sha256sum -c evidence/frozen.sha256
           python -m unittest -v test_core
+          python - <<'PY'
+          from pathlib import Path
+          files = ['core.h','rules.h','core.c','scheduler.c']
+          source = ''.join(line for name in files for line in Path(name).read_text().splitlines(keepends=True)
+                           if 'freertos/' in line or not line.startswith(('#pragma once','#include "')))
+          assert source.encode() == Path("bottle-hl5k.c").read_bytes()
+          assert len(source.encode()) <= 5000
+          PY
       - name: Install evaluation dependencies with the project NumPy and SciPy pins
         run: python -m pip install -r firmware/heuristic/requirements.txt
       - name: Recompute accuracy and timings from the recorded S3 and P4 logs
         run: python firmware/heuristic/verify_results.py
+      - name: Check the published release and its per-file digests
+        if: github.repository == 'tsuyoshi-otake/bottle-line-counter' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          base=https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0
+          mkdir -p "$RUNNER_TEMP/hl-release"
+          cd "$RUNNER_TEMP/hl-release"
+          for file in SHA256SUMS bottle-hl5k-esp32-v0.1.0.zip bottle-dense4-vs-hl.mp4 bottle-hl5k.c; do
+            curl --retry 3 -fsSL "$base/$file" -o "$file"
+          done
+          echo "7cdfea9ad27bd08acb3e3cf6d5c8117f59fc3734e496cdd1db73d57aa7ee99f4  SHA256SUMS" | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          unzip -q bottle-hl5k-esp32-v0.1.0.zip -d replay
+          cd replay
+          sha256sum -c SHA256SUMS
+          cmp bottle-dense4-vs-hl.mp4 ../bottle-dense4-vs-hl.mp4
+          cmp firmware/heuristic/bottle-hl5k.c ../bottle-hl5k.c
+          python firmware/heuristic/restore.py
+      - name: Replay the released S3 and P4 integer counters and compare all 1,664 timing records
+        if: github.repository == 'tsuyoshi-otake/bottle-line-counter' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/hl-release"
+          emu=esp-emu-1.7.0-x86_64-unknown-linux-gnu
+          curl --retry 3 -fsSL "https://github.com/espressif/esp-emulator/releases/download/v1.7.0/$emu.tar.gz" -o "$emu.tar.gz"
+          echo "1f76d0a7857846cbbb5d2f0c2ab56bc1c3109097722e003b859b9c6b544dc95d  $emu.tar.gz" | sha256sum -c -
+          tar -xzf "$emu.tar.gz"
+          export PATH="$PWD/$emu:$PATH"
+          cd replay/firmware/heuristic
+          python run.py s3 --out out/s3
+          python run.py p4 --out out/p4
+          python verify_results.py --dir out --write
+          cmp out/timing.csv evidence/timing.csv
+          cmp out/accuracy.json evidence/accuracy.json
+          python - <<'PY'
+          import os, json
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print("### Heuristic Learning v0.1.0", file=summary)
+              print("Replay of 104 fixed-camera frames. The 4 crossing events match in both methods. CPU times are simulated, excluding camera and image preparation. Dense4 uses the published logs.\n", file=summary)
+              print("|Target|Dense4 (ms)|Heuristic (ms)|Time ratio|Flash (B)|", file=summary)
+              print("|---|---:|---:|---:|---:|", file=summary)
+              results = json.load(open("out/timing.json"))
+              for target in ["s3","p4"]:
+                  t = results[target]
+                  d = t["dense4"]["2"]["mean_us"] / 1000
+                  h = t["hl"]["2"]["mean_us"] / 1000
+                  print(f"|ESP32-{target.upper()}|{d:.3f}|{h:.4f}|{d/h:.1f}x|{t['flash_bytes']}|", file=summary)
+          PY
