@@ -1,0 +1,154 @@
+{
+  "description": "Source-only assistant visual GT for a single-video environment-adaptation demonstration; not an independent-video benchmark.",
+  "source": "data/raw/capping.webm",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+  "source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+  "reviewer": "independent visual review by assistant; not dual-human certified",
+  "date_created": "2027-01-01",
+  "annotation_policy": "Tight axis-aligned envelope around unambiguously visible pixels of each bottle, including its cap when visible. Enclose disconnected visible regions across rail occlusion; do not infer invisible bottle bottoms behind the capping machine. Under the capping head, only the visible neck/shoulders may be labeled. When the head obscures the cap, use the top of the clear visible neck. Clip bottles at image boundaries, retain these difficult examples, and omit completely invisible individuals. Silver machine reflections are not additional bottles. Approximate manual edge uncertainty is 5-10 px; no segmentation mask is claimed.",
+  "model_predictions_consulted": false,
+  "frame_rate": 25,
+  "width": 1920,
+  "height": 1080,
+  "limitations": [
+    "One continuous 20.689-second source video; the same physical bottles appear in several temporal splits.",
+    "Four physical bottles and four line-crossing events in the whole video; the test window contains one crossing only.",
+    "Single assistant visual annotation, not independent dual-human adjudication.",
+    "Sparse 2-fps-style bbox sampling is suitable for sampled detection evaluation, not full-frame MOTA/IDF1/HOTA validation.",
+    "About 0.04-second event timing uncertainty; about 5-10 pixel bbox edge uncertainty."
+  ],
+  "split_decision": {
+    "basis": "Source-only examination showed the originally proposed t>=17s test window contained zero line-crossing events. The temporal split was fixed before model training, validation or threshold tuning to retain positive events and an empty-line tail.",
+    "train": "0 <= t < 9.0",
+    "validation": "9.8 <= t <= 12.7",
+    "test": "13.5 <= t < 20.689",
+    "embargo": "9.0 <= t < 9.8 and 12.7 < t < 13.5",
+    "independent_video": false,
+    "identity_disjoint": false
+  },
+  "schema_version": 1,
+  "line": {
+    "a": [
+      0.34,
+      0.25
+    ],
+    "b": [
+      0.34,
+      0.9
+    ],
+    "pixel_a": [
+      652.8,
+      270.0
+    ],
+    "pixel_b": [
+      652.8,
+      972.0
+    ],
+    "direction": 1,
+    "direction_label": "right_to_left",
+    "anchor": "center",
+    "hysteresis_normalized": 0.008,
+    "event_definition": "Geometric crossing of the visible bottle envelope center, before hysteresis confirmation delay."
+  },
+  "expected_count": 4,
+  "events": [
+    {
+      "gt_id": 1,
+      "physical_id": 1,
+      "timestamp": 7.88,
+      "time_uncertainty_s": 0.04,
+      "x": 652.8,
+      "y": 583.0,
+      "point": [
+        652.8,
+        583.0
+      ],
+      "frame_bracket": [
+        196,
+        198
+      ],
+      "timestamp_bracket_s": [
+        7.84,
+        7.92
+      ],
+      "evidence_before": "data/annotations/gt_review/event_frame_0196.jpg",
+      "evidence_after": "data/annotations/gt_review/event_frame_0198.jpg",
+      "split": "train",
+      "observation": "One distinct transparent glass bottle exits the capping wheel toward the left; visible whole-bottle envelope center crosses x=652.8."
+    },
+    {
+      "gt_id": 2,
+      "physical_id": 2,
+      "timestamp": 10.12,
+      "time_uncertainty_s": 0.04,
+      "x": 652.8,
+      "y": 583.0,
+      "point": [
+        652.8,
+        583.0
+      ],
+      "frame_bracket": [
+        252,
+        254
+      ],
+      "timestamp_bracket_s": [
+        10.08,
+        10.16
+      ],
+      "evidence_before": "data/annotations/gt_review/event_frame_0252.jpg",
+      "evidence_after": "data/annotations/gt_review/event_frame_0254.jpg",
+      "split": "validation",
+      "observation": "One distinct transparent glass bottle exits the capping wheel toward the left; visible whole-bottle envelope center crosses x=652.8."
+    },
+    {
+      "gt_id": 3,
+      "physical_id": 3,
+      "timestamp": 12.34,
+      "time_uncertainty_s": 0.04,
+      "x": 652.8,
+      "y": 583.0,
+      "point": [
+        652.8,
+        583.0
+      ],
+      "frame_bracket": [
+        308,
+        309
+      ],
+      "timestamp_bracket_s": [
+        12.32,
+        12.36
+      ],
+      "evidence_before": "data/annotations/gt_review/event_frame_0308.jpg",
+      "evidence_after": "data/annotations/gt_review/event_frame_0309.jpg",
+      "split": "validation",
+      "observation": "One distinct transparent glass bottle exits the capping wheel toward the left; visible whole-bottle envelope center crosses x=652.8."
+    },
+    {
+      "gt_id": 4,
+      "physical_id": 4,
+      "timestamp": 14.54,
+      "time_uncertainty_s": 0.04,
+      "x": 652.8,
+      "y": 583.0,
+      "point": [
+        652.8,
+        583.0
+      ],
+      "frame_bracket": [
+        363,
+        364
+      ],
+      "timestamp_bracket_s": [
+        14.52,
+        14.56
+      ],
+      "evidence_before": "data/annotations/gt_review/event_frame_0363.jpg",
+      "evidence_after": "data/annotations/gt_review/event_frame_0364.jpg",
+      "split": "test",
+      "observation": "One distinct transparent glass bottle exits the capping wheel toward the left; visible whole-bottle envelope center crosses x=652.8."
+    }
+  ],
+  "manual_review": "Reviewed the complete sequence with 0.25-second source contact sheets, then every 0.04-second frame around each candidate crossing; no model outputs were used.",
+  "start_end_policy": "No bottle center is on the counting line at source start. Four and only four distinct bottles cross. No forward crossing is inferred or flushed at video end."
+}

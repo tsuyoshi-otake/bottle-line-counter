@@ -1,0 +1,3355 @@
+{
+  "info": {
+    "description": "Fresh industrial still-photo source-only detection stress holdout; not counting or tracking benchmark",
+    "version": "2.0-frozen-source-only-before-inference",
+    "created_date_client_timezone": "2027-01-01 Asia/Tokyo",
+    "annotation_provenance": "Manual source-image and enlarged crop inspection; no detector/model predictions or proposed boxes consulted.",
+    "independence": "Eight photographs from distinct factory/source groups, absent from all local training and earlier evaluation material. Public Internet images may overlap unknown historical pretraining datasets; no stronger pretraining-disjointness claim is made.",
+    "selection_manifest": "reports/v2/data/fresh_stills_sources.json",
+    "selection_manifest_sha256": "5b30c108a01886ac9046554e5f9c5a3202a501d964fc9a222b443b13724d287e",
+    "reviewer": "Assistant visual reviewer; no independent second human review or industrial certification.",
+    "bbox_policy": "Tight axis-aligned visible envelope of identifiable beverage/product bottles, including held inspection bottles and clipped bottles. Disconnected visible parts through occluders belong to one box. No inferred hidden lower body. Gas cylinders, filler pipes and valve controls are outside the target class.",
+    "crowd_policy": "Orange ignore rectangles preserve unresolved product areas, including per-individual unaudited crowd. Evaluate identifiable GT first; remaining predictions inside ignore areas are ignored according to COCO crowd matching. Never treat crowd-only photographs as negatives or count their unknown individuals as detected.",
+    "annotation_license": "Per-image source license CC BY-SA 3.0 or 4.0; derived review overlays and annotations distributed under corresponding source terms. Original project code license does not supersede source-media license.",
+    "scope_limitations": [
+      "Only eight still photographs, four with individual positive boxes, three empty-line negatives and one crowd-only image; no video events or identities.",
+      "Crowd regions exclude unresolved individuals from recall denominator and can hide local false positives; coverage statistics must accompany metrics.",
+      "Visible-envelope convention and manual boundary uncertainty affect high-IoU AP, particularly defocused/occluded bottles.",
+      "No model or threshold adjustment on this holdout. Keep candidate/threshold freeze evidence separate before any predictions.",
+      "This dataset cannot establish practical production count accuracy, 99% reliability, robustness at unseen sites or per-pass event F1.",
+      "No images removed because of difficulty, absence of bottles or model performance."
+    ],
+    "roi": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "roi_units": "normalized full frame"
+  },
+  "licenses": [
+    {
+      "id": 1,
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": 2,
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "bottle",
+      "supercategory": "product"
+    }
+  ],
+  "images": [
+    {
+      "id": 10001,
+      "file_name": "data/raw/v2/fresh_stills/glasabfuellung.jpg",
+      "width": 3296,
+      "height": 1916,
+      "license": 1,
+      "sha256": "998debaddc67d7eee3102bd1f7a0423f140d6dc9cad8ec4c98e4c72349e76a74",
+      "source_id": "glasabfuellung",
+      "scene_group": "schloss_quelle",
+      "split": "test",
+      "annotation_notes": "28 manually estimated visible envelopes in closest rows; multiple distant rows explicitly unscored. Foreground defocus and edge clipping.",
+      "review_width": 1600,
+      "review_height": 930,
+      "crowd_region_union_area_fraction": 0.20759005376344086,
+      "negative": false,
+      "crowd_only": false,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Glasabf%C3%BCllung.jpg",
+      "attribution": "Glasabfüllung.jpg — Wortmagier, CC-BY-SA-4.0, via Wikimedia Commons"
+    },
+    {
+      "id": 10002,
+      "file_name": "data/raw/v2/fresh_stills/wine_small.jpg",
+      "width": 1936,
+      "height": 2592,
+      "license": 2,
+      "sha256": "c1ab76648edf5cddc7c8a782287a18889d130d42b8c9d69c58bbc571efb4dbca",
+      "source_id": "wine_small",
+      "scene_group": "small_winery_agne27",
+      "split": "test",
+      "annotation_notes": "Negative: empty filling machine. Brown vertical items are filler pipes; large green gas cylinder is equipment and outside beverage/product-bottle target class.",
+      "review_width": 1195,
+      "review_height": 1600,
+      "crowd_region_union_area_fraction": 0.0,
+      "negative": true,
+      "crowd_only": false,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wine_bottling_line.JPG",
+      "attribution": "Wine bottling line.JPG — Agne27, CC-BY-SA-3.0, via Wikimedia Commons"
+    },
+    {
+      "id": 10003,
+      "file_name": "data/raw/v2/fresh_stills/nelson.jpg",
+      "width": 9348,
+      "height": 3904,
+      "license": 1,
+      "sha256": "6f5214e3d2b23f5d6b620e807ce61fb649c1203d1eb911f2183358d604cab818",
+      "source_id": "nelson",
+      "scene_group": "nelsons_greenbrier",
+      "split": "test",
+      "annotation_notes": "Negative: empty panoramic bottling line. Red circular objects are valve controls, not product bottles.",
+      "review_width": 1600,
+      "review_height": 668,
+      "crowd_region_union_area_fraction": 0.0,
+      "negative": true,
+      "crowd_only": false,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nelsons_Greenbrier_bottling_line.jpg",
+      "attribution": "Nelsons Greenbrier bottling line.jpg — Passengerpigeon, CC-BY-SA-4.0, via Wikimedia Commons"
+    },
+    {
+      "id": 10004,
+      "file_name": "data/raw/v2/fresh_stills/amstel.jpg",
+      "width": 4256,
+      "height": 2832,
+      "license": 1,
+      "sha256": "20f832ab5ef2bb2a4b64b48231d0ff89d8056de8374270814503e4bf975537c6",
+      "source_id": "amstel",
+      "scene_group": "amstel_jordan",
+      "split": "test",
+      "annotation_notes": "Nine right/front-row green bottles; reflective glass and hidden bases. Left and rear bottle fragments use ignore regions.",
+      "review_width": 1600,
+      "review_height": 1065,
+      "crowd_region_union_area_fraction": 0.13564788732394367,
+      "negative": false,
+      "crowd_only": false,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Amstel_beer_production_in_Jordan.jpg",
+      "attribution": "Amstel beer production in Jordan.jpg — فيصل العدناني, CC-BY-SA-4.0, via Wikimedia Commons"
+    },
+    {
+      "id": 10005,
+      "file_name": "data/raw/v2/fresh_stills/bitburger.jpg",
+      "width": 1613,
+      "height": 1075,
+      "license": 1,
+      "sha256": "58f8fc975e6631d36c0362fb38ced647e14a338c4c959edf8cd69255a6d8fd52",
+      "source_id": "bitburger",
+      "scene_group": "bitburger",
+      "split": "test",
+      "annotation_notes": "One held inspection bottle and seven foreground/partial beverage bottles. Leftmost blurred gray region was checked at full resolution and identified as equipment/background, not a bottle. Strong foreground defocus; approximate boundaries.",
+      "review_width": 1600,
+      "review_height": 1066,
+      "crowd_region_union_area_fraction": 0.0,
+      "negative": false,
+      "crowd_only": false,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Abf%C3%BCllung_Bitburger_Brauerei.jpg",
+      "attribution": "Abfüllung Bitburger Brauerei.jpg — Bitburger Braugruppe Unternehmenskommunikation, CC-BY-SA-4.0, via Wikimedia Commons"
+    },
+    {
+      "id": 10006,
+      "file_name": "data/raw/v2/fresh_stills/bertolaso.jpg",
+      "width": 4928,
+      "height": 3264,
+      "license": 2,
+      "sha256": "be226a32d5d3653c07f560a14f251e55fce88b355f723264db4ba0bb2bb7c5ba",
+      "source_id": "bertolaso",
+      "scene_group": "bertolaso_2014",
+      "split": "test",
+      "annotation_notes": "Negative: empty wine-bottling machinery behind glass; no product bottles visually identified.",
+      "review_width": 1600,
+      "review_height": 1060,
+      "crowd_region_union_area_fraction": 0.0,
+      "negative": true,
+      "crowd_only": false,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Linie_de_%C3%AEmbuteliere_a_vinului.JPG",
+      "attribution": "Linie de îmbuteliere a vinului.JPG — Cepaev, CC-BY-SA-3.0, via Wikimedia Commons"
+    },
+    {
+      "id": 10007,
+      "file_name": "data/raw/v2/fresh_stills/krostitzer.jpg",
+      "width": 3264,
+      "height": 2448,
+      "license": 2,
+      "sha256": "b14ab3715b17b051769eaaef799c7c25c9dafb137ea9634cc0c6846627e7ba28",
+      "source_id": "krostitzer",
+      "scene_group": "krostitzer_jever",
+      "split": "test",
+      "annotation_notes": "Crowd-only image retained. It is not a negative, and no individual recall or product count can be calculated for this image from these annotations.",
+      "review_width": 1600,
+      "review_height": 1200,
+      "crowd_region_union_area_fraction": 0.5662630208333334,
+      "negative": false,
+      "crowd_only": true,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Krostitzer_Brauerei_-_Abfuellung.jpg",
+      "attribution": "Krostitzer Brauerei - Abfuellung.jpg — ChristianBier, CC-BY-SA-3.0, via Wikimedia Commons"
+    },
+    {
+      "id": 10008,
+      "file_name": "data/raw/v2/fresh_stills/zhaoqing.jpg",
+      "width": 6960,
+      "height": 4367,
+      "license": 2,
+      "sha256": "343d295b09a3f78a4dffb544ccb2806bf708a3f8139be6a763e591b7771a1bf9",
+      "source_id": "zhaoqing",
+      "scene_group": "zhaoqing_pabst",
+      "split": "test",
+      "annotation_notes": "Visible neck/shoulder envelopes only; lower bodies hidden behind conveyor wall. Closely overlapping individuals; uncertain envelope boundaries. Filename says 1999 but Commons date field says 2012; actual capture date unresolved.",
+      "review_width": 1600,
+      "review_height": 1004,
+      "crowd_region_union_area_fraction": 0.04579930278884462,
+      "negative": false,
+      "crowd_only": false,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Zhaoqing_Brewery_bottling_line_1999.jpg",
+      "attribution": "Zhaoqing Brewery bottling line 1999.jpg — Whoisgalt, CC-BY-SA-3.0, via Wikimedia Commons"
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        850.78,
+        877.65,
+        360.5,
+        1038.35
+      ],
+      "area": 374325.17,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          413,
+          426,
+          588,
+          930
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        992.92,
+        953.88,
+        409.94,
+        962.12
+      ],
+      "area": 394411.47,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          482,
+          463,
+          681,
+          930
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        1213.34,
+        1003.32,
+        482.04,
+        912.68
+      ],
+      "area": 439948.27,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          589,
+          487,
+          823,
+          930
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        1577.96,
+        1046.59,
+        492.34,
+        869.41
+      ],
+      "area": 428045.32,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          766,
+          508,
+          1005,
+          930
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        2095.02,
+        1100.15,
+        479.98,
+        815.85
+      ],
+      "area": 391591.68,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1017,
+          534,
+          1250,
+          930
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        2684.18,
+        1135.18,
+        552.08,
+        780.82
+      ],
+      "area": 431075.11,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1303,
+          551,
+          1571,
+          930
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        990.96,
+        129.78,
+        525.35
+      ],
+      "area": 68179.92,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          0,
+          481,
+          63,
+          736
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        125.66,
+        960.06,
+        197.76,
+        554.2
+      ],
+      "area": 109598.59,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          61,
+          466,
+          157,
+          735
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        304.88,
+        939.46,
+        201.88,
+        525.35
+      ],
+      "area": 106057.66,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          148,
+          456,
+          246,
+          711
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        486.16,
+        916.8,
+        208.06,
+        504.75
+      ],
+      "area": 105018.29,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          236,
+          445,
+          337,
+          690
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        630.36,
+        890.01,
+        191.58,
+        504.75
+      ],
+      "area": 96700.01,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          306,
+          432,
+          399,
+          677
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        756.02,
+        871.47,
+        193.64,
+        477.97
+      ],
+      "area": 92554.11,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          367,
+          423,
+          461,
+          655
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        869.32,
+        848.81,
+        187.46,
+        463.55
+      ],
+      "area": 86897.08,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          422,
+          412,
+          513,
+          637
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        997.04,
+        834.39,
+        177.16,
+        432.65
+      ],
+      "area": 76648.27,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          484,
+          405,
+          570,
+          615
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        1163.9,
+        787.0,
+        131.84,
+        181.3
+      ],
+      "area": 23902.59,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          565,
+          382,
+          629,
+          470
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        1273.08,
+        764.34,
+        135.96,
+        243.11
+      ],
+      "area": 33053.24,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          618,
+          371,
+          684,
+          489
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        1479.08,
+        731.38,
+        164.8,
+        607.76
+      ],
+      "area": 100158.85,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          718,
+          355,
+          798,
+          650
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        1637.7,
+        704.59,
+        224.54,
+        346.12
+      ],
+      "area": 77717.78,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          795,
+          342,
+          904,
+          510
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        1915.8,
+        671.63,
+        261.62,
+        648.97
+      ],
+      "area": 169783.53,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          930,
+          326,
+          1057,
+          641
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        2150.64,
+        651.03,
+        251.32,
+        473.85
+      ],
+      "area": 119087.98,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1044,
+          316,
+          1166,
+          546
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        2391.66,
+        622.18,
+        181.28,
+        583.04
+      ],
+      "area": 105693.49,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1161,
+          302,
+          1249,
+          585
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        2517.32,
+        603.64,
+        214.24,
+        568.62
+      ],
+      "area": 121821.15,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1222,
+          293,
+          1326,
+          569
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        2719.2,
+        589.22,
+        212.18,
+        533.6
+      ],
+      "area": 113219.25,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1320,
+          286,
+          1423,
+          545
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        2840.74,
+        572.74,
+        193.64,
+        517.11
+      ],
+      "area": 100133.18,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1379,
+          278,
+          1473,
+          529
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        2933.44,
+        556.26,
+        193.64,
+        506.81
+      ],
+      "area": 98138.69,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1424,
+          270,
+          1518,
+          516
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        3036.44,
+        541.84,
+        191.58,
+        486.21
+      ],
+      "area": 93148.11,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1474,
+          263,
+          1567,
+          499
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        3127.08,
+        529.48,
+        162.74,
+        473.85
+      ],
+      "area": 77114.35,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1518,
+          257,
+          1597,
+          487
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        3207.42,
+        523.29,
+        88.58,
+        455.31
+      ],
+      "area": 40331.36,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1557,
+          254,
+          1600,
+          475
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        61.81,
+        1969.36,
+        383.2
+      ],
+      "area": 754658.75,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Very dense distant rows; individual body boundaries unresolved.",
+        "review_bbox_xyxy": [
+          0,
+          30,
+          956,
+          216
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        803.48,
+        1102.1,
+        185.42
+      ],
+      "area": 204351.38,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Rear bottle rows substantially occluded by front row; caps alone do not establish complete individual visible envelopes.",
+        "review_bbox_xyxy": [
+          0,
+          390,
+          535,
+          480
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        1091.8,
+        694.29,
+        552.08,
+        142.15
+      ],
+      "area": 78478.17,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Dense overlapping rear caps and bottle fragments.",
+        "review_bbox_xyxy": [
+          530,
+          337,
+          798,
+          406
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        1643.88,
+        517.11,
+        560.32,
+        191.6
+      ],
+      "area": 107357.31,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Dense rear caps and distant filler bottles.",
+        "review_bbox_xyxy": [
+          798,
+          251,
+          1070,
+          344
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "image_id": 10001,
+      "category_id": 1,
+      "bbox": [
+        2204.2,
+        490.33,
+        1091.8,
+        152.46
+      ],
+      "area": 166455.83,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Dense rear rows; unresolved individual visible envelopes.",
+        "review_bbox_xyxy": [
+          1070,
+          238,
+          1600,
+          312
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "image_id": 10004,
+      "category_id": 1,
+      "bbox": [
+        2622.76,
+        1614.11,
+        204.82,
+        592.99
+      ],
+      "area": 121456.21,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          986,
+          607,
+          1063,
+          830
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "image_id": 10004,
+      "category_id": 1,
+      "bbox": [
+        2750.44,
+        1624.74,
+        202.16,
+        630.22
+      ],
+      "area": 127405.28,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1034,
+          611,
+          1110,
+          848
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "image_id": 10004,
+      "category_id": 1,
+      "bbox": [
+        2886.1,
+        1640.7,
+        234.08,
+        656.81
+      ],
+      "area": 153746.08,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1085,
+          617,
+          1173,
+          864
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "image_id": 10004,
+      "category_id": 1,
+      "bbox": [
+        3064.32,
+        1648.68,
+        252.7,
+        696.7
+      ],
+      "area": 176056.09,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1152,
+          620,
+          1247,
+          882
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "image_id": 10004,
+      "category_id": 1,
+      "bbox": [
+        3258.5,
+        1667.29,
+        289.94,
+        741.9
+      ],
+      "area": 215106.49,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1225,
+          627,
+          1334,
+          906
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "image_id": 10004,
+      "category_id": 1,
+      "bbox": [
+        3463.32,
+        1675.27,
+        281.96,
+        787.11
+      ],
+      "area": 221933.54,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1302,
+          630,
+          1408,
+          926
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "image_id": 10004,
+      "category_id": 1,
+      "bbox": [
+        3662.82,
+        1693.88,
+        292.6,
+        808.38
+      ],
+      "area": 236531.99,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1377,
+          637,
+          1487,
+          941
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "image_id": 10004,
+      "category_id": 1,
+      "bbox": [
+        3872.96,
+        1701.86,
+        279.3,
+        850.93
+      ],
+      "area": 237664.75,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1456,
+          640,
+          1561,
+          960
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "image_id": 10004,
+      "category_id": 1,
+      "bbox": [
+        4109.7,
+        1720.47,
+        146.3,
+        858.91
+      ],
+      "area": 125658.53,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1545,
+          647,
+          1600,
+          970
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "image_id": 10004,
+      "category_id": 1,
+      "bbox": [
+        651.7,
+        1435.94,
+        1995.0,
+        744.56
+      ],
+      "area": 1485397.2,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Crowded bottles, machine occlusion, reflections and glare prevent reliable instance separation.",
+        "review_bbox_xyxy": [
+          245,
+          540,
+          995,
+          820
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 44,
+      "image_id": 10004,
+      "category_id": 1,
+      "bbox": [
+        2383.36,
+        1271.08,
+        750.12,
+        218.05
+      ],
+      "area": 163563.67,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Distant bottle fragments viewed through reflective safety glass.",
+        "review_bbox_xyxy": [
+          896,
+          478,
+          1178,
+          560
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "image_id": 10005,
+      "category_id": 1,
+      "bbox": [
+        565.56,
+        186.56,
+        240.94,
+        321.69
+      ],
+      "area": 77507.99,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          561,
+          185,
+          800,
+          504
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          15,
+          35
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "image_id": 10005,
+      "category_id": 1,
+      "bbox": [
+        33.27,
+        471.95,
+        267.15,
+        593.97
+      ],
+      "area": 158679.09,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          33,
+          468,
+          298,
+          1057
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          15,
+          35
+        ]
+      }
+    },
+    {
+      "id": 47,
+      "image_id": 10005,
+      "category_id": 1,
+      "bbox": [
+        352.84,
+        484.05,
+        255.06,
+        582.88
+      ],
+      "area": 148669.37,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          350,
+          480,
+          603,
+          1058
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          15,
+          35
+        ]
+      }
+    },
+    {
+      "id": 48,
+      "image_id": 10005,
+      "category_id": 1,
+      "bbox": [
+        650.24,
+        491.11,
+        265.14,
+        575.82
+      ],
+      "area": 152672.91,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          645,
+          487,
+          908,
+          1058
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          15,
+          35
+        ]
+      }
+    },
+    {
+      "id": 49,
+      "image_id": 10005,
+      "category_id": 1,
+      "bbox": [
+        902.27,
+        512.29,
+        299.41,
+        543.55
+      ],
+      "area": 162744.31,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          895,
+          508,
+          1192,
+          1047
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          15,
+          35
+        ]
+      }
+    },
+    {
+      "id": 50,
+      "image_id": 10005,
+      "category_id": 1,
+      "bbox": [
+        1214.79,
+        521.36,
+        246.99,
+        537.5
+      ],
+      "area": 132757.12,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1205,
+          517,
+          1450,
+          1050
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          15,
+          35
+        ]
+      }
+    },
+    {
+      "id": 51,
+      "image_id": 10005,
+      "category_id": 1,
+      "bbox": [
+        1481.94,
+        527.42,
+        131.06,
+        535.48
+      ],
+      "area": 70180.01,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1470,
+          523,
+          1600,
+          1054
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          15,
+          35
+        ]
+      }
+    },
+    {
+      "id": 52,
+      "image_id": 10005,
+      "category_id": 1,
+      "bbox": [
+        1412.38,
+        524.39,
+        117.95,
+        491.11
+      ],
+      "area": 57926.42,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1401,
+          520,
+          1518,
+          1007
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          15,
+          35
+        ]
+      }
+    },
+    {
+      "id": 53,
+      "image_id": 10007,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        289.68,
+        3264.0,
+        526.32
+      ],
+      "area": 1717908.48,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Multiple distant packed rows, hundreds of overlapping small products; per-individual GT not audited.",
+        "review_bbox_xyxy": [
+          0,
+          142,
+          1600,
+          400
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 54,
+      "image_id": 10007,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        897.6,
+        1305.6,
+        714.0
+      ],
+      "area": 932198.4,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Dense curving conveyor with substantially occluded bottle bodies; per-individual GT not audited.",
+        "review_bbox_xyxy": [
+          0,
+          440,
+          640,
+          790
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 55,
+      "image_id": 10007,
+      "category_id": 1,
+      "bbox": [
+        724.2,
+        1111.8,
+        1366.8,
+        514.08
+      ],
+      "area": 702644.54,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Dense staging area, necks visible but body boundaries merged; per-individual GT not audited.",
+        "review_bbox_xyxy": [
+          355,
+          545,
+          1025,
+          797
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 56,
+      "image_id": 10007,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        1509.6,
+        2754.0,
+        430.44
+      ],
+      "area": 1185431.76,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Packed multirow foreground, overlapping caps and bodies; per-individual GT not audited.",
+        "review_bbox_xyxy": [
+          0,
+          740,
+          1350,
+          951
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 57,
+      "image_id": 10007,
+      "category_id": 1,
+      "bbox": [
+        2652.0,
+        714.0,
+        612.0,
+        816.0
+      ],
+      "area": 499392.0,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Dense curving rear/right rows; per-individual GT not audited.",
+        "review_bbox_xyxy": [
+          1300,
+          350,
+          1600,
+          750
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 58,
+      "image_id": 10007,
+      "category_id": 1,
+      "bbox": [
+        3060.0,
+        2080.8,
+        204.0,
+        367.2
+      ],
+      "area": 74908.8,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Partly clipped dense bottles at lower right; per-individual GT not audited.",
+        "review_bbox_xyxy": [
+          1500,
+          1020,
+          1600,
+          1200
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 59,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        1922.52,
+        269.7,
+        513.25
+      ],
+      "area": 138423.52,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          0,
+          442,
+          62,
+          560
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 60,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        182.7,
+        1961.67,
+        147.9,
+        448.01
+      ],
+      "area": 66260.68,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          42,
+          451,
+          76,
+          554
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 61,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        269.7,
+        1922.52,
+        247.95,
+        508.9
+      ],
+      "area": 126181.75,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          62,
+          442,
+          119,
+          559
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 62,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        426.3,
+        1957.32,
+        108.75,
+        330.57
+      ],
+      "area": 35949.49,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          98,
+          450,
+          123,
+          526
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 63,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        469.8,
+        1944.27,
+        243.6,
+        491.5
+      ],
+      "area": 119729.4,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          108,
+          447,
+          164,
+          560
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 64,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        713.4,
+        1922.52,
+        256.65,
+        513.25
+      ],
+      "area": 131725.61,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          164,
+          442,
+          223,
+          560
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 65,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        917.85,
+        1979.07,
+        143.55,
+        439.31
+      ],
+      "area": 63062.95,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          211,
+          455,
+          244,
+          556
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 66,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        978.75,
+        1935.57,
+        256.65,
+        504.55
+      ],
+      "area": 129492.76,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          225,
+          445,
+          284,
+          561
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 67,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        1204.95,
+        1944.27,
+        152.25,
+        461.06
+      ],
+      "area": 70196.38,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          277,
+          447,
+          312,
+          553
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 68,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        1270.2,
+        1939.92,
+        213.15,
+        495.85
+      ],
+      "area": 105690.43,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          292,
+          446,
+          341,
+          560
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 69,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        1422.45,
+        1966.02,
+        217.5,
+        469.76
+      ],
+      "area": 102172.8,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          327,
+          452,
+          377,
+          560
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 70,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        1848.75,
+        1996.47,
+        230.55,
+        452.36
+      ],
+      "area": 104291.6,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          425,
+          459,
+          478,
+          563
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 71,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        2001.0,
+        1974.72,
+        243.6,
+        469.76
+      ],
+      "area": 114433.54,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          460,
+          454,
+          516,
+          562
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 72,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        2227.2,
+        1935.57,
+        243.6,
+        508.9
+      ],
+      "area": 123968.04,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          512,
+          445,
+          568,
+          562
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 73,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        2462.1,
+        1952.97,
+        252.3,
+        491.5
+      ],
+      "area": 124005.45,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          566,
+          449,
+          624,
+          562
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 74,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        2653.5,
+        1979.07,
+        104.4,
+        461.06
+      ],
+      "area": 48134.66,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          610,
+          455,
+          634,
+          561
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 75,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        2710.05,
+        1987.77,
+        130.5,
+        456.71
+      ],
+      "area": 59600.65,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          623,
+          457,
+          653,
+          562
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 76,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        2931.9,
+        2018.22,
+        195.75,
+        434.96
+      ],
+      "area": 85143.42,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          674,
+          464,
+          719,
+          564
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 77,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        3084.15,
+        1992.12,
+        234.9,
+        461.06
+      ],
+      "area": 108302.99,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          709,
+          458,
+          763,
+          564
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 78,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        3197.25,
+        1979.07,
+        200.1,
+        474.11
+      ],
+      "area": 94869.41,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          735,
+          455,
+          781,
+          564
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 79,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        3371.25,
+        2009.52,
+        174.0,
+        443.66
+      ],
+      "area": 77196.84,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          775,
+          462,
+          815,
+          564
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 80,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        3545.25,
+        2005.17,
+        217.5,
+        448.01
+      ],
+      "area": 97442.18,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          815,
+          461,
+          865,
+          564
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 81,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        3771.45,
+        2000.82,
+        195.75,
+        461.06
+      ],
+      "area": 90252.49,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          867,
+          460,
+          912,
+          566
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 82,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        3897.6,
+        2022.56,
+        165.3,
+        439.31
+      ],
+      "area": 72617.94,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          896,
+          465,
+          934,
+          566
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 83,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        4184.7,
+        2035.61,
+        191.4,
+        434.96
+      ],
+      "area": 83251.34,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          962,
+          468,
+          1006,
+          568
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 84,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        4323.9,
+        2018.22,
+        200.1,
+        452.36
+      ],
+      "area": 90517.24,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          994,
+          464,
+          1040,
+          568
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 85,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        4471.8,
+        2018.22,
+        278.4,
+        452.36
+      ],
+      "area": 125937.02,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1028,
+          464,
+          1092,
+          568
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 86,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        4680.6,
+        2018.22,
+        243.6,
+        456.71
+      ],
+      "area": 111254.56,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1076,
+          464,
+          1132,
+          569
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 87,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        4837.2,
+        2048.66,
+        113.1,
+        417.56
+      ],
+      "area": 47226.04,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1112,
+          471,
+          1138,
+          567
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 88,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        4941.6,
+        2005.17,
+        208.8,
+        465.41
+      ],
+      "area": 97177.61,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1136,
+          461,
+          1184,
+          568
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 89,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        5115.6,
+        2053.01,
+        200.1,
+        426.26
+      ],
+      "area": 85294.63,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1176,
+          472,
+          1222,
+          570
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 90,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        5267.85,
+        2053.01,
+        208.8,
+        426.26
+      ],
+      "area": 89003.09,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1211,
+          472,
+          1259,
+          570
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 91,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        5367.9,
+        2057.36,
+        208.8,
+        421.91
+      ],
+      "area": 88094.81,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1234,
+          473,
+          1282,
+          570
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 92,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        5546.25,
+        2053.01,
+        256.65,
+        430.61
+      ],
+      "area": 110516.06,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1275,
+          472,
+          1334,
+          571
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 93,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        5676.75,
+        2070.41,
+        178.35,
+        400.16
+      ],
+      "area": 71368.54,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1305,
+          476,
+          1346,
+          568
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 94,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        5728.95,
+        2053.01,
+        230.55,
+        426.26
+      ],
+      "area": 98274.24,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1317,
+          472,
+          1370,
+          570
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 95,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        5881.2,
+        2070.41,
+        178.35,
+        400.16
+      ],
+      "area": 71368.54,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1352,
+          476,
+          1393,
+          568
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 96,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        5989.95,
+        2053.01,
+        243.6,
+        430.61
+      ],
+      "area": 104896.6,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1377,
+          472,
+          1433,
+          571
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 97,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        6142.2,
+        2053.01,
+        182.7,
+        430.61
+      ],
+      "area": 78672.45,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1412,
+          472,
+          1454,
+          571
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 98,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        6255.3,
+        2079.11,
+        182.7,
+        404.51
+      ],
+      "area": 73903.98,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1438,
+          478,
+          1480,
+          571
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 99,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        6381.45,
+        2087.81,
+        200.1,
+        404.51
+      ],
+      "area": 80942.45,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1467,
+          480,
+          1513,
+          573
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 100,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        6459.75,
+        2070.41,
+        252.3,
+        426.26
+      ],
+      "area": 107545.4,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1485,
+          476,
+          1543,
+          574
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 101,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        6633.75,
+        2083.46,
+        147.9,
+        408.86
+      ],
+      "area": 60470.39,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1525,
+          479,
+          1559,
+          573
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 102,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        6677.25,
+        2066.06,
+        217.5,
+        434.96
+      ],
+      "area": 94603.8,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1535,
+          475,
+          1585,
+          575
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 103,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        6833.85,
+        2109.56,
+        126.15,
+        391.46
+      ],
+      "area": 49382.68,
+      "iscrowd": 0,
+      "ignore": 0,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Manually identified visible product bottle.",
+        "review_bbox_xyxy": [
+          1571,
+          485,
+          1600,
+          575
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 104,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        1357.08,
+        2392.5,
+        556.75
+      ],
+      "area": 1332024.38,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Distant filler-machine bottles heavily occluded and unresolved.",
+        "review_bbox_xyxy": [
+          0,
+          312,
+          550,
+          440
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    },
+    {
+      "id": 105,
+      "image_id": 10008,
+      "category_id": 1,
+      "bbox": [
+        1618.2,
+        2209.6,
+        265.35,
+        226.18
+      ],
+      "area": 60016.86,
+      "iscrowd": 1,
+      "ignore": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "attributes": {
+        "review_method": "manual_source_frame_inspection_without_predictions",
+        "visible_envelope_only": true,
+        "notes": "Two small white-neck fragments heavily occluded by glass/post; individual identity uncertain.",
+        "review_bbox_xyxy": [
+          372,
+          508,
+          433,
+          560
+        ],
+        "coordinate_uncertainty_review_pixels": [
+          5,
+          25
+        ]
+      }
+    }
+  ]
+}

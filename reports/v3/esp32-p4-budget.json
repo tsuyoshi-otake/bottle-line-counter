@@ -1,0 +1,255 @@
+{
+  "scope": "Analytical budgets only. No latency or throughput measured on ESP32-P4.",
+  "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
+  "stored_bytes": 4422,
+  "input_chw": [
+    3,
+    192,
+    512
+  ],
+  "expanded_parameter_bytes": 28244,
+  "layers": [
+    {
+      "name": "blocks.0.conv",
+      "weights_oihw": [
+        6,
+        3,
+        3,
+        3
+      ],
+      "output_chw": [
+        6,
+        96,
+        256
+      ],
+      "mac": 3981312
+    },
+    {
+      "name": "blocks.1.conv",
+      "weights_oihw": [
+        8,
+        6,
+        3,
+        3
+      ],
+      "output_chw": [
+        8,
+        48,
+        128
+      ],
+      "mac": 2654208
+    },
+    {
+      "name": "blocks.2.conv",
+      "weights_oihw": [
+        10,
+        8,
+        3,
+        3
+      ],
+      "output_chw": [
+        10,
+        24,
+        64
+      ],
+      "mac": 1105920
+    },
+    {
+      "name": "blocks.3.conv",
+      "weights_oihw": [
+        10,
+        10,
+        3,
+        3
+      ],
+      "output_chw": [
+        10,
+        12,
+        32
+      ],
+      "mac": 345600
+    },
+    {
+      "name": "blocks.4.conv",
+      "weights_oihw": [
+        12,
+        10,
+        3,
+        3
+      ],
+      "output_chw": [
+        12,
+        6,
+        16
+      ],
+      "mac": 103680
+    },
+    {
+      "name": "blocks.5.conv",
+      "weights_oihw": [
+        12,
+        12,
+        3,
+        3
+      ],
+      "output_chw": [
+        12,
+        6,
+        16
+      ],
+      "mac": 124416
+    },
+    {
+      "name": "lateral16",
+      "weights_oihw": [
+        10,
+        10,
+        1,
+        1
+      ],
+      "output_chw": [
+        10,
+        12,
+        32
+      ],
+      "mac": 38400
+    },
+    {
+      "name": "lateral32",
+      "weights_oihw": [
+        10,
+        12,
+        1,
+        1
+      ],
+      "output_chw": [
+        10,
+        6,
+        16
+      ],
+      "mac": 11520
+    },
+    {
+      "name": "blocks.6.conv",
+      "weights_oihw": [
+        10,
+        10,
+        3,
+        3
+      ],
+      "output_chw": [
+        10,
+        12,
+        32
+      ],
+      "mac": 345600
+    },
+    {
+      "name": "lateral8",
+      "weights_oihw": [
+        10,
+        10,
+        1,
+        1
+      ],
+      "output_chw": [
+        10,
+        24,
+        64
+      ],
+      "mac": 153600
+    },
+    {
+      "name": "blocks.7.conv",
+      "weights_oihw": [
+        10,
+        10,
+        3,
+        3
+      ],
+      "output_chw": [
+        10,
+        24,
+        64
+      ],
+      "mac": 1382400
+    },
+    {
+      "name": "head1",
+      "weights_oihw": [
+        10,
+        10,
+        1,
+        1
+      ],
+      "output_chw": [
+        10,
+        24,
+        64
+      ],
+      "mac": 153600
+    },
+    {
+      "name": "head2",
+      "weights_oihw": [
+        5,
+        10,
+        1,
+        1
+      ],
+      "output_chw": [
+        5,
+        24,
+        64
+      ],
+      "mac": 76800
+    }
+  ],
+  "conv_mac_per_frame": 10477056,
+  "non_conv_elements_per_frame": {
+    "GroupNorm": 237312,
+    "SiLU": 252672
+  },
+  "budgets": [
+    {
+      "hp_cores": 2,
+      "mhz_per_core": 360,
+      "target_fps": 15,
+      "ms_per_frame": 66.6667,
+      "mac_per_second": 157155840,
+      "aggregate_core_cycles_per_frame": 48000000.0,
+      "gross_core_cycles_per_mac": 4.5814,
+      "core_cycles_per_mac_if_half_for_conv": 2.2907
+    },
+    {
+      "hp_cores": 2,
+      "mhz_per_core": 360,
+      "target_fps": 30,
+      "ms_per_frame": 33.3333,
+      "mac_per_second": 314311680,
+      "aggregate_core_cycles_per_frame": 24000000.0,
+      "gross_core_cycles_per_mac": 2.2907,
+      "core_cycles_per_mac_if_half_for_conv": 1.1454
+    },
+    {
+      "hp_cores": 2,
+      "mhz_per_core": 400,
+      "target_fps": 15,
+      "ms_per_frame": 66.6667,
+      "mac_per_second": 157155840,
+      "aggregate_core_cycles_per_frame": 53333333.33,
+      "gross_core_cycles_per_mac": 5.0905,
+      "core_cycles_per_mac_if_half_for_conv": 2.5452
+    },
+    {
+      "hp_cores": 2,
+      "mhz_per_core": 400,
+      "target_fps": 30,
+      "ms_per_frame": 33.3333,
+      "mac_per_second": 314311680,
+      "aggregate_core_cycles_per_frame": 26666666.67,
+      "gross_core_cycles_per_mac": 2.5452,
+      "core_cycles_per_mac_if_half_for_conv": 1.2726
+    }
+  ]
+}

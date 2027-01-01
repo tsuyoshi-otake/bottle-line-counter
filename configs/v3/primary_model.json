@@ -1,0 +1,124 @@
+{
+  "protocol": "configs/v3/protocol.json",
+  "protocol_sha256": "b43d0f13f4006b9ee50240a3ab0415ee000317f2d3dde2dc968e4a3049ff78d9",
+  "ranking": "configs/v3/validation_ranking.json",
+  "ranking_sha256": "de77765f0246ee58ce33408f36e24472ab24d99f2d5ea94ec0541cbfbe2251a4",
+  "selected": {
+    "candidate_id": "cnn_dense4",
+    "mode": "tiny5k",
+    "model_name": "Tiny5K dense int4",
+    "config_path": "configs/v3/candidates/cnn_dense4.json",
+    "model_path": "models/v3/calibrated/cnn_dense4.bin",
+    "model_bytes": 4422,
+    "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
+    "validation": {
+      "requested_threshold": 0.35,
+      "threshold": 0.3499999940395355,
+      "implementation": "motion",
+      "event_f1": 1.0,
+      "event_tp": 2,
+      "event_fp": 0,
+      "event_fn": 0,
+      "ground_truth_count": 2,
+      "predicted_count": 2,
+      "absolute_count_error": 0,
+      "detection_f1": 0.926829268292683,
+      "detection_tp": 19,
+      "detection_fp": 0,
+      "detection_fn": 3
+    },
+    "validation_ap50": 0.9504950495049505,
+    "validation_ap50_95": 0.5166937120344226,
+    "cpu_1thread_fps": 70.96511856692284,
+    "rank": 1
+  },
+  "full_recording_regression_passed": true,
+  "regression_gates": [
+    {
+      "candidate_id": "cnn_dense4",
+      "passed": true,
+      "counting": {
+        "ground_truth_count": 4,
+        "predicted_count": 4,
+        "absolute_error": 0,
+        "relative_error": 0.0,
+        "relative_error_percent": 0.0,
+        "net_count_agreement": 1.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "duplicate_count": 0,
+        "missed_count": 0,
+        "false_count": 0,
+        "duplicate_rate_per_gt": 0.0,
+        "missed_rate_per_gt": 0.0,
+        "false_rate_per_gt": 0.0,
+        "event_error_rate_per_gt": 0.0,
+        "matching": {
+          "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+          "time_tolerance_s": 0.25,
+          "line_coordinate_tolerance_px": 80.0,
+          "normal_axis_tolerance_px": 80.0,
+          "time_definition": "geometric crossing timestamp, not confirmed_at",
+          "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+        },
+        "matches": [
+          {
+            "gt_index": 0,
+            "prediction_index": 0,
+            "gt_id": 1,
+            "track_id": 8,
+            "gt_timestamp": 7.88,
+            "predicted_timestamp": 7.793177799143137,
+            "absolute_time_error_s": 0.08682220085686332,
+            "line_coordinate_error_px": 10.55800466482458
+          },
+          {
+            "gt_index": 1,
+            "prediction_index": 1,
+            "gt_id": 2,
+            "track_id": 12,
+            "gt_timestamp": 10.12,
+            "predicted_timestamp": 10.033057475045227,
+            "absolute_time_error_s": 0.08694252495477173,
+            "line_coordinate_error_px": 10.397363528414076
+          },
+          {
+            "gt_index": 2,
+            "prediction_index": 2,
+            "gt_id": 3,
+            "track_id": 13,
+            "gt_timestamp": 12.34,
+            "predicted_timestamp": 12.232907267287661,
+            "absolute_time_error_s": 0.10709273271233855,
+            "line_coordinate_error_px": 10.18991367542526
+          },
+          {
+            "gt_index": 3,
+            "prediction_index": 3,
+            "gt_id": 4,
+            "track_id": 16,
+            "gt_timestamp": 14.54,
+            "predicted_timestamp": 14.433144256897686,
+            "absolute_time_error_s": 0.10685574310231338,
+            "line_coordinate_error_px": 5.649941670973703
+          }
+        ],
+        "duplicates": [],
+        "false_events": [],
+        "missed_events": [],
+        "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+        "status": "evaluated"
+      },
+      "results": "reports/v3/regression/cnn_dense4_run/results.json",
+      "evaluation": "reports/v3/regression/cnn_dense4_full.json",
+      "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150"
+    }
+  ],
+  "larger_model_fallback_used": false,
+  "primary_config": "configs/v3/capping_primary.json",
+  "scope": "Known development recording with four physical bottles; not independent production certification"
+}

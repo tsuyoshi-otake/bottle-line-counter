@@ -1,0 +1,17 @@
+# Video and frame credits
+
+**[Capping machine in action](https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm)** by Work With Sounds / La Fonderie. Licensed under [Creative Commons Attribution 3.0 Unported](https://creativecommons.org/licenses/by/3.0/).
+
+原映像の著作者は Work With Sounds / La Fonderie です。取得日は2027年1月1日（日本時間）。[原本のWebM](https://upload.wikimedia.org/wikipedia/commons/a/ae/Capping_machine_in_action.webm) は7,081,982バイトで、SHA-256 は `eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088` です。
+
+| 加工物 | 加工内容 |
+|---|---|
+| `bottle-line-counter-5kb.mp4` | 音声削除、縮小、原映像と推論結果の左右比較、検出枠・ID・信頼度・計測線・計数・性能表示の追加 |
+| `bottle-line-counter-5kb-mobile.mp4` | 音声削除、1080×1920の縦配置、推論結果と原映像の上下比較 |
+| `docs/images/demo.jpg` | 左右比較動画の10.20秒を抽出・縮小 |
+| `docs/images/crossing.jpg` | API出力の250、251、255フレームを切り抜き、時刻・中心・判定幅・本数・説明を追加 |
+| 学習・評価用画像 | フレーム抽出、JPEG変換、枠と通過イベントの注釈を別途作成 |
+
+動画はともに無音のH.264、25 FPS、517フレーム、20.68秒です。ファイル別のハッシュと利用条件はリポジトリの `data/manifest.json` にあります。
+
+動画や切り抜きの再利用時は、作品名・著作者・出典URL・CC BY 3.0のリンクと加工した旨を表示してください。上記の素材と加工映像、切り抜きにはCC BY 3.0を適用します。原著作者が本プロジェクトを推奨していることを意味しません。

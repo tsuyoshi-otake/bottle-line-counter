@@ -1,0 +1,875 @@
+{
+  "schema_version": 2,
+  "split": "all",
+  "window": {
+    "start_s": 0.0,
+    "end_s": null,
+    "end_inclusive": false
+  },
+  "evaluation_scope": "Same-video temporal adaptation demonstration; not independent-video or identity-disjoint validation.",
+  "data_leakage_policy": "Frozen temporal windows; no random neighboring-frame split; no result-dependent threshold changes.",
+  "annotation_source": {
+    "description": "Source-only assistant visual GT for a single-video environment-adaptation demonstration; not an independent-video benchmark.",
+    "source": "data/raw/capping.webm",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+    "source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+    "reviewer": "independent visual review by assistant; not dual-human certified",
+    "date_created": "2027-01-01",
+    "annotation_policy": "Tight axis-aligned envelope around unambiguously visible pixels of each bottle, including its cap when visible. Enclose disconnected visible regions across rail occlusion; do not infer invisible bottle bottoms behind the capping machine. Under the capping head, only the visible neck/shoulders may be labeled. When the head obscures the cap, use the top of the clear visible neck. Clip bottles at image boundaries, retain these difficult examples, and omit completely invisible individuals. Silver machine reflections are not additional bottles. Approximate manual edge uncertainty is 5-10 px; no segmentation mask is claimed.",
+    "model_predictions_consulted": false,
+    "frame_rate": 25,
+    "width": 1920,
+    "height": 1080,
+    "limitations": [
+      "One continuous 20.689-second source video; the same physical bottles appear in several temporal splits.",
+      "Four physical bottles and four line-crossing events in the whole video; the test window contains one crossing only.",
+      "Single assistant visual annotation, not independent dual-human adjudication.",
+      "Sparse 2-fps-style bbox sampling is suitable for sampled detection evaluation, not full-frame MOTA/IDF1/HOTA validation.",
+      "About 0.04-second event timing uncertainty; about 5-10 pixel bbox edge uncertainty."
+    ],
+    "split_decision": {
+      "basis": "Source-only examination showed the originally proposed t>=17s test window contained zero line-crossing events. The temporal split was fixed before model training, validation or threshold tuning to retain positive events and an empty-line tail.",
+      "train": "0 <= t < 9.0",
+      "validation": "9.8 <= t <= 12.7",
+      "test": "13.5 <= t < 20.689",
+      "embargo": "9.0 <= t < 9.8 and 12.7 < t < 13.5",
+      "independent_video": false,
+      "identity_disjoint": false
+    }
+  },
+  "detection": {
+    "image_count": 21,
+    "gt_count": 40,
+    "regular_gt_count": 40,
+    "crowd_region_count": 0,
+    "prediction_count": 64,
+    "ignored_prediction_count_at_50": 0,
+    "evaluated_prediction_count_at_50": 64,
+    "tp": 20,
+    "fp": 44,
+    "fn": 20,
+    "precision": 0.3125,
+    "recall": 0.5,
+    "f1": 0.38461538461538464,
+    "map50": 0.1577970297029703,
+    "map50_95": 0.03874140222201944,
+    "iou_threshold": 0.5,
+    "ap_recall_points": 101,
+    "ap_max_detections_per_image": 100,
+    "detections_exceeding_max_dets": 0,
+    "ap_by_iou": [
+      {
+        "iou": 0.5,
+        "ap": 0.1577970297029703,
+        "tp": 20,
+        "fp": 44,
+        "fn": 20,
+        "ignored_prediction_count": 0
+      },
+      {
+        "iou": 0.55,
+        "ap": 0.1280940594059406,
+        "tp": 18,
+        "fp": 46,
+        "fn": 22,
+        "ignored_prediction_count": 0
+      },
+      {
+        "iou": 0.6,
+        "ap": 0.06636757425742575,
+        "tp": 13,
+        "fp": 51,
+        "fn": 27,
+        "ignored_prediction_count": 0
+      },
+      {
+        "iou": 0.65,
+        "ap": 0.02012136697540722,
+        "tp": 7,
+        "fp": 57,
+        "fn": 33,
+        "ignored_prediction_count": 0
+      },
+      {
+        "iou": 0.7,
+        "ap": 0.010487618873803114,
+        "tp": 5,
+        "fp": 59,
+        "fn": 35,
+        "ignored_prediction_count": 0
+      },
+      {
+        "iou": 0.75,
+        "ap": 0.0024247322691452818,
+        "tp": 2,
+        "fp": 62,
+        "fn": 38,
+        "ignored_prediction_count": 0
+      },
+      {
+        "iou": 0.8,
+        "ap": 0.0010608203677510608,
+        "tp": 1,
+        "fp": 63,
+        "fn": 39,
+        "ignored_prediction_count": 0
+      },
+      {
+        "iou": 0.85,
+        "ap": 0.0010608203677510608,
+        "tp": 1,
+        "fp": 63,
+        "fn": 39,
+        "ignored_prediction_count": 0
+      },
+      {
+        "iou": 0.9,
+        "ap": 0.0,
+        "tp": 0,
+        "fp": 64,
+        "fn": 40,
+        "ignored_prediction_count": 0
+      },
+      {
+        "iou": 0.95,
+        "ap": 0.0,
+        "tp": 0,
+        "fp": 64,
+        "fn": 40,
+        "ignored_prediction_count": 0
+      }
+    ],
+    "per_image": [
+      {
+        "image_id": 250,
+        "gt_count": 4,
+        "crowd_region_count": 0,
+        "prediction_count": 7,
+        "ignored_prediction_count": 0,
+        "tp": 2,
+        "fp": 5,
+        "fn": 2
+      },
+      {
+        "image_id": 262,
+        "gt_count": 4,
+        "crowd_region_count": 0,
+        "prediction_count": 4,
+        "ignored_prediction_count": 0,
+        "tp": 2,
+        "fp": 2,
+        "fn": 2
+      },
+      {
+        "image_id": 275,
+        "gt_count": 4,
+        "crowd_region_count": 0,
+        "prediction_count": 2,
+        "ignored_prediction_count": 0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2
+      },
+      {
+        "image_id": 288,
+        "gt_count": 4,
+        "crowd_region_count": 0,
+        "prediction_count": 7,
+        "ignored_prediction_count": 0,
+        "tp": 2,
+        "fp": 5,
+        "fn": 2
+      },
+      {
+        "image_id": 300,
+        "gt_count": 3,
+        "crowd_region_count": 0,
+        "prediction_count": 9,
+        "ignored_prediction_count": 0,
+        "tp": 1,
+        "fp": 8,
+        "fn": 2
+      },
+      {
+        "image_id": 312,
+        "gt_count": 3,
+        "crowd_region_count": 0,
+        "prediction_count": 3,
+        "ignored_prediction_count": 0,
+        "tp": 2,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "image_id": 338,
+        "gt_count": 3,
+        "crowd_region_count": 0,
+        "prediction_count": 3,
+        "ignored_prediction_count": 0,
+        "tp": 1,
+        "fp": 2,
+        "fn": 2
+      },
+      {
+        "image_id": 350,
+        "gt_count": 3,
+        "crowd_region_count": 0,
+        "prediction_count": 2,
+        "ignored_prediction_count": 0,
+        "tp": 1,
+        "fp": 1,
+        "fn": 2
+      },
+      {
+        "image_id": 362,
+        "gt_count": 2,
+        "crowd_region_count": 0,
+        "prediction_count": 3,
+        "ignored_prediction_count": 0,
+        "tp": 2,
+        "fp": 1,
+        "fn": 0
+      },
+      {
+        "image_id": 375,
+        "gt_count": 2,
+        "crowd_region_count": 0,
+        "prediction_count": 2,
+        "ignored_prediction_count": 0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "image_id": 388,
+        "gt_count": 2,
+        "crowd_region_count": 0,
+        "prediction_count": 3,
+        "ignored_prediction_count": 0,
+        "tp": 1,
+        "fp": 2,
+        "fn": 1
+      },
+      {
+        "image_id": 400,
+        "gt_count": 2,
+        "crowd_region_count": 0,
+        "prediction_count": 7,
+        "ignored_prediction_count": 0,
+        "tp": 1,
+        "fp": 6,
+        "fn": 1
+      },
+      {
+        "image_id": 412,
+        "gt_count": 1,
+        "crowd_region_count": 0,
+        "prediction_count": 2,
+        "ignored_prediction_count": 0,
+        "tp": 1,
+        "fp": 1,
+        "fn": 0
+      },
+      {
+        "image_id": 425,
+        "gt_count": 1,
+        "crowd_region_count": 0,
+        "prediction_count": 2,
+        "ignored_prediction_count": 0,
+        "tp": 0,
+        "fp": 2,
+        "fn": 1
+      },
+      {
+        "image_id": 438,
+        "gt_count": 1,
+        "crowd_region_count": 0,
+        "prediction_count": 1,
+        "ignored_prediction_count": 0,
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "image_id": 450,
+        "gt_count": 1,
+        "crowd_region_count": 0,
+        "prediction_count": 1,
+        "ignored_prediction_count": 0,
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "image_id": 462,
+        "gt_count": 0,
+        "crowd_region_count": 0,
+        "prediction_count": 0,
+        "ignored_prediction_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "image_id": 475,
+        "gt_count": 0,
+        "crowd_region_count": 0,
+        "prediction_count": 0,
+        "ignored_prediction_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "image_id": 488,
+        "gt_count": 0,
+        "crowd_region_count": 0,
+        "prediction_count": 0,
+        "ignored_prediction_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "image_id": 500,
+        "gt_count": 0,
+        "crowd_region_count": 0,
+        "prediction_count": 0,
+        "ignored_prediction_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "image_id": 512,
+        "gt_count": 0,
+        "crowd_region_count": 0,
+        "prediction_count": 6,
+        "ignored_prediction_count": 0,
+        "tp": 0,
+        "fp": 6,
+        "fn": 0
+      }
+    ],
+    "annotation_coverage": {
+      "regular_individual_annotations": 40,
+      "uncertain_crowd_regions": 0,
+      "images_with_crowd": 0,
+      "crowd_only_images": 0,
+      "negative_images": 5,
+      "images_excluded_due_to_crowd": 0,
+      "crowd_union_area_px": 0.0,
+      "total_image_area_px": 43545600.0,
+      "crowd_union_area_fraction": 0.0,
+      "per_image_area": [
+        {
+          "image_id": 250,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 262,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 275,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 288,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 300,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 312,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 338,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 350,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 362,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 375,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 388,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 400,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 412,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 425,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 438,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 450,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 462,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 475,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 488,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 500,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        },
+        {
+          "image_id": 512,
+          "crowd_union_area_px": 0.0,
+          "image_area_px": 2073600
+        }
+      ],
+      "labelable_individual_fraction": 1.0,
+      "labelable_fraction_reason": "No unresolved crowd regions are annotated; this describes the supplied labels, not hidden objects."
+    },
+    "crowd_policy": "COCO bbox: regular GT first, then intersection / detection-area overlap against crowd; multiple detections may be ignored by one crowd. Ignored predictions are neither TP nor FP, and crowd regions are not positive instances.",
+    "scope": "One-class bbox evaluation on labeled sampled frames. Metrics describe identifiable individuals; unresolved regions remain explicitly quantified and do not demonstrate successful detection.",
+    "empty_policy": "Undefined ratios/AP are null; no evaluable GT is not scored as perfect.",
+    "pipeline_score_filter": 0.35,
+    "ap_input_note": "AP is computed from retained pipeline detections after deployed score/NMS filtering; it does not recover proposals removed by the detector."
+  },
+  "counting": {
+    "ground_truth_count": 4,
+    "predicted_count": 10,
+    "absolute_error": 6,
+    "relative_error": 1.5,
+    "relative_error_percent": 150.0,
+    "net_count_agreement": 0,
+    "tp": 2,
+    "fp": 8,
+    "fn": 2,
+    "precision": 0.2,
+    "recall": 0.5,
+    "f1": 0.2857142857142857,
+    "duplicate_count": 0,
+    "missed_count": 2,
+    "false_count": 8,
+    "duplicate_rate_per_gt": 0.0,
+    "missed_rate_per_gt": 0.5,
+    "false_rate_per_gt": 2.0,
+    "event_error_rate_per_gt": 2.5,
+    "matching": {
+      "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+      "time_tolerance_s": 0.25,
+      "line_coordinate_tolerance_px": 80.0,
+      "normal_axis_tolerance_px": 80.0,
+      "time_definition": "geometric crossing timestamp, not confirmed_at",
+      "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+    },
+    "matches": [
+      {
+        "gt_index": 0,
+        "prediction_index": 0,
+        "gt_id": 1,
+        "track_id": 120,
+        "gt_timestamp": 7.88,
+        "predicted_timestamp": 7.876939704286489,
+        "absolute_time_error_s": 0.003060295713511074,
+        "line_coordinate_error_px": 7.7617340087890625
+      },
+      {
+        "gt_index": 1,
+        "prediction_index": 2,
+        "gt_id": 2,
+        "track_id": 153,
+        "gt_timestamp": 10.12,
+        "predicted_timestamp": 10.117449755373826,
+        "absolute_time_error_s": 0.002550244626172926,
+        "line_coordinate_error_px": 29.398813839051968
+      }
+    ],
+    "duplicates": [],
+    "false_events": [
+      {
+        "prediction_index": 1,
+        "event": {
+          "event_id": 2,
+          "track_id": 115,
+          "canonical_id": 115,
+          "timestamp": 8.121264333295862,
+          "confirmed_at": 8.4,
+          "point": [
+            652.8000000000001,
+            834.3547643214565
+          ],
+          "direction": 1,
+          "count": 2,
+          "score": 0.5727553963661194,
+          "aliases": [
+            115
+          ]
+        },
+        "classification": "no_eligible_already_matched_gt"
+      },
+      {
+        "prediction_index": 3,
+        "event": {
+          "event_id": 4,
+          "track_id": 157,
+          "canonical_id": 157,
+          "timestamp": 10.366174858523557,
+          "confirmed_at": 10.44,
+          "point": [
+            652.8000000000001,
+            786.8027465820312
+          ],
+          "direction": 1,
+          "count": 4,
+          "score": 0.6523809432983398,
+          "aliases": [
+            157
+          ]
+        },
+        "classification": "no_eligible_already_matched_gt"
+      },
+      {
+        "prediction_index": 4,
+        "event": {
+          "event_id": 5,
+          "track_id": 193,
+          "canonical_id": 193,
+          "timestamp": 12.089242683170536,
+          "confirmed_at": 12.16,
+          "point": [
+            652.8000000000001,
+            768.0750253621547
+          ],
+          "direction": 1,
+          "count": 5,
+          "score": 0.21083171665668488,
+          "aliases": [
+            193
+          ]
+        },
+        "classification": "no_eligible_already_matched_gt"
+      },
+      {
+        "prediction_index": 5,
+        "event": {
+          "event_id": 6,
+          "track_id": 181,
+          "canonical_id": 181,
+          "timestamp": 12.092346634788232,
+          "confirmed_at": 12.24,
+          "point": [
+            652.8000000000001,
+            668.584243477533
+          ],
+          "direction": 1,
+          "count": 6,
+          "score": 0.5648148059844971,
+          "aliases": [
+            181
+          ]
+        },
+        "classification": "no_eligible_already_matched_gt"
+      },
+      {
+        "prediction_index": 6,
+        "event": {
+          "event_id": 7,
+          "track_id": 195,
+          "canonical_id": 195,
+          "timestamp": 12.324939738198589,
+          "confirmed_at": 12.4,
+          "point": [
+            652.8000000000001,
+            493.9712849702129
+          ],
+          "direction": 1,
+          "count": 7,
+          "score": 0.4369219243526459,
+          "aliases": [
+            195
+          ]
+        },
+        "classification": "no_eligible_already_matched_gt"
+      },
+      {
+        "prediction_index": 7,
+        "event": {
+          "event_id": 8,
+          "track_id": 188,
+          "canonical_id": 188,
+          "timestamp": 12.548087323286916,
+          "confirmed_at": 12.64,
+          "point": [
+            652.8000000000001,
+            816.3569458674037
+          ],
+          "direction": 1,
+          "count": 8,
+          "score": 0.6131578683853149,
+          "aliases": [
+            188
+          ]
+        },
+        "classification": "no_eligible_already_matched_gt"
+      },
+      {
+        "prediction_index": 8,
+        "event": {
+          "event_id": 9,
+          "track_id": 205,
+          "canonical_id": 205,
+          "timestamp": 14.516174817986244,
+          "confirmed_at": 14.56,
+          "point": [
+            652.8000000000001,
+            472.29328533255955
+          ],
+          "direction": 1,
+          "count": 9,
+          "score": 0.3908948302268982,
+          "aliases": [
+            205
+          ]
+        },
+        "classification": "no_eligible_already_matched_gt"
+      },
+      {
+        "prediction_index": 9,
+        "event": {
+          "event_id": 10,
+          "track_id": 221,
+          "canonical_id": 221,
+          "timestamp": 14.756468893015581,
+          "confirmed_at": 14.84,
+          "point": [
+            652.8000000000001,
+            812.5400190121032
+          ],
+          "direction": 1,
+          "count": 10,
+          "score": 0.38509318232536316,
+          "aliases": [
+            221
+          ]
+        },
+        "classification": "no_eligible_already_matched_gt"
+      }
+    ],
+    "missed_events": [
+      {
+        "gt_index": 2,
+        "event": {
+          "gt_id": 3,
+          "physical_id": 3,
+          "timestamp": 12.34,
+          "time_uncertainty_s": 0.04,
+          "x": 652.8,
+          "y": 583.0,
+          "point": [
+            652.8,
+            583.0
+          ],
+          "frame_bracket": [
+            308,
+            309
+          ],
+          "timestamp_bracket_s": [
+            12.32,
+            12.36
+          ],
+          "evidence_before": "data/annotations/gt_review/event_frame_0308.jpg",
+          "evidence_after": "data/annotations/gt_review/event_frame_0309.jpg",
+          "split": "validation",
+          "observation": "One distinct transparent glass bottle exits the capping wheel toward the left; visible whole-bottle envelope center crosses x=652.8."
+        }
+      },
+      {
+        "gt_index": 3,
+        "event": {
+          "gt_id": 4,
+          "physical_id": 4,
+          "timestamp": 14.54,
+          "time_uncertainty_s": 0.04,
+          "x": 652.8,
+          "y": 583.0,
+          "point": [
+            652.8,
+            583.0
+          ],
+          "frame_bracket": [
+            363,
+            364
+          ],
+          "timestamp_bracket_s": [
+            14.52,
+            14.56
+          ],
+          "evidence_before": "data/annotations/gt_review/event_frame_0363.jpg",
+          "evidence_after": "data/annotations/gt_review/event_frame_0364.jpg",
+          "split": "test",
+          "observation": "One distinct transparent glass bottle exits the capping wheel toward the left; visible whole-bottle envelope center crosses x=652.8."
+        }
+      }
+    ],
+    "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+    "status": "evaluated"
+  },
+  "alignment": {
+    "method": "exact frame_index",
+    "missing_prediction_frames": [],
+    "timestamp_discrepancies": [],
+    "missing_policy": "Missing frames produce no predictions; their GT remains in all denominators."
+  },
+  "tracking": {
+    "mota": null,
+    "idf1": null,
+    "hota": null,
+    "id_switches": null,
+    "reason": "Only sparse sampled-frame boxes and identities are annotated; dense full-frame identity GT is unavailable."
+  },
+  "limitations": [
+    "One continuous 20.689-second source video; the same physical bottles appear in several temporal splits.",
+    "Four physical bottles and four line-crossing events in the whole video; the test window contains one crossing only.",
+    "Single assistant visual annotation, not independent dual-human adjudication.",
+    "Sparse 2-fps-style bbox sampling is suitable for sampled detection evaluation, not full-frame MOTA/IDF1/HOTA validation.",
+    "About 0.04-second event timing uncertainty; about 5-10 pixel bbox edge uncertainty."
+  ],
+  "inference_config": {
+    "name": "Capping / <=5000-byte model / known-recording adaptation",
+    "roi": [
+      0.0,
+      0.22,
+      0.96,
+      0.58
+    ],
+    "line": {
+      "a": [
+        0.34,
+        0.25
+      ],
+      "b": [
+        0.34,
+        0.9
+      ],
+      "direction": 1,
+      "hysteresis": 0.008
+    },
+    "anchor": "center",
+    "detection_threshold": 0.35,
+    "input_size": 640,
+    "threads": 1,
+    "tracking": {
+      "max_lost_s": 0.8,
+      "min_hits": 2,
+      "high_threshold": 0.3499999940395355,
+      "low_threshold": 0.1,
+      "max_center_distance": 80,
+      "implementation": "motion"
+    },
+    "counting": {
+      "max_gap_s": 0.8,
+      "id_switch_radius_px": 45,
+      "id_switch_window_s": 0.6
+    },
+    "source_credit": "Capping machine in action — Work With Sounds / La Fonderie — CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evaluation_scope": "Known same-recording development regression; not independent factory validation",
+    "detector_mode": "opencv",
+    "model_thresholds": {
+      "opencv": 0.35,
+      "tiny5k": 0.3499999940395355,
+      "tiny5k_features": 0.6000000238418579
+    },
+    "model_paths": {
+      "tiny5k": "models/v3/calibrated/cnn_dense4.bin",
+      "tiny5k_features": "models/v3/calibrated/features_hogcolor.bin"
+    },
+    "write_video": false,
+    "record_tracking_detections": true,
+    "timing_scope": "Validation observations; may overlap training and are not a controlled speed benchmark",
+    "v3_calibration": "reports/v3/validation/cnn_dense4_calibration.json",
+    "enabled_modes": [
+      "tiny5k",
+      "tiny5k_features",
+      "opencv"
+    ],
+    "selection_record": "configs/v3/primary_model.json",
+    "status": "same-recording adaptation; full four-event regression passed"
+  },
+  "model": "OpenCV MOG2 + connected components",
+  "performance_as_recorded": {
+    "inference_fps": 139.34069949742312,
+    "mean_inference_ms": 7.176654083170391,
+    "p50_inference_ms": 6.542157000012594,
+    "p95_inference_ms": 13.633239999944633,
+    "mean_detector_ms": 5.265145205028891,
+    "initialization_ms": 1.635380000038822,
+    "wall_time_s": 5.304539887000033,
+    "end_to_end_fps": 97.46368412970646,
+    "peak_rss_bytes": 230805504,
+    "gpu_usage_percent": null,
+    "gpu_measured": false,
+    "threads": 1,
+    "batch_size": 1,
+    "precision": "uint8 classical",
+    "latency_scope": "ROI detection + tracking + count; excludes decode, overlay, encode and initialization"
+  },
+  "input_provenance": {
+    "predictions": {
+      "path": "demo/cv/results.json",
+      "sha256": "96a2f33d3efe4b34dc94913970a91aba767924026d56987340f0b7b39ac8c62d"
+    },
+    "annotations": {
+      "path": "data/annotations/capping_manual_coco.json",
+      "sha256": "1c0361025431a7d8f5705a39354de711dd20486b645a6fc66a3a1678fe5a403c"
+    },
+    "events_gt": {
+      "path": "data/annotations/capping_events_gt.json",
+      "sha256": "a36bcf25bd61e085b6ca3cfde11c0292075025432c07547539f15505cbff9481"
+    }
+  }
+}

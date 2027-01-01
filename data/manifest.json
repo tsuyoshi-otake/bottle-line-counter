@@ -1,0 +1,908 @@
+{
+  "schema_version": "3.0",
+  "project": "bottle-line-counter",
+  "research_date": "2027-01-01",
+  "timezone": "Asia/Tokyo",
+  "split_policy": {
+    "source": "capping",
+    "train": [
+      0,
+      9
+    ],
+    "validation": [
+      9.8,
+      12.7
+    ],
+    "test": [
+      13.5,
+      20.68
+    ],
+    "endpoint_rules": "train upper exclusive; val upper inclusive; test to source end",
+    "same_physical_bottles_cross_splits": true,
+    "leakage_disclosure": "Capping is same-video adaptation, not independent-video or individual-independent validation."
+  },
+  "rejected_public_datasets": [
+    {
+      "id": "conveyor_bottles_all",
+      "source_url": "https://universe.roboflow.com/soukaina-el-messaoui/conveyor-bottles-all",
+      "uploader": "soukaina-el-messaoui",
+      "displayed_license": "CC-BY-4.0",
+      "image_count": 328,
+      "classes": [
+        "water",
+        "coca cola",
+        "Juice"
+      ],
+      "original_image_provenance": "unverified; description absent",
+      "preview_url": "https://source.roboflow.com/bMljZDJAhzQ3rSsrPF2DDDGduTv1/01pT5CEnsQilcNbmpRsP/thumb.jpg",
+      "preview_observation": "Tabletop clear PET water bottle in office background",
+      "decision": "not_adopted_domain_and_provenance",
+      "download_status": "preview_inspected_only",
+      "sha256": null
+    },
+    {
+      "id": "plastic_bottle_conveyor",
+      "source_url": "https://universe.roboflow.com/plastic-bottle-lgyy9/conveyor-belt-eafpe/dataset/1",
+      "uploader": "Plastic bottle",
+      "displayed_license": "CC-BY-4.0",
+      "image_count": 1740,
+      "classes": [
+        "bottle"
+      ],
+      "dataset_version": 1,
+      "version_date": "2024-03-11",
+      "published_split": {
+        "train": 1044,
+        "validation": 348,
+        "test": 348
+      },
+      "preprocessing": [
+        "central 25%-75% horizontal and vertical crop",
+        "stretch resize 640x640"
+      ],
+      "original_image_provenance": "unverified",
+      "sequence_split_verified": false,
+      "preview_url": "https://source.roboflow.com/i5DG5umWl2eDlA0tbqEyxNLWo3E3/05fCfvttobMRmOwzbyoc/thumb.jpg",
+      "preview_observation": "Waste sorting conveyor with crushed containers",
+      "decision": "not_adopted_domain_and_provenance",
+      "download_status": "preview_inspected_only",
+      "sha256": null
+    },
+    {
+      "id": "aitrainning_bottle_detection",
+      "source_url": "https://universe.roboflow.com/aitrainning/bottle-detection-bjabk",
+      "uploader": "aitrainning",
+      "displayed_license": "CC-BY-4.0",
+      "image_count": 1272,
+      "classes": [
+        "bottle",
+        "can"
+      ],
+      "original_image_provenance": "unverified; description absent",
+      "sequence_split_verified": false,
+      "preview_url": "https://source.roboflow.com/nilWBXci2ie6QECDA9NnwGduLBS2/08EO6EhRy0ROKsERnXrm/thumb.jpg",
+      "preview_observation": "Crowded manufacturing line, distant oblique camera, small bottles",
+      "decision": "hold_original_footage_provenance_required",
+      "download_status": "preview_inspected_only",
+      "sha256": null
+    },
+    {
+      "id": "bell_bottle_counting",
+      "source_url": "https://universe.roboflow.com/bell-pkmld/bottle-counting-tmgah",
+      "uploader": "bell",
+      "displayed_license": "CC-BY-4.0",
+      "image_count": 3156,
+      "classes": [
+        "bottle"
+      ],
+      "original_image_provenance": "unverified",
+      "preview_url": "https://source.roboflow.com/a65TttDkMSekAnXXz6HTD1JY2IQ2/00DAzoPuf2uF0wjYb7NQ/thumb.jpg",
+      "preview_observation": "White-background water bottle product photo",
+      "decision": "not_adopted_domain_and_provenance",
+      "download_status": "preview_inspected_only",
+      "sha256": null
+    },
+    {
+      "id": "proyecto_bottle_cap",
+      "source_url": "https://universe.roboflow.com/proyecto-cyuvq/bottle-an-bottlecap",
+      "uploader": "Proyecto",
+      "displayed_license": "CC-BY-4.0",
+      "image_count": 527,
+      "classes": [
+        "bottle",
+        "cap",
+        "tag"
+      ],
+      "original_image_provenance": "unverified",
+      "preview_url": "https://source.roboflow.com/sxz2yXwi9wYJac893dcMUDHChGn2/01pBh0ou6E8WcMBTyxOs/thumb.jpg",
+      "preview_observation": "Bottle laid horizontally on black background",
+      "decision": "not_adopted_domain_and_provenance",
+      "download_status": "preview_inspected_only",
+      "sha256": null
+    },
+    {
+      "id": "pet_sorting_conveyor",
+      "source_url": "https://universe.roboflow.com/muhajir-muhajir-s-workspace/pet_sorting_conveyor",
+      "uploader": "Muhajir Muhajir",
+      "displayed_license": "CC-BY-4.0",
+      "image_count": 238,
+      "classes": [
+        "PET-Bottle",
+        "PET-Cup"
+      ],
+      "original_image_provenance": "unverified",
+      "decision": "not_adopted_recycling_domain_and_provenance",
+      "download_status": "metadata_only",
+      "sha256": null
+    },
+    {
+      "id": "forth_pet_waste",
+      "source_url": "https://zenodo.org/records/11065269",
+      "new_version_url": "https://zenodo.org/records/11504415",
+      "author": "FORTH Institute of Computer Science / RECLAIM project",
+      "displayed_license": "CC-BY-4.0",
+      "published_on": "2024-04-25",
+      "filename": "PET_waste.zip",
+      "listed_size_mb": 393.9,
+      "source_listed_md5": "b8f268843e6fbd4f2856c9c0d25b7d22",
+      "original_image_provenance": "Original research institution identified",
+      "decision": "not_adopted_recycling_domain",
+      "download_status": "metadata_only",
+      "sha256": null
+    },
+    {
+      "id": "pet_hdpe_derived",
+      "source_url": "https://huggingface.co/datasets/AhmedKhaled391/pet-hdpe-detection",
+      "uploader": "AhmedKhaled391",
+      "displayed_license": "CC-BY-4.0",
+      "listed_origins": [
+        "FORTH/RECLAIM",
+        "Kaggle Drinking Waste Classification by Arkadiy Serezhkin"
+      ],
+      "original_image_provenance": "Origins declared; secondary Kaggle original provenance not independently verified",
+      "limitations": [
+        "Some labels created using background subtraction",
+        "Crowded HDPE scenes excluded by dataset creator"
+      ],
+      "decision": "not_adopted_recycling_and_shelf_domain",
+      "download_status": "metadata_only",
+      "sha256": null
+    }
+  ],
+  "model_registry": "models/registry.json",
+  "release_tag": "v0.3.0",
+  "files": [
+    {
+      "source_id": "capping",
+      "kind": "annotation",
+      "path": "data/annotations/capping_events_gt.json",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "author": "Work With Sounds / La Fonderie",
+      "license": "CC-BY-3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context; derivative created for this task",
+      "sha256": "a36bcf25bd61e085b6ca3cfde11c0292075025432c07547539f15505cbff9481",
+      "bytes": 5821,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "modifications": "Manual or proposed labels; frame extraction, crops, grids or overlays. Review status and split are in the annotation JSON.",
+      "download_url": null
+    },
+    {
+      "source_id": "capping",
+      "kind": "annotation",
+      "path": "data/annotations/capping_manual_coco.json",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "author": "Work With Sounds / La Fonderie",
+      "license": "CC-BY-3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context; derivative created for this task",
+      "sha256": "1c0361025431a7d8f5705a39354de711dd20486b645a6fc66a3a1678fe5a403c",
+      "bytes": 28544,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "modifications": "Manual or proposed labels; frame extraction, crops, grids or overlays. Review status and split are in the annotation JSON.",
+      "download_url": null
+    },
+    {
+      "source_id": "capping",
+      "kind": "annotation",
+      "path": "data/annotations/capping_manual_test.json",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "author": "Work With Sounds / La Fonderie",
+      "license": "CC-BY-3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context; derivative created for this task",
+      "sha256": "d5dc63c2078db187fd94048211ce459f4fa6821240370c9f65ce90adf311eb3d",
+      "bytes": 16297,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "modifications": "Manual or proposed labels; frame extraction, crops, grids or overlays. Review status and split are in the annotation JSON.",
+      "download_url": null
+    },
+    {
+      "source_id": "capping",
+      "kind": "annotation",
+      "path": "data/annotations/capping_manual_validation.json",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "author": "Work With Sounds / La Fonderie",
+      "license": "CC-BY-3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context; derivative created for this task",
+      "sha256": "840d4e6d57a81c9378263f360e9fd702a8f25c129ce49bda69230e2e7d9ed4ec",
+      "bytes": 14956,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "modifications": "Manual or proposed labels; frame extraction, crops, grids or overlays. Review status and split are in the annotation JSON.",
+      "download_url": null
+    },
+    {
+      "source_id": "capping",
+      "kind": "annotation",
+      "path": "data/annotations/capping_train_reviewed.json",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "author": "Work With Sounds / La Fonderie",
+      "license": "CC-BY-3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context; derivative created for this task",
+      "sha256": "4ed3c8866175601c1e9618d796216550e265c088b8dfc211db252e5127ba38bc",
+      "bytes": 99073,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "modifications": "Manual or proposed labels; frame extraction, crops, grids or overlays. Review status and split are in the annotation JSON.",
+      "download_url": null
+    },
+    {
+      "source_id": "capping",
+      "kind": "source_video",
+      "path": "data/raw/capping.webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Capping_machine_in_action.webm",
+      "author": "Work With Sounds / La Fonderie",
+      "license": "CC-BY-3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context",
+      "sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "bytes": 7081982,
+      "acquisition_approved": true,
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "role": "selected_for_adaptation_development"
+    },
+    {
+      "source_id": "glasabfuellung",
+      "kind": "source_image",
+      "path": "data/raw/v2/fresh_stills/glasabfuellung.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Glasabf%C3%BCllung.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Glasabf%C3%BCllung.jpg",
+      "author": "Wortmagier",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context",
+      "sha256": "998debaddc67d7eee3102bd1f7a0423f140d6dc9cad8ec4c98e4c72349e76a74",
+      "bytes": 5570457,
+      "width": 3296,
+      "height": 1916,
+      "use_conditions": [
+        "Attribute title, Wortmagier, original source URL and CC-BY-SA-4.0 link",
+        "Identify crops, resizing, grids, annotation overlays and other modifications",
+        "Redistribute source/individual adapted imagery under applicable ShareAlike terms; do not imply endorsement"
+      ],
+      "modifications": "None; original distribution bytes retained",
+      "role": "fresh_independent_still_detection_holdout",
+      "scene_group": "schloss_quelle",
+      "original_provenance": "Own work per author distribution page",
+      "acquisition_approved": true,
+      "capture_date": "2008-11-20",
+      "split": "test"
+    },
+    {
+      "source_id": "wine_small",
+      "kind": "source_image",
+      "path": "data/raw/v2/fresh_stills/wine_small.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wine_bottling_line.JPG",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wine_bottling_line.JPG",
+      "author": "Agne27",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context",
+      "sha256": "c1ab76648edf5cddc7c8a782287a18889d130d42b8c9d69c58bbc571efb4dbca",
+      "bytes": 1851354,
+      "width": 1936,
+      "height": 2592,
+      "use_conditions": [
+        "Attribute title, Agne27, original source URL and CC-BY-SA-3.0 link",
+        "Identify crops, resizing, grids, annotation overlays and other modifications",
+        "Redistribute source/individual adapted imagery under applicable ShareAlike terms; do not imply endorsement"
+      ],
+      "modifications": "None; original distribution bytes retained",
+      "role": "fresh_independent_still_detection_holdout",
+      "scene_group": "small_winery_agne27",
+      "original_provenance": "Own work per author distribution page",
+      "acquisition_approved": true,
+      "capture_date": "2011-09-29",
+      "split": "test"
+    },
+    {
+      "source_id": "nelson",
+      "kind": "source_image",
+      "path": "data/raw/v2/fresh_stills/nelson.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nelsons_Greenbrier_bottling_line.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Nelsons_Greenbrier_bottling_line.jpg",
+      "author": "Passengerpigeon",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context",
+      "sha256": "6f5214e3d2b23f5d6b620e807ce61fb649c1203d1eb911f2183358d604cab818",
+      "bytes": 8356177,
+      "width": 9348,
+      "height": 3904,
+      "use_conditions": [
+        "Attribute title, Passengerpigeon, original source URL and CC-BY-SA-4.0 link",
+        "Identify crops, resizing, grids, annotation overlays and other modifications",
+        "Redistribute source/individual adapted imagery under applicable ShareAlike terms; do not imply endorsement"
+      ],
+      "modifications": "None; original distribution bytes retained",
+      "role": "fresh_independent_still_detection_holdout",
+      "scene_group": "nelsons_greenbrier",
+      "original_provenance": "Own work per author distribution page",
+      "acquisition_approved": true,
+      "capture_date": "2026-01-05",
+      "split": "test"
+    },
+    {
+      "source_id": "amstel",
+      "kind": "source_image",
+      "path": "data/raw/v2/fresh_stills/amstel.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Amstel_beer_production_in_Jordan.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Amstel_beer_production_in_Jordan.jpg",
+      "author": "فيصل العدناني",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context",
+      "sha256": "20f832ab5ef2bb2a4b64b48231d0ff89d8056de8374270814503e4bf975537c6",
+      "bytes": 3694229,
+      "width": 4256,
+      "height": 2832,
+      "use_conditions": [
+        "Attribute title, فيصل العدناني, original source URL and CC-BY-SA-4.0 link",
+        "Identify crops, resizing, grids, annotation overlays and other modifications",
+        "Redistribute source/individual adapted imagery under applicable ShareAlike terms; do not imply endorsement"
+      ],
+      "modifications": "None; original distribution bytes retained",
+      "role": "fresh_independent_still_detection_holdout",
+      "scene_group": "amstel_jordan",
+      "original_provenance": "Own work per author distribution page",
+      "acquisition_approved": true,
+      "capture_date": "2012-01-07",
+      "split": "test"
+    },
+    {
+      "source_id": "bitburger",
+      "kind": "source_image",
+      "path": "data/raw/v2/fresh_stills/bitburger.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Abf%C3%BCllung_Bitburger_Brauerei.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Abf%C3%BCllung_Bitburger_Brauerei.jpg",
+      "author": "Bitburger Braugruppe Unternehmenskommunikation",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context",
+      "sha256": "58f8fc975e6631d36c0362fb38ced647e14a338c4c959edf8cd69255a6d8fd52",
+      "bytes": 404716,
+      "width": 1613,
+      "height": 1075,
+      "use_conditions": [
+        "Attribute title, Bitburger Braugruppe Unternehmenskommunikation, original source URL and CC-BY-SA-4.0 link",
+        "Identify crops, resizing, grids, annotation overlays and other modifications",
+        "Redistribute source/individual adapted imagery under applicable ShareAlike terms; do not imply endorsement"
+      ],
+      "modifications": "None; original distribution bytes retained",
+      "role": "fresh_independent_still_detection_holdout",
+      "scene_group": "bitburger",
+      "original_provenance": "Own work per author distribution page",
+      "acquisition_approved": true,
+      "capture_date": "2019-01-01",
+      "split": "test"
+    },
+    {
+      "source_id": "bertolaso",
+      "kind": "source_image",
+      "path": "data/raw/v2/fresh_stills/bertolaso.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Linie_de_%C3%AEmbuteliere_a_vinului.JPG",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Linie_de_%C3%AEmbuteliere_a_vinului.JPG",
+      "author": "Cepaev",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context",
+      "sha256": "be226a32d5d3653c07f560a14f251e55fce88b355f723264db4ba0bb2bb7c5ba",
+      "bytes": 5882529,
+      "width": 4928,
+      "height": 3264,
+      "use_conditions": [
+        "Attribute title, Cepaev, original source URL and CC-BY-SA-3.0 link",
+        "Identify crops, resizing, grids, annotation overlays and other modifications",
+        "Redistribute source/individual adapted imagery under applicable ShareAlike terms; do not imply endorsement"
+      ],
+      "modifications": "None; original distribution bytes retained",
+      "role": "fresh_independent_still_detection_holdout",
+      "scene_group": "bertolaso_2014",
+      "original_provenance": "Own work per author distribution page",
+      "acquisition_approved": true,
+      "capture_date": "2014-01-29",
+      "split": "test"
+    },
+    {
+      "source_id": "krostitzer",
+      "kind": "source_image",
+      "path": "data/raw/v2/fresh_stills/krostitzer.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Krostitzer_Brauerei_-_Abfuellung.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Krostitzer_Brauerei_-_Abfuellung.jpg",
+      "author": "ChristianBier",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context",
+      "sha256": "b14ab3715b17b051769eaaef799c7c25c9dafb137ea9634cc0c6846627e7ba28",
+      "bytes": 3332360,
+      "width": 3264,
+      "height": 2448,
+      "use_conditions": [
+        "Attribute title, ChristianBier, original source URL and CC-BY-SA-3.0 link",
+        "Identify crops, resizing, grids, annotation overlays and other modifications",
+        "Redistribute source/individual adapted imagery under applicable ShareAlike terms; do not imply endorsement"
+      ],
+      "modifications": "None; original distribution bytes retained",
+      "role": "fresh_independent_still_detection_holdout",
+      "scene_group": "krostitzer_jever",
+      "original_provenance": "Own work per author distribution page",
+      "acquisition_approved": true,
+      "capture_date": "2009-04-24",
+      "split": "test"
+    },
+    {
+      "source_id": "zhaoqing",
+      "kind": "source_image",
+      "path": "data/raw/v2/fresh_stills/zhaoqing.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Zhaoqing_Brewery_bottling_line_1999.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Zhaoqing_Brewery_bottling_line_1999.jpg",
+      "author": "Whoisgalt",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context",
+      "sha256": "343d295b09a3f78a4dffb544ccb2806bf708a3f8139be6a763e591b7771a1bf9",
+      "bytes": 3914583,
+      "width": 6960,
+      "height": 4367,
+      "use_conditions": [
+        "Attribute title, Whoisgalt, original source URL and CC-BY-SA-3.0 link",
+        "Identify crops, resizing, grids, annotation overlays and other modifications",
+        "Redistribute source/individual adapted imagery under applicable ShareAlike terms; do not imply endorsement"
+      ],
+      "modifications": "None; original distribution bytes retained",
+      "role": "fresh_independent_still_detection_holdout",
+      "scene_group": "zhaoqing_pabst",
+      "original_provenance": "Own work per author distribution page",
+      "acquisition_approved": true,
+      "capture_date": "page date 2012-05-23; title says 1999, exact photography date uncertain",
+      "split": "test"
+    },
+    {
+      "source_id": "v2_fresh_stills",
+      "source_ids": [
+        "glasabfuellung",
+        "wine_small",
+        "nelson",
+        "amstel",
+        "bitburger",
+        "bertolaso",
+        "krostitzer",
+        "zhaoqing"
+      ],
+      "kind": "annotation",
+      "path": "data/annotations/v2/fresh_stills_test.json",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Glasabf%C3%BCllung.jpg",
+      "source_urls": [
+        "https://commons.wikimedia.org/wiki/File:Glasabf%C3%BCllung.jpg",
+        "https://commons.wikimedia.org/wiki/File:Wine_bottling_line.JPG",
+        "https://commons.wikimedia.org/wiki/File:Nelsons_Greenbrier_bottling_line.jpg",
+        "https://commons.wikimedia.org/wiki/File:Amstel_beer_production_in_Jordan.jpg",
+        "https://commons.wikimedia.org/wiki/File:Abf%C3%BCllung_Bitburger_Brauerei.jpg",
+        "https://commons.wikimedia.org/wiki/File:Linie_de_%C3%AEmbuteliere_a_vinului.JPG",
+        "https://commons.wikimedia.org/wiki/File:Krostitzer_Brauerei_-_Abfuellung.jpg",
+        "https://commons.wikimedia.org/wiki/File:Zhaoqing_Brewery_bottling_line_1999.jpg"
+      ],
+      "download_url": null,
+      "author": "Source photographers listed in reports/v2/data/IMAGE_CREDITS.md; manual annotations by Bottle Line Counter contributors (assistant visual review, 2027)",
+      "license": "CC-BY-SA-3.0 AND CC-BY-SA-4.0 (source-specific per-image collection)",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_licenses": {
+        "glasabfuellung": "CC-BY-SA-4.0",
+        "wine_small": "CC-BY-SA-3.0",
+        "nelson": "CC-BY-SA-4.0",
+        "amstel": "CC-BY-SA-4.0",
+        "bitburger": "CC-BY-SA-4.0",
+        "bertolaso": "CC-BY-SA-3.0",
+        "krostitzer": "CC-BY-SA-3.0",
+        "zhaoqing": "CC-BY-SA-3.0"
+      },
+      "source_license_urls": {
+        "glasabfuellung": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "wine_small": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "nelson": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "amstel": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "bitburger": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "bertolaso": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "krostitzer": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "zhaoqing": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context; derivative created for this task",
+      "sha256": "75cea29b904624b77c1b7e0365c327c8a2f371b442bdb80c1b4675a16468bc08",
+      "bytes": 82837,
+      "parent_source_sha256s": [
+        "998debaddc67d7eee3102bd1f7a0423f140d6dc9cad8ec4c98e4c72349e76a74",
+        "c1ab76648edf5cddc7c8a782287a18889d130d42b8c9d69c58bbc571efb4dbca",
+        "6f5214e3d2b23f5d6b620e807ce61fb649c1203d1eb911f2183358d604cab818",
+        "20f832ab5ef2bb2a4b64b48231d0ff89d8056de8374270814503e4bf975537c6",
+        "58f8fc975e6631d36c0362fb38ced647e14a338c4c959edf8cd69255a6d8fd52",
+        "be226a32d5d3653c07f560a14f251e55fce88b355f723264db4ba0bb2bb7c5ba",
+        "b14ab3715b17b051769eaaef799c7c25c9dafb137ea9634cc0c6846627e7ba28",
+        "343d295b09a3f78a4dffb544ccb2806bf708a3f8139be6a763e591b7771a1bf9"
+      ],
+      "use_conditions": [
+        "Retain individual source attributions and source-specific CC BY-SA license notices",
+        "Per-image annotation additions are provided under the corresponding source terms",
+        "Frozen source-only detection GT; not event/tracking GT or independent second-human certification"
+      ],
+      "modifications": "90 visible-envelope manual boxes plus 15 explicit unresolved crowd regions over eight fixed photographs; no model predictions consulted",
+      "role": "fresh_independent_still_detection_holdout",
+      "split": "test"
+    },
+    {
+      "path": "models/v3/calibrated/cnn_dense4.bin",
+      "bytes": 4422,
+      "sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
+      "author": "Bottle Line Counter contributors",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "license_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/main/LICENSE",
+      "source_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/v0.3.0",
+      "model_version": "0.3.0-20270101",
+      "hash_locked": true,
+      "role": "selected <=5000-byte inference artifact",
+      "artifact_type": "bin",
+      "training_sources": [
+        "data/annotations/capping_train_reviewed.json"
+      ],
+      "validation_source": "data/annotations/capping_manual_validation.json",
+      "training_source_ref": "data/raw/capping.webm",
+      "teacher_training_only": "models/v2/standard_strong.pt",
+      "training_record_directory": "reports/v3/cnn",
+      "selection_or_freeze_record": "configs/v3/primary_model.json",
+      "runtime_external_learned_parameters": [],
+      "source_id": "v3_calibrated_cnn_dense4_bin",
+      "kind": "trained_model",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/cnn_dense4.bin",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context; locally trained/exported",
+      "local_generation_record": "models/registry.json",
+      "use_conditions": [
+        "Preserve the MIT notice. Source imagery and attribution are managed separately under CC BY 3.0."
+      ],
+      "modifications": "Original training and compact encoding. Runtime needs only the bin; teachers and ONNX are separately identified.",
+      "release_blob": "a346ba4c4fa4e5be463a2180d1051c6af31201a8"
+    },
+    {
+      "path": "models/v3/calibrated/cnn_dw8.bin",
+      "bytes": 4408,
+      "sha256": "9d28eb11b3faada4ffbae48536d72d1ef47c2ece78d83a3a3bbe00f5dbc2b762",
+      "author": "Bottle Line Counter contributors",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "license_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/main/LICENSE",
+      "source_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/v0.3.0",
+      "model_version": "0.3.0-20270101",
+      "hash_locked": true,
+      "role": "size-limited comparison candidate; consult validation and regression results",
+      "artifact_type": "bin",
+      "training_sources": [
+        "data/annotations/capping_train_reviewed.json"
+      ],
+      "validation_source": "data/annotations/capping_manual_validation.json",
+      "training_source_ref": "data/raw/capping.webm",
+      "teacher_training_only": null,
+      "training_record_directory": "reports/v3/cnn",
+      "selection_or_freeze_record": "configs/v3/primary_model.json",
+      "runtime_external_learned_parameters": [],
+      "source_id": "v3_calibrated_cnn_dw8_bin",
+      "kind": "trained_model",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/cnn_dw8.bin",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context; locally trained/exported",
+      "local_generation_record": "models/registry.json",
+      "use_conditions": [
+        "Preserve the MIT notice. Source imagery and attribution are managed separately under CC BY 3.0."
+      ],
+      "modifications": "Original training and compact encoding. Runtime needs only the bin; teachers and ONNX are separately identified.",
+      "release_blob": "4a2862a6484360912a8ccf5da300717e8421bbae"
+    },
+    {
+      "path": "models/v3/calibrated/cnn_power8.bin",
+      "bytes": 4540,
+      "sha256": "7c19709504442ac827510dc31c9950c4be70f851a8110cd6d2f4d7cdfd87910a",
+      "author": "Bottle Line Counter contributors",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "license_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/main/LICENSE",
+      "source_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/v0.3.0",
+      "model_version": "0.3.0-20270101",
+      "hash_locked": true,
+      "role": "size-limited comparison candidate; consult validation and regression results",
+      "artifact_type": "bin",
+      "training_sources": [
+        "data/annotations/capping_train_reviewed.json"
+      ],
+      "validation_source": "data/annotations/capping_manual_validation.json",
+      "training_source_ref": "data/raw/capping.webm",
+      "teacher_training_only": null,
+      "training_record_directory": "reports/v3/cnn",
+      "selection_or_freeze_record": "configs/v3/primary_model.json",
+      "runtime_external_learned_parameters": [],
+      "source_id": "v3_calibrated_cnn_power8_bin",
+      "kind": "trained_model",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/cnn_power8.bin",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context; locally trained/exported",
+      "local_generation_record": "models/registry.json",
+      "use_conditions": [
+        "Preserve the MIT notice. Source imagery and attribution are managed separately under CC BY 3.0."
+      ],
+      "modifications": "Original training and compact encoding. Runtime needs only the bin; teachers and ONNX are separately identified.",
+      "release_blob": "fd3a9dc48abc9dff8b1b04780d41b809d518c5fc"
+    },
+    {
+      "path": "models/v3/calibrated/features_hog.bin",
+      "bytes": 3772,
+      "sha256": "87413bf3faf5a6e13841c30c891b73553965d279c8adb948eae54e5c62b1a52b",
+      "author": "Bottle Line Counter contributors",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "license_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/main/LICENSE",
+      "source_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/v0.3.0",
+      "model_version": "0.3.0-20270101",
+      "hash_locked": true,
+      "role": "size-limited comparison candidate; consult validation and regression results",
+      "artifact_type": "bin",
+      "training_sources": [
+        "data/annotations/capping_train_reviewed.json"
+      ],
+      "validation_source": "data/annotations/capping_manual_validation.json",
+      "training_source_ref": "data/raw/capping.webm",
+      "teacher_training_only": null,
+      "training_record_directory": "reports/v3/features",
+      "selection_or_freeze_record": "configs/v3/primary_model.json",
+      "runtime_external_learned_parameters": [],
+      "source_id": "v3_calibrated_features_hog_bin",
+      "kind": "trained_model",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/features_hog.bin",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context; locally trained/exported",
+      "local_generation_record": "models/registry.json",
+      "use_conditions": [
+        "Preserve the MIT notice. Source imagery and attribution are managed separately under CC BY 3.0."
+      ],
+      "modifications": "Original training and compact encoding. Runtime needs only the bin; teachers and ONNX are separately identified.",
+      "release_blob": "6339bae8656edc53b2322175c786be1e220d65b5"
+    },
+    {
+      "path": "models/v3/calibrated/features_hogcolor.bin",
+      "bytes": 4156,
+      "sha256": "6903c9edd235d83d9d30faa5fa411726f1e73b8b9213b8436e99de5187152e5c",
+      "author": "Bottle Line Counter contributors",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "license_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/main/LICENSE",
+      "source_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/v0.3.0",
+      "model_version": "0.3.0-20270101",
+      "hash_locked": true,
+      "role": "size-limited comparison candidate; consult validation and regression results",
+      "artifact_type": "bin",
+      "training_sources": [
+        "data/annotations/capping_train_reviewed.json"
+      ],
+      "validation_source": "data/annotations/capping_manual_validation.json",
+      "training_source_ref": "data/raw/capping.webm",
+      "teacher_training_only": null,
+      "training_record_directory": "reports/v3/features",
+      "selection_or_freeze_record": "configs/v3/primary_model.json",
+      "runtime_external_learned_parameters": [],
+      "source_id": "v3_calibrated_features_hogcolor_bin",
+      "kind": "trained_model",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/features_hogcolor.bin",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context; locally trained/exported",
+      "local_generation_record": "models/registry.json",
+      "use_conditions": [
+        "Preserve the MIT notice. Source imagery and attribution are managed separately under CC BY 3.0."
+      ],
+      "modifications": "Original training and compact encoding. Runtime needs only the bin; teachers and ONNX are separately identified.",
+      "release_blob": "a9ea761762e1dd7530b4b15073ffb7a75399ed21"
+    },
+    {
+      "path": "models/v3/interop/cnn_dense4_dequantized.onnx",
+      "bytes": 44365,
+      "sha256": "133dcd920862a75d2be7c7abf7487f9a7f2156833aee077dc281d745c2eb5b32",
+      "author": "Bottle Line Counter contributors",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "license_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/main/LICENSE",
+      "source_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/v0.3.0",
+      "model_version": "0.3.0-20270101",
+      "hash_locked": true,
+      "role": "interoperability export; not the <=5000-byte deployment artifact",
+      "artifact_type": "onnx",
+      "training_sources": [
+        "data/annotations/capping_train_reviewed.json"
+      ],
+      "validation_source": "data/annotations/capping_manual_validation.json",
+      "training_source_ref": "data/raw/capping.webm",
+      "teacher_training_only": "models/v2/standard_strong.pt",
+      "training_record_directory": "reports/v3/cnn",
+      "selection_or_freeze_record": "configs/v3/primary_model.json",
+      "runtime_external_learned_parameters": null,
+      "source_id": "v3_interop_cnn_dense4_dequantized_onnx",
+      "kind": "trained_model",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/cnn_dense4_dequantized.onnx",
+      "acquired_date": "2027-01-01",
+      "date_basis": "Asia/Tokyo client context; locally trained/exported",
+      "local_generation_record": "models/registry.json",
+      "use_conditions": [
+        "Preserve the MIT notice. Source imagery and attribution are managed separately under CC BY 3.0."
+      ],
+      "modifications": "Original training and compact encoding. Runtime needs only the bin; teachers and ONNX are separately identified.",
+      "release_blob": "02865ca149c516c6fef5fb9e70799b59585dfd57"
+    },
+    {
+      "path": "demo/v3/bottle-line-counter-5kb-mobile.mp4",
+      "bytes": 8453673,
+      "sha256": "924c2d834396ba0d96156e2d4a93e4a49c3b2108510fa8aaece033cb85c6646a",
+      "source_id": "capping",
+      "kind": "demo_or_failure_visual",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb-mobile.mp4",
+      "author": "Work With Sounds / La Fonderie",
+      "license": "CC-BY-3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "modifications": "Silent actual-model overlay, source/processed comparison, resizing, count and measured timing display; source credited in video.",
+      "release_blob": "c1faf17ced478575d20647aa350a1bc2382864ed"
+    },
+    {
+      "path": "demo/v3/bottle-line-counter-5kb.mp4",
+      "bytes": 7236904,
+      "sha256": "974c503c40e0a389c164c1621d1e59549d96c0a753df1dfa11d7dac84e25b3a0",
+      "source_id": "capping",
+      "kind": "demo_or_failure_visual",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb.mp4",
+      "author": "Work With Sounds / La Fonderie",
+      "license": "CC-BY-3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "modifications": "Silent actual-model overlay, source/processed comparison, resizing, count and measured timing display; source credited in video.",
+      "release_blob": "4e1c34871a8499884d033b6e608fde40a260506f"
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "CC-BY-3.0",
+      "author": "Work With Sounds / La Fonderie",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "path": "docs/images/demo.jpg",
+      "kind": "illustration",
+      "sha256": "c2a4d02e215ac4ae92afe9c8fc74b45327be6eb634b45786803fe59271adb992",
+      "bytes": 194407,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "modifications": "Real inference overlay, frame extraction, crops, distance markers and summary labels or corresponding numerical observations."
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "CC-BY-3.0",
+      "author": "Work With Sounds / La Fonderie",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "path": "docs/images/crossing.jpg",
+      "kind": "illustration",
+      "sha256": "f2aa214473493d62e941b81cd850fcbf5bedc494e45e01896fdfd7a8e2b821e4",
+      "bytes": 197744,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "modifications": "Real inference overlay, frame extraction, crops, distance markers and summary labels or corresponding numerical observations."
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "CC-BY-3.0",
+      "author": "Work With Sounds / La Fonderie",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "path": "docs/images/crossing.json",
+      "kind": "inference_log",
+      "sha256": "4ca312739e37647bd4a4f95b627459d4f9256cb7b288ede0e287c2c9a17eb995",
+      "bytes": 879,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "modifications": "Real inference overlay, frame extraction, crops, distance markers and summary labels or corresponding numerical observations."
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "CC-BY-3.0",
+      "author": "Work With Sounds / La Fonderie",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-01",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "path": "docs/events.csv",
+      "kind": "inference_log",
+      "sha256": "68d46e3e84cd58290be4cb9bcaa93e5d1254bca6ce347ff33d010eb864c4ac6c",
+      "bytes": 530,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "modifications": "Real inference overlay, frame extraction, crops, distance markers and summary labels or corresponding numerical observations."
+    }
+  ]
+}

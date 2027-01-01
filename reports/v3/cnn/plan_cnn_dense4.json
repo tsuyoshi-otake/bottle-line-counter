@@ -1,0 +1,592 @@
+{
+  "name": "cnn_dense4",
+  "hyperparameters": {
+    "variant": "dense4",
+    "name": "cnn_dense4",
+    "epochs": 240,
+    "threads": 2,
+    "batch_size": 6,
+    "seed": 20270101,
+    "lr": 0.003,
+    "teacher": "models/v2/standard_strong.pt",
+    "train_annotations": "data/annotations/capping_train_reviewed.json",
+    "validation_annotations": "data/annotations/capping_manual_validation.json",
+    "config": "configs/capping.json"
+  },
+  "metadata": {
+    "format_version": 1,
+    "variant": "dense4",
+    "bits": 4,
+    "groups": 2,
+    "channels": [
+      6,
+      8,
+      10,
+      10,
+      12,
+      12,
+      10,
+      10
+    ],
+    "input_width": 512,
+    "input_height": 192,
+    "stride": 8,
+    "power_generated_filters": 0,
+    "power_first_exponent": 11,
+    "padding_value": 114,
+    "local_maximum_window": 3,
+    "color_order": 1,
+    "resize_policy": 1,
+    "max_candidates": 200,
+    "threshold": 0.25,
+    "nms_iou": 0.4,
+    "norm_epsilon": 1e-05,
+    "kernel_norm_epsilon": 1e-06,
+    "input_scale": 0.00392156862745098,
+    "logit_clip": 30.0,
+    "log_size_min": -3.0,
+    "log_size_max": 7.0,
+    "minimum_box_side": 1.0,
+    "recommended_roi": [
+      0.0,
+      0.22,
+      0.96,
+      0.58
+    ],
+    "training_seed": 20270101
+  },
+  "byte_budget": {
+    "header_bytes": 98,
+    "payload_bytes": 4324,
+    "total_bytes": 4422,
+    "tensors": [
+      {
+        "name": "blocks.0.conv.weight",
+        "shape": [
+          6,
+          3,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 105
+      },
+      {
+        "name": "blocks.0.norm.weight",
+        "shape": [
+          6
+        ],
+        "encoding": "f16",
+        "bytes": 12
+      },
+      {
+        "name": "blocks.0.norm.bias",
+        "shape": [
+          6
+        ],
+        "encoding": "f16",
+        "bytes": 12
+      },
+      {
+        "name": "blocks.1.conv.weight",
+        "shape": [
+          8,
+          6,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 248
+      },
+      {
+        "name": "blocks.1.norm.weight",
+        "shape": [
+          8
+        ],
+        "encoding": "f16",
+        "bytes": 16
+      },
+      {
+        "name": "blocks.1.norm.bias",
+        "shape": [
+          8
+        ],
+        "encoding": "f16",
+        "bytes": 16
+      },
+      {
+        "name": "blocks.2.conv.weight",
+        "shape": [
+          10,
+          8,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 400
+      },
+      {
+        "name": "blocks.2.norm.weight",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.2.norm.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.3.conv.weight",
+        "shape": [
+          10,
+          10,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 490
+      },
+      {
+        "name": "blocks.3.norm.weight",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.3.norm.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.4.conv.weight",
+        "shape": [
+          12,
+          10,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 588
+      },
+      {
+        "name": "blocks.4.norm.weight",
+        "shape": [
+          12
+        ],
+        "encoding": "f16",
+        "bytes": 24
+      },
+      {
+        "name": "blocks.4.norm.bias",
+        "shape": [
+          12
+        ],
+        "encoding": "f16",
+        "bytes": 24
+      },
+      {
+        "name": "blocks.5.conv.weight",
+        "shape": [
+          12,
+          12,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 696
+      },
+      {
+        "name": "blocks.5.norm.weight",
+        "shape": [
+          12
+        ],
+        "encoding": "f16",
+        "bytes": 24
+      },
+      {
+        "name": "blocks.5.norm.bias",
+        "shape": [
+          12
+        ],
+        "encoding": "f16",
+        "bytes": 24
+      },
+      {
+        "name": "blocks.6.conv.weight",
+        "shape": [
+          10,
+          10,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 490
+      },
+      {
+        "name": "blocks.6.norm.weight",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.6.norm.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.7.conv.weight",
+        "shape": [
+          10,
+          10,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 490
+      },
+      {
+        "name": "blocks.7.norm.weight",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.7.norm.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "lateral8.weight",
+        "shape": [
+          10,
+          10,
+          1,
+          1
+        ],
+        "encoding": "q",
+        "bytes": 90
+      },
+      {
+        "name": "lateral8.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "lateral16.weight",
+        "shape": [
+          10,
+          10,
+          1,
+          1
+        ],
+        "encoding": "q",
+        "bytes": 90
+      },
+      {
+        "name": "lateral16.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "lateral32.weight",
+        "shape": [
+          10,
+          12,
+          1,
+          1
+        ],
+        "encoding": "q",
+        "bytes": 100
+      },
+      {
+        "name": "lateral32.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "head1.weight",
+        "shape": [
+          10,
+          10,
+          1,
+          1
+        ],
+        "encoding": "q",
+        "bytes": 90
+      },
+      {
+        "name": "head1.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "head2.weight",
+        "shape": [
+          5,
+          10,
+          1,
+          1
+        ],
+        "encoding": "q",
+        "bytes": 45
+      },
+      {
+        "name": "head2.bias",
+        "shape": [
+          5
+        ],
+        "encoding": "f16",
+        "bytes": 10
+      }
+    ]
+  },
+  "qat_start_epoch": 20,
+  "validation_thresholds": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "selection": "Quantized validation F1, minimum FP, maximum matched IoU; no development-test selection",
+  "augmentation": "Existing v2 strong: train-only negatives, horizontal shifts, scale, light/contrast/gamma, blur/noise/highlights",
+  "training_loss": "Existing heatmap focal + 0.5 offset + 0.5 log size + 2 GIoU; optional declared teacher loss",
+  "distillation": {
+    "heat_weight": 0.5,
+    "regression_weight": 0.3,
+    "teacher_inputs": "Only augmented train29 views"
+  },
+  "provenance": {
+    "sources": {
+      "scripts/train_tiny5k.py": "8c280e08755a5e8b54d46ac894a561f1494f79440c7694d53f5d16018c47b0b1",
+      "src/detection/tiny5k_network.py": "fd32b703e6eb568b8243d8281125fceae73a2ccaee16274b123fc991039b0249",
+      "src/detection/tiny5k_codec.py": "5af66b41a568e7a73c82dc1a09b5e83e03628453046278eea689cbe598b5e5ca",
+      "src/detection/tiny5k.py": "2305500240b9f0ab538e3f5976d28a73b011e5d2582dd473e5014e253911ac21",
+      "scripts/train_bottlenet_v2.py": "e87dd3a7c1d2b9cb7678f92a8797400dfb73ad4547403cb6c51009c88afce281"
+    },
+    "train_annotation_sha256": "4ed3c8866175601c1e9618d796216550e265c088b8dfc211db252e5127ba38bc",
+    "validation_annotation_sha256": "840d4e6d57a81c9378263f360e9fd702a8f25c129ce49bda69230e2e7d9ed4ec",
+    "train_images": [
+      {
+        "id": 1,
+        "file_name": "data/processed/capping/capping_000000.jpg",
+        "sha256": "79db9f61f0a0fe49afbf0a67cce95181712e721efc63624c52621fb5a8ff2c3c"
+      },
+      {
+        "id": 7,
+        "file_name": "data/processed/capping/capping_000036.jpg",
+        "sha256": "f9a1fc42558f5b010ec7d0ee3d01cece8d5b292f5aafa47aa2534c3b08a969a0"
+      },
+      {
+        "id": 12,
+        "file_name": "data/processed/capping/capping_000066.jpg",
+        "sha256": "44a3e99ccea0e4848986d7a4b0bb5ac32460752e24ffd45d53bccc5893e87f11"
+      },
+      {
+        "id": 13,
+        "file_name": "data/processed/capping/capping_000072.jpg",
+        "sha256": "91e20fd7645ff8604a4ddb1636c05d21d9ab2f52953990b5a375f169c7adad49"
+      },
+      {
+        "id": 14,
+        "file_name": "data/processed/capping/capping_000078.jpg",
+        "sha256": "d776477682532023f95f3868c7630757508c5c2ab36aeaa67f972c12c370f34c"
+      },
+      {
+        "id": 15,
+        "file_name": "data/processed/capping/capping_000084.jpg",
+        "sha256": "6494b38c12933ab4b9d291cd249460cef1ef2a16db52992aada57765e2a1ca78"
+      },
+      {
+        "id": 16,
+        "file_name": "data/processed/capping/capping_000090.jpg",
+        "sha256": "f2cd99af1c15899c220b8ff1af41cd74aeef4735303584226b98a33c49c0f396"
+      },
+      {
+        "id": 17,
+        "file_name": "data/processed/capping/capping_000096.jpg",
+        "sha256": "fe94e295ddb86306d2e649a6a290f8bba9390ec9a8af2a80e9c09f1054653dff"
+      },
+      {
+        "id": 18,
+        "file_name": "data/processed/capping/capping_000102.jpg",
+        "sha256": "075a3b8fa3434117249cff845a58c9652e43978a6c9d490dedd32eff00698cab"
+      },
+      {
+        "id": 19,
+        "file_name": "data/processed/capping/capping_000108.jpg",
+        "sha256": "4ee0a86113a779b9f6aad347b1be1c08d0196ce335fe67c991b83e129ecc3305"
+      },
+      {
+        "id": 20,
+        "file_name": "data/processed/capping/capping_000114.jpg",
+        "sha256": "19ee86c8b75cbb422bc9a0fc2550f1655e834ef1eddc2e99b6246369c7644537"
+      },
+      {
+        "id": 21,
+        "file_name": "data/processed/capping/capping_000120.jpg",
+        "sha256": "111783eeede09081dd7092a4ba15af5d81eab8ad2ba70de781cfb47418860fef"
+      },
+      {
+        "id": 22,
+        "file_name": "data/processed/capping/capping_000126.jpg",
+        "sha256": "6a4f98332073a76382f63d9ccd678ae1f8ec88162ef4fe9a5f88fbeb9dcb4872"
+      },
+      {
+        "id": 23,
+        "file_name": "data/processed/capping/capping_000132.jpg",
+        "sha256": "227542263f99aeb3fd444c88fefcd30222730d494446cd38f756ca8b500a5222"
+      },
+      {
+        "id": 24,
+        "file_name": "data/processed/capping/capping_000138.jpg",
+        "sha256": "4bd3c5b6a16703cead42eaf960765324eeec00f3300b1a8e2b05095e65341152"
+      },
+      {
+        "id": 25,
+        "file_name": "data/processed/capping/capping_000144.jpg",
+        "sha256": "f04c6f7c82069245f258fb55bfd88365f2fd000d91b5290ae04017bf9417ca62"
+      },
+      {
+        "id": 26,
+        "file_name": "data/processed/capping/capping_000150.jpg",
+        "sha256": "a8dc2296831023f7d966a94457f2bc60e13bc38e6d152cd2569adabc13e6a92f"
+      },
+      {
+        "id": 27,
+        "file_name": "data/processed/capping/capping_000156.jpg",
+        "sha256": "aa1809c9ee6b8249b9a4207ca1ca3d43d418e0ad17b31a10cf851683c486f384"
+      },
+      {
+        "id": 28,
+        "file_name": "data/processed/capping/capping_000162.jpg",
+        "sha256": "54a5b311b90c8ab83a92220211778ccd70937f1a7edb6fb095295eb7f971e9f3"
+      },
+      {
+        "id": 29,
+        "file_name": "data/processed/capping/capping_000168.jpg",
+        "sha256": "0f6b1aca55c769e6aff94c2da195440a748c1c9290db6b4cb642fd6c698f620f"
+      },
+      {
+        "id": 30,
+        "file_name": "data/processed/capping/capping_000174.jpg",
+        "sha256": "0be1aedc4d07f438d4dfa76e9a57cacd8a373a073fa1cd4ad1f3c7b1da5c77b7"
+      },
+      {
+        "id": 31,
+        "file_name": "data/processed/capping/capping_000180.jpg",
+        "sha256": "aa43ad56d78a876deb7ba9a02cb810e2d97245694894edd5a3b337439074f650"
+      },
+      {
+        "id": 32,
+        "file_name": "data/processed/capping/capping_000186.jpg",
+        "sha256": "febbf6c6fd805fe97e502045ad277b650c495e8593a03951fd580519789e8213"
+      },
+      {
+        "id": 33,
+        "file_name": "data/processed/capping/capping_000192.jpg",
+        "sha256": "19bbb234b475c0157a68a765e0b0f34568ca8147c98569d42f03785b50be68b4"
+      },
+      {
+        "id": 34,
+        "file_name": "data/processed/capping/capping_000198.jpg",
+        "sha256": "65d641f3faa5449f459790ef3494192f8d00c1063fb667a8b31f8672cf01b004"
+      },
+      {
+        "id": 35,
+        "file_name": "data/processed/capping/capping_000204.jpg",
+        "sha256": "fd3c500efde00399b4d2537703505dfd26b146c3ee6c743e6242b4f73f9a7a92"
+      },
+      {
+        "id": 36,
+        "file_name": "data/processed/capping/capping_000210.jpg",
+        "sha256": "5f051cb3a3dde948cc182cf5f9b3b1c0d99460972e5d1d1b8d18f426e50db2df"
+      },
+      {
+        "id": 37,
+        "file_name": "data/processed/capping/capping_000216.jpg",
+        "sha256": "8cb5aa129d70d69f3c9a0f0948541940174f89143fb84c7247b567705244a727"
+      },
+      {
+        "id": 38,
+        "file_name": "data/processed/capping/capping_000222.jpg",
+        "sha256": "3c2be816966068ef3754db4a79a1e46d3c2b349426830e56003008f43299f948"
+      }
+    ],
+    "validation_images": [
+      {
+        "id": 250,
+        "file_name": "data/annotations/gt_review/full_frame_0250.jpg",
+        "sha256": "bde916e6bd69dddbaa348c23eee0593720d5a325975d8231e1ecc5ea8a5e7c44"
+      },
+      {
+        "id": 262,
+        "file_name": "data/annotations/gt_review/full_frame_0262.jpg",
+        "sha256": "c78575d060a0a5ca2026c1602c129a8eb541aa494fe94cd80860383261ffd8d8"
+      },
+      {
+        "id": 275,
+        "file_name": "data/annotations/gt_review/full_frame_0275.jpg",
+        "sha256": "adde310fa76b4f5ee79eef4ccce388deb0a65846eaf3356fba9ac510279f69bc"
+      },
+      {
+        "id": 288,
+        "file_name": "data/annotations/gt_review/full_frame_0288.jpg",
+        "sha256": "109eec9500ee6cfe5680bd3caa3c6069956fb95096b40ccb91e6b3712f5b49a7"
+      },
+      {
+        "id": 300,
+        "file_name": "data/annotations/gt_review/full_frame_0300.jpg",
+        "sha256": "f648447b014d972c855b856ae201cbb2f13a5443da26c851de88144e7b938d88"
+      },
+      {
+        "id": 312,
+        "file_name": "data/annotations/gt_review/full_frame_0312.jpg",
+        "sha256": "9f0d62bb3df71ebd4ff688acaf96562351eb6f15e7a7e59d338c4ea979916815"
+      }
+    ],
+    "teacher_path": "models/v2/standard_strong.pt",
+    "teacher_sha256": "6e10f0c208e3f4d34d4198241bfb42d64884ae351c0671a13aa9967392403dfc",
+    "teacher_training_only": true
+  },
+  "scope": "Same Capping recording and four physical bottles; no independent generalization claim"
+}

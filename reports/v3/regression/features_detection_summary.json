@@ -1,0 +1,912 @@
+{
+  "scope": "Frozen v3 feature models on known development images; not an unseen holdout or passage-count assessment",
+  "ranking_freeze": "configs/v3/validation_ranking.json",
+  "ranking_freeze_sha256": "de77765f0246ee58ce33408f36e24472ab24d99f2d5ea94ec0541cbfbe2251a4",
+  "workers": 4,
+  "passes_per_model_dataset": 1,
+  "images_excluded": 0,
+  "model_selection": false,
+  "threshold_changes": false,
+  "retraining": false,
+  "full_video_evaluation": false,
+  "timings_are_formal_benchmark": false,
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "all_watched_hashes_unchanged": true,
+  "hashes_checked": 44,
+  "rows": [
+    {
+      "candidate": "features_hog",
+      "dataset": "former_test",
+      "scope": "v3_known_development_regression",
+      "model_path": "models/v3/calibrated/features_hog.bin",
+      "model_sha256": "87413bf3faf5a6e13841c30c891b73553965d279c8adb948eae54e5c62b1a52b",
+      "operating_threshold": 0.15000000596046448,
+      "roi": [
+        0.0,
+        0.22,
+        0.96,
+        0.58
+      ],
+      "full_frame_override": false,
+      "image_count": 15,
+      "regular_gt_count": 18,
+      "crowd_region_count": 0,
+      "tp": 8,
+      "fp": 37,
+      "fn": 10,
+      "precision": 0.17777777777777778,
+      "recall": 0.4444444444444444,
+      "f1": 0.25396825396825395,
+      "low_floor_ap50": 0.30310878597839735,
+      "low_floor_ap50_95": 0.10202462321944869,
+      "operating_ignored_at_50": 0,
+      "low_floor_ignored_at_50": 0,
+      "ap_max_detections_per_image": 100,
+      "ap_detections_exceeding_cap": 0,
+      "annotation_coverage": {
+        "regular_individual_annotations": 18,
+        "uncertain_crowd_regions": 0,
+        "images_with_crowd": 0,
+        "crowd_only_images": 0,
+        "negative_images": 5,
+        "images_excluded_due_to_crowd": 0,
+        "crowd_union_area_px": 0.0,
+        "total_image_area_px": 31104000.0,
+        "crowd_union_area_fraction": 0.0,
+        "per_image_area": [
+          {
+            "image_id": 338,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 350,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 362,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 375,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 388,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 400,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 412,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 425,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 438,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 450,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 462,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 475,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 488,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 500,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 512,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          }
+        ],
+        "labelable_individual_fraction": 1.0,
+        "labelable_fraction_reason": "No unresolved crowd regions are annotated; this describes the supplied labels, not hidden objects."
+      },
+      "per_image": [
+        {
+          "image_id": 338,
+          "gt_count": 3,
+          "crowd_region_count": 0,
+          "prediction_count": 5,
+          "ignored_prediction_count": 0,
+          "tp": 2,
+          "fp": 3,
+          "fn": 1
+        },
+        {
+          "image_id": 350,
+          "gt_count": 3,
+          "crowd_region_count": 0,
+          "prediction_count": 3,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 3
+        },
+        {
+          "image_id": 362,
+          "gt_count": 2,
+          "crowd_region_count": 0,
+          "prediction_count": 4,
+          "ignored_prediction_count": 0,
+          "tp": 2,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "image_id": 375,
+          "gt_count": 2,
+          "crowd_region_count": 0,
+          "prediction_count": 3,
+          "ignored_prediction_count": 0,
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        {
+          "image_id": 388,
+          "gt_count": 2,
+          "crowd_region_count": 0,
+          "prediction_count": 3,
+          "ignored_prediction_count": 0,
+          "tp": 1,
+          "fp": 2,
+          "fn": 1
+        },
+        {
+          "image_id": 400,
+          "gt_count": 2,
+          "crowd_region_count": 0,
+          "prediction_count": 4,
+          "ignored_prediction_count": 0,
+          "tp": 1,
+          "fp": 3,
+          "fn": 1
+        },
+        {
+          "image_id": 412,
+          "gt_count": 1,
+          "crowd_region_count": 0,
+          "prediction_count": 3,
+          "ignored_prediction_count": 0,
+          "tp": 1,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "image_id": 425,
+          "gt_count": 1,
+          "crowd_region_count": 0,
+          "prediction_count": 2,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 1
+        },
+        {
+          "image_id": 438,
+          "gt_count": 1,
+          "crowd_region_count": 0,
+          "prediction_count": 4,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 4,
+          "fn": 1
+        },
+        {
+          "image_id": 450,
+          "gt_count": 1,
+          "crowd_region_count": 0,
+          "prediction_count": 3,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 1
+        },
+        {
+          "image_id": 462,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 4,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 4,
+          "fn": 0
+        },
+        {
+          "image_id": 475,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 2,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "image_id": 488,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 1,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "image_id": 500,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 1,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "image_id": 512,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 3,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0
+        }
+      ],
+      "source_output": "reports/v3/regression/features_hog_former_test.json",
+      "source_output_sha256": "cffa87773c400f578002aceabd420e938a0e513a8a47865d372c9499a2ca9bb3",
+      "worker_log": "reports/v3/regression/features_hog_former_test.worker.log"
+    },
+    {
+      "candidate": "features_hog",
+      "dataset": "known_photos",
+      "scope": "v3_known_cross_factory_regression",
+      "model_path": "models/v3/calibrated/features_hog.bin",
+      "model_sha256": "87413bf3faf5a6e13841c30c891b73553965d279c8adb948eae54e5c62b1a52b",
+      "operating_threshold": 0.15000000596046448,
+      "roi": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "full_frame_override": true,
+      "image_count": 8,
+      "regular_gt_count": 90,
+      "crowd_region_count": 15,
+      "tp": 0,
+      "fp": 114,
+      "fn": 90,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "low_floor_ap50": 0.0006367196205151061,
+      "low_floor_ap50_95": 0.00016148556074177469,
+      "operating_ignored_at_50": 19,
+      "low_floor_ignored_at_50": 89,
+      "ap_max_detections_per_image": 100,
+      "ap_detections_exceeding_cap": 0,
+      "annotation_coverage": {
+        "regular_individual_annotations": 90,
+        "uncertain_crowd_regions": 15,
+        "images_with_crowd": 4,
+        "crowd_only_images": 1,
+        "negative_images": 3,
+        "images_excluded_due_to_crowd": 0,
+        "crowd_union_area_px": 8862552.567400001,
+        "total_image_area_px": 116084391.0,
+        "crowd_union_area_fraction": 0.07634577302817569,
+        "per_image_area": [
+          {
+            "image_id": 10001,
+            "crowd_union_area_px": 1310961.9579999999,
+            "image_area_px": 6315136
+          },
+          {
+            "image_id": 10002,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 5018112
+          },
+          {
+            "image_id": 10003,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 36494592
+          },
+          {
+            "image_id": 10004,
+            "crowd_union_area_px": 1634953.8113999998,
+            "image_area_px": 12052992
+          },
+          {
+            "image_id": 10005,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 1733975
+          },
+          {
+            "image_id": 10006,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 16084992
+          },
+          {
+            "image_id": 10007,
+            "crowd_union_area_px": 4524595.5600000005,
+            "image_area_px": 7990272
+          },
+          {
+            "image_id": 10008,
+            "crowd_union_area_px": 1392041.238,
+            "image_area_px": 30394320
+          }
+        ],
+        "labelable_individual_fraction": null,
+        "labelable_fraction_reason": "The number of physical bottles inside uncertain regions is not verified; region counts are not individual counts."
+      },
+      "per_image": [
+        {
+          "image_id": 10001,
+          "gt_count": 28,
+          "crowd_region_count": 5,
+          "prediction_count": 9,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 9,
+          "fn": 28
+        },
+        {
+          "image_id": 10002,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 52,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 52,
+          "fn": 0
+        },
+        {
+          "image_id": 10003,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 9,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 9,
+          "fn": 0
+        },
+        {
+          "image_id": 10004,
+          "gt_count": 9,
+          "crowd_region_count": 2,
+          "prediction_count": 13,
+          "ignored_prediction_count": 2,
+          "tp": 0,
+          "fp": 11,
+          "fn": 9
+        },
+        {
+          "image_id": 10005,
+          "gt_count": 8,
+          "crowd_region_count": 0,
+          "prediction_count": 3,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 8
+        },
+        {
+          "image_id": 10006,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 10,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 10,
+          "fn": 0
+        },
+        {
+          "image_id": 10007,
+          "gt_count": 0,
+          "crowd_region_count": 6,
+          "prediction_count": 20,
+          "ignored_prediction_count": 17,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0
+        },
+        {
+          "image_id": 10008,
+          "gt_count": 45,
+          "crowd_region_count": 2,
+          "prediction_count": 17,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 17,
+          "fn": 45
+        }
+      ],
+      "source_output": "reports/v3/regression/features_hog_known_photos.json",
+      "source_output_sha256": "389a8f38fc62363a687e1f4cace1e8b7ee79e2063d28a7b1ae379ff25149a51c",
+      "worker_log": "reports/v3/regression/features_hog_known_photos.worker.log"
+    },
+    {
+      "candidate": "features_hogcolor",
+      "dataset": "former_test",
+      "scope": "v3_known_development_regression",
+      "model_path": "models/v3/calibrated/features_hogcolor.bin",
+      "model_sha256": "6903c9edd235d83d9d30faa5fa411726f1e73b8b9213b8436e99de5187152e5c",
+      "operating_threshold": 0.6000000238418579,
+      "roi": [
+        0.0,
+        0.22,
+        0.96,
+        0.58
+      ],
+      "full_frame_override": false,
+      "image_count": 15,
+      "regular_gt_count": 18,
+      "crowd_region_count": 0,
+      "tp": 10,
+      "fp": 2,
+      "fn": 8,
+      "precision": 0.8333333333333334,
+      "recall": 0.5555555555555556,
+      "f1": 0.6666666666666666,
+      "low_floor_ap50": 0.5544554455445545,
+      "low_floor_ap50_95": 0.17279702970297028,
+      "operating_ignored_at_50": 0,
+      "low_floor_ignored_at_50": 0,
+      "ap_max_detections_per_image": 100,
+      "ap_detections_exceeding_cap": 0,
+      "annotation_coverage": {
+        "regular_individual_annotations": 18,
+        "uncertain_crowd_regions": 0,
+        "images_with_crowd": 0,
+        "crowd_only_images": 0,
+        "negative_images": 5,
+        "images_excluded_due_to_crowd": 0,
+        "crowd_union_area_px": 0.0,
+        "total_image_area_px": 31104000.0,
+        "crowd_union_area_fraction": 0.0,
+        "per_image_area": [
+          {
+            "image_id": 338,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 350,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 362,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 375,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 388,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 400,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 412,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 425,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 438,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 450,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 462,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 475,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 488,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 500,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          },
+          {
+            "image_id": 512,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 2073600
+          }
+        ],
+        "labelable_individual_fraction": 1.0,
+        "labelable_fraction_reason": "No unresolved crowd regions are annotated; this describes the supplied labels, not hidden objects."
+      },
+      "per_image": [
+        {
+          "image_id": 338,
+          "gt_count": 3,
+          "crowd_region_count": 0,
+          "prediction_count": 2,
+          "ignored_prediction_count": 0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "image_id": 350,
+          "gt_count": 3,
+          "crowd_region_count": 0,
+          "prediction_count": 2,
+          "ignored_prediction_count": 0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "image_id": 362,
+          "gt_count": 2,
+          "crowd_region_count": 0,
+          "prediction_count": 2,
+          "ignored_prediction_count": 0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "image_id": 375,
+          "gt_count": 2,
+          "crowd_region_count": 0,
+          "prediction_count": 1,
+          "ignored_prediction_count": 0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "image_id": 388,
+          "gt_count": 2,
+          "crowd_region_count": 0,
+          "prediction_count": 2,
+          "ignored_prediction_count": 0,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1
+        },
+        {
+          "image_id": 400,
+          "gt_count": 2,
+          "crowd_region_count": 0,
+          "prediction_count": 1,
+          "ignored_prediction_count": 0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "image_id": 412,
+          "gt_count": 1,
+          "crowd_region_count": 0,
+          "prediction_count": 1,
+          "ignored_prediction_count": 0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "image_id": 425,
+          "gt_count": 1,
+          "crowd_region_count": 0,
+          "prediction_count": 1,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        {
+          "image_id": 438,
+          "gt_count": 1,
+          "crowd_region_count": 0,
+          "prediction_count": 0,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "image_id": 450,
+          "gt_count": 1,
+          "crowd_region_count": 0,
+          "prediction_count": 0,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "image_id": 462,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 0,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "image_id": 475,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 0,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "image_id": 488,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 0,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "image_id": 500,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 0,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "image_id": 512,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 0,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      ],
+      "source_output": "reports/v3/regression/features_hogcolor_former_test.json",
+      "source_output_sha256": "bc6ee58ef115e2ae4e189f76084b841c58982fbeb1a9fa67a516502cde8cee6d",
+      "worker_log": "reports/v3/regression/features_hogcolor_former_test.worker.log"
+    },
+    {
+      "candidate": "features_hogcolor",
+      "dataset": "known_photos",
+      "scope": "v3_known_cross_factory_regression",
+      "model_path": "models/v3/calibrated/features_hogcolor.bin",
+      "model_sha256": "6903c9edd235d83d9d30faa5fa411726f1e73b8b9213b8436e99de5187152e5c",
+      "operating_threshold": 0.6000000238418579,
+      "roi": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "full_frame_override": true,
+      "image_count": 8,
+      "regular_gt_count": 90,
+      "crowd_region_count": 15,
+      "tp": 0,
+      "fp": 65,
+      "fn": 90,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "low_floor_ap50": 0.0,
+      "low_floor_ap50_95": 0.0,
+      "operating_ignored_at_50": 1,
+      "low_floor_ignored_at_50": 2,
+      "ap_max_detections_per_image": 100,
+      "ap_detections_exceeding_cap": 0,
+      "annotation_coverage": {
+        "regular_individual_annotations": 90,
+        "uncertain_crowd_regions": 15,
+        "images_with_crowd": 4,
+        "crowd_only_images": 1,
+        "negative_images": 3,
+        "images_excluded_due_to_crowd": 0,
+        "crowd_union_area_px": 8862552.567400001,
+        "total_image_area_px": 116084391.0,
+        "crowd_union_area_fraction": 0.07634577302817569,
+        "per_image_area": [
+          {
+            "image_id": 10001,
+            "crowd_union_area_px": 1310961.9579999999,
+            "image_area_px": 6315136
+          },
+          {
+            "image_id": 10002,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 5018112
+          },
+          {
+            "image_id": 10003,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 36494592
+          },
+          {
+            "image_id": 10004,
+            "crowd_union_area_px": 1634953.8113999998,
+            "image_area_px": 12052992
+          },
+          {
+            "image_id": 10005,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 1733975
+          },
+          {
+            "image_id": 10006,
+            "crowd_union_area_px": 0.0,
+            "image_area_px": 16084992
+          },
+          {
+            "image_id": 10007,
+            "crowd_union_area_px": 4524595.5600000005,
+            "image_area_px": 7990272
+          },
+          {
+            "image_id": 10008,
+            "crowd_union_area_px": 1392041.238,
+            "image_area_px": 30394320
+          }
+        ],
+        "labelable_individual_fraction": null,
+        "labelable_fraction_reason": "The number of physical bottles inside uncertain regions is not verified; region counts are not individual counts."
+      },
+      "per_image": [
+        {
+          "image_id": 10001,
+          "gt_count": 28,
+          "crowd_region_count": 5,
+          "prediction_count": 0,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 28
+        },
+        {
+          "image_id": 10002,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 39,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 39,
+          "fn": 0
+        },
+        {
+          "image_id": 10003,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 6,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "image_id": 10004,
+          "gt_count": 9,
+          "crowd_region_count": 2,
+          "prediction_count": 3,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 9
+        },
+        {
+          "image_id": 10005,
+          "gt_count": 8,
+          "crowd_region_count": 0,
+          "prediction_count": 6,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 6,
+          "fn": 8
+        },
+        {
+          "image_id": 10006,
+          "gt_count": 0,
+          "crowd_region_count": 0,
+          "prediction_count": 6,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "image_id": 10007,
+          "gt_count": 0,
+          "crowd_region_count": 6,
+          "prediction_count": 3,
+          "ignored_prediction_count": 1,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "image_id": 10008,
+          "gt_count": 45,
+          "crowd_region_count": 2,
+          "prediction_count": 3,
+          "ignored_prediction_count": 0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 45
+        }
+      ],
+      "source_output": "reports/v3/regression/features_hogcolor_known_photos.json",
+      "source_output_sha256": "e3f708c6665247ddbbd90c3f8125efd1e770be09db29a0c7329b324f83087a80",
+      "worker_log": "reports/v3/regression/features_hogcolor_known_photos.worker.log"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[project]
+name = "bottle-line-counter"
+version = "0.3.0"
+license = "MIT"
+description = "Offline bottle detection, tracking and directional line counting research demo"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "scipy>=1.13", "opencv-python-headless>=4.10", "fastapi>=0.110", "uvicorn>=0.30", "python-multipart>=0.0.18", "psutil>=6", "Pillow>=10"]
+
+[project.optional-dependencies]
+train = ["onnxruntime>=1.20", "torch>=2.5", "onnx>=1.17", "matplotlib>=3.9", "scikit-learn>=1.5"]
+test = ["pytest>=8", "hypothesis>=6", "httpx>=0.27"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["src*", "backend*"]

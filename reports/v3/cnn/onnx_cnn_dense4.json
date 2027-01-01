@@ -1,0 +1,75 @@
+{
+  "source_binary": "models/v3/cnn_dense4.bin",
+  "source_binary_sha256": "b2e6354167c69e52bd24273a91b4ccf8f27869e159d8c65ab43a1c02cafcad73",
+  "source_binary_bytes": 4422,
+  "onnx_path": "models/v3/interop/cnn_dense4_dequantized.onnx",
+  "onnx_sha256": "133dcd920862a75d2be7c7abf7487f9a7f2156833aee077dc281d745c2eb5b32",
+  "onnx_bytes": 44365,
+  "role": "Expanded interoperability export; excluded from the 5000-byte deployed-bin claim",
+  "parameter_source": "All tensors read exclusively from exact quantized binary; neither raw .pt nor teacher opened",
+  "onnx_opset": 17,
+  "onnx_checked": true,
+  "runtime": "1.32.0",
+  "threads": 2,
+  "validation_images": 6,
+  "parity_per_image": [
+    {
+      "image_id": 250,
+      "image_sha256": "bde916e6bd69dddbaa348c23eee0593720d5a325975d8231e1ecc5ea8a5e7c44",
+      "max_raw_absolute_error": 1.895427703857422e-05,
+      "binary_detections": 4,
+      "onnx_detections": 4,
+      "max_box_error_pixels": 3.0517578125e-05,
+      "max_score_error": 8.940696716308594e-07
+    },
+    {
+      "image_id": 262,
+      "image_sha256": "c78575d060a0a5ca2026c1602c129a8eb541aa494fe94cd80860383261ffd8d8",
+      "max_raw_absolute_error": 1.1444091796875e-05,
+      "binary_detections": 4,
+      "onnx_detections": 4,
+      "max_box_error_pixels": 4.57763671875e-05,
+      "max_score_error": 4.76837158203125e-07
+    },
+    {
+      "image_id": 275,
+      "image_sha256": "adde310fa76b4f5ee79eef4ccce388deb0a65846eaf3356fba9ac510279f69bc",
+      "max_raw_absolute_error": 1.1444091796875e-05,
+      "binary_detections": 4,
+      "onnx_detections": 4,
+      "max_box_error_pixels": 6.103515625e-05,
+      "max_score_error": 1.2218952178955078e-06
+    },
+    {
+      "image_id": 288,
+      "image_sha256": "109eec9500ee6cfe5680bd3caa3c6069956fb95096b40ccb91e6b3712f5b49a7",
+      "max_raw_absolute_error": 2.193450927734375e-05,
+      "binary_detections": 3,
+      "onnx_detections": 3,
+      "max_box_error_pixels": 4.57763671875e-05,
+      "max_score_error": 5.364418029785156e-07
+    },
+    {
+      "image_id": 300,
+      "image_sha256": "f648447b014d972c855b856ae201cbb2f13a5443da26c851de88144e7b938d88",
+      "max_raw_absolute_error": 2.3365020751953125e-05,
+      "binary_detections": 3,
+      "onnx_detections": 3,
+      "max_box_error_pixels": 3.24249267578125e-05,
+      "max_score_error": 5.513429641723633e-07
+    },
+    {
+      "image_id": 312,
+      "image_sha256": "9f0d62bb3df71ebd4ff688acaf96562351eb6f15e7a7e59d338c4ea979916815",
+      "max_raw_absolute_error": 1.33514404296875e-05,
+      "binary_detections": 3,
+      "onnx_detections": 3,
+      "max_box_error_pixels": 2.47955322265625e-05,
+      "max_score_error": 5.364418029785156e-07
+    }
+  ],
+  "passed": true,
+  "former_test_read": false,
+  "fresh_images_read": false,
+  "source_export_script_sha256": "b64966c5c94e759bf58c2afde39fca96659e4211f73670be5e2b73f99ddfb38e"
+}

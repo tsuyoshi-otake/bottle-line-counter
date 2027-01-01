@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Bottle Line Counter | 製造ライン計数</title>
+<link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Bottle Line Counter ホーム"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M11 3h6v6l4 5v10H7V14l4-5z"/><path d="M3 18h22M11 6h6"/></svg></span><span>BOTTLE LINE<span class="brand-sub">COUNTER / VISION CONTROL</span></span></a>
+  <div class="header-context"><span class="pill">LOCAL PROCESSING</span><span class="header-note">映像と推論はこの端末内で処理</span></div>
+  <div class="connection"><span id="connectionDot" class="status-dot"></span><span id="connectionText">接続確認中</span><button id="helpButton" class="icon-button" aria-label="このデモについて">?</button></div>
+</header>
+<main class="workspace">
+<aside class="sidebar">
+  <div class="section-heading"><span class="eyebrow">WORKSPACE</span><span class="section-index">01</span></div>
+  <h1>製造ライン計数</h1><p class="muted intro">サンプルはそのまま解析できます。自分の映像では、計測ラインと矢印の向きを確認してください。</p>
+  <label class="field-label" for="sampleSelect">入力映像</label>
+  <select id="sampleSelect"><option value="">サンプルを確認中…</option></select>
+  <label class="upload-box" id="dropzone" for="fileInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg><strong>動画をアップロード</strong><span>クリック、またはドロップ / 最大 512 MiB</span><input id="fileInput" type="file" accept="video/*,.ogv" hidden></label>
+  <div id="sourceSummary" class="source-summary">動画未選択</div>
+  <div class="settings-divider"></div>
+  <label class="field-label" for="detectorMode">検出方式</label><select id="detectorMode"><option value="tiny5k">Tiny5K / CNN</option><option value="tiny5k_features">Tiny5K / HOG・色特徴</option><option value="opencv">OpenCV / 背景差分</option></select>
+  <div id="setupHint" class="dirty-notice" role="status" hidden>サンプルとモデルを準備するには、プロジェクト直下で <code>python scripts/setup_demo.py</code> を実行し、ページを再読み込みしてください。</div>
+  <div class="label-row"><label for="threshold">検出閾値</label><output id="thresholdValue">0.35</output></div><input id="threshold" type="range" min="0.01" max="0.95" step="0.01" value="0.35">
+  <details id="geometrySettings" class="config-section" open><summary>計測ライン・ROI <span>EDIT</span></summary>
+    <div class="edit-buttons"><button id="editLine" class="secondary small">ラインを描く</button><button id="editRoi" class="secondary small">ROIを描く</button></div>
+    <p id="editHint" class="mini muted">映像上をドラッグして位置を変更できます。</p>
+    <div class="point-grid"><label>始点 X<input id="lineAx" type="number" min="0" max="1" step="0.01" value="0.50"></label><label>始点 Y<input id="lineAy" type="number" min="0" max="1" step="0.01" value="0.12"></label><label>終点 X<input id="lineBx" type="number" min="0" max="1" step="0.01" value="0.50"></label><label>終点 Y<input id="lineBy" type="number" min="0" max="1" step="0.01" value="0.90"></label></div>
+    <div class="field-pair"><label>搬送方向<select id="direction"><option value="-1">− 右へ（上→下の線）</option><option value="1">＋ 左へ（上→下の線）</option></select></label><button id="clearRoi" class="secondary small">ROIを全画面へ</button></div>
+    <label class="compact-label" for="hysteresis">ヒステリシス（画面比）<input id="hysteresis" type="number" min="0" max="0.25" step="0.002" value="0.012"></label>
+    <p id="roiSummary" class="mini muted">ROI: x 0.00 / y 0.00 / w 1.00 / h 1.00</p>
+  </details>
+  <details class="config-section"><summary>トラッキング設定 <span>TRACK</span></summary>
+    <label class="compact-label">検出消失の許容時間（秒）<input id="maxLost" type="number" min="0.05" max="15" step="0.1" value="0.8"></label>
+    <label class="compact-label">確定までの検出回数<input id="minHits" type="number" min="1" max="30" step="1" value="2"></label>
+    <label class="compact-label">対応付け距離（px）<input id="matchDistance" type="number" min="1" max="1000" step="5" value="60"></label>
+  </details>
+  <div id="dirtyNotice" class="dirty-notice" hidden>設定を変更しました。再解析すると適用されます。</div>
+  <button id="analyzeButton" class="primary analyze" disabled><span>▶</span> 解析を開始</button>
+  <div class="offline-note"><span class="status-dot"></span>クラウド送信なし・オフライン推論</div>
+</aside>
+<section class="main-panel" aria-label="監視画面">
+  <div class="panel-heading"><div><span class="eyebrow">PRODUCTION MONITOR</span><h2>ボトルの通過状況</h2></div><span id="runStatus" class="run-state">STANDBY</span></div>
+  <div class="kpi-grid">
+    <article class="kpi primary-kpi"><div class="kpi-label">累積製品数<span class="kpi-dot"></span></div><div class="kpi-number"><span id="totalCount">—</span><small>本</small></div><div class="kpi-foot">指定方向のライン通過</div></article>
+    <article class="kpi"><div class="kpi-label">現在の検出個数</div><div class="kpi-number"><span id="visibleCount">—</span><small>本</small></div><div class="kpi-foot">表示フレーム内の検出</div></article>
+    <article class="kpi"><div class="kpi-label">生産スループット</div><div class="kpi-number"><span id="minuteRate">—</span><small>本/分</small></div><div id="rateWindow" class="kpi-foot">直近60秒・初期は観測時間で換算</div></article>
+    <article class="kpi"><div class="kpi-label">時間あたりの換算生産数</div><div class="kpi-number"><span id="hourRate">—</span><small>本/時</small></div><div class="kpi-foot">直近の通過ペースから算出</div></article>
+  </div>
+  <div class="view-grid">
+  <section class="video-panel">
+    <div class="card-header"><div class="card-title"><span class="live-marker"></span>LINE VIEW<span id="videoName" class="video-name">入力待ち</span></div><div class="legend"><span class="legend-track">追跡中</span><span class="legend-counted">計数済み</span></div></div>
+    <div id="videoStage" class="video-stage"><video id="video" preload="metadata" playsinline muted></video><canvas id="overlay" aria-label="ボトルの検出・追跡結果と計測ライン"></canvas><div id="emptyState" class="empty-state"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="13" width="50" height="38" rx="4"/><path d="m27 24 15 8-15 8zM18 7v8M46 7v8M18 49v8M46 49v8"/></svg><strong>動画を選択</strong><span>サンプル映像を選択するか、動画をアップロードしてください。</span></div><div id="analysisOverlay" class="analysis-overlay" hidden><div class="spinner"></div><strong id="progressText">解析を準備しています</strong><progress id="progressBar" max="1" value="0"></progress><span>実際の映像から検出・追跡・計数しています</span></div><div id="editBadge" class="edit-badge" hidden>映像をドラッグして設定</div></div>
+    <div class="playback"><button id="playButton" class="icon-button play" aria-label="再生" disabled>▶</button><span id="timeLabel" class="time-label">00:00 / 00:00</span><input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="再生位置" disabled><select id="playbackRate" aria-label="再生速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button id="resetButton" class="secondary small" title="先頭に戻してカウント表示をリセット">リセット</button></div>
+    <div class="video-footer"><span id="modelName">MODEL: 未実行</span><span id="sourceResolution">—</span></div>
+  </section>
+  <aside class="telemetry-panel"><div class="card-header"><h3>処理パフォーマンス</h3><span class="mini">MEASURED</span></div><div class="perf-main"><span>推論速度</span><strong><span id="inferenceFps">—</span><small> FPS</small></strong></div><dl class="telemetry-list"><div><dt>動画フレームレート</dt><dd><span id="videoFps">—</span> <small>FPS</small></dd></div><div><dt>推論レイテンシ</dt><dd><span id="latency">—</span> <small>ms</small></dd></div><div><dt>CPU使用率</dt><dd><span id="cpuUsage">—</span> <small>%</small></dd></div><div><dt>GPU使用率</dt><dd id="gpuUsage">未測定</dd></div><div><dt>プロセスメモリ</dt><dd><span id="memoryUsage">—</span> <small>MiB</small></dd></div><div><dt>実行デバイス</dt><dd id="deviceName">CPU</dd></div></dl><p class="telemetry-note">CPU・メモリはサーバーの現在値。推論速度とレイテンシは解析時の実測値です。</p><div class="export-area"><div class="eyebrow">EXPORT RESULTS</div><div class="export-buttons"><button data-export="csv" class="secondary small" disabled>CSV</button><button data-export="json" class="secondary small" disabled>JSON</button><button data-export="video" class="secondary small" disabled>MP4 ↓</button></div></div></aside>
+  </div>
+  <div class="bottom-grid">
+    <section class="chart-panel"><div class="card-header"><h3>生産数の推移</h3><span class="mini">累積製品数 / 映像時間</span></div><div class="chart-wrap"><canvas id="throughputChart" aria-label="累積製品数の時系列グラフ"></canvas><div id="chartEmpty" class="chart-empty">解析後に、実測の通過イベントを表示します</div></div></section>
+    <section class="events-panel"><div class="card-header"><h3>通過イベント</h3><span id="eventTotal" class="mini">0 EVENTS</span></div><div class="table-scroll"><table><thead><tr><th>映像時刻</th><th>TRACK ID</th><th>累積</th></tr></thead><tbody id="eventRows"><tr><td colspan="3" class="empty-row">解析待ち</td></tr></tbody></table></div></section>
+  </div>
+  <div class="footnote"><span>実映像・実推論に連動する技術デモ。計数精度は素材と設定に依存します。</span><span id="creditLine">サンプルの出典は VIDEO_CREDITS.md に記載しています。</span></div>
+</section>
+</main>
+<div id="toast" class="toast" role="alert" hidden></div>
+<dialog id="helpDialog"><div class="dialog-head"><h2>このデモについて</h2><button id="closeHelp" class="icon-button" aria-label="閉じる">×</button></div><p>動画をこのPCで解析し、検出枠と追跡IDを再生に合わせて表示します。ボトルの中心が矢印の向きにラインを横切ると、通過を確定して1本として数えます。</p><p>解析設定を変更した場合は再解析が必要です。リセットは再生位置とカウント表示を先頭に戻します。推論FPSは動画の再生速度とは別の実測値です。</p><p>このモデルはサンプル映像の一部で学習しています。別の撮影条件では見落としや誤検出があります。製造現場とマイコンでの動作は未検証です。</p><p>CSV・JSONは解析全体を収録します。読み込んだ動画は data/uploads/、出力は data/runs/ に保存されます。サンプルの利用条件と著作者は VIDEO_CREDITS.md で確認できます。</p></dialog>
+</body>
+</html>

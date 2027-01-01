@@ -1,0 +1,589 @@
+{
+  "name": "cnn_dense4",
+  "checkpoint": "models/v3/cnn_dense4.pt",
+  "checkpoint_sha256": "062886671a54403b7dcc6135d2959c9159967502b1ef2faa2d12df186204aa28",
+  "binary": "models/v3/cnn_dense4.bin",
+  "binary_sha256": "b2e6354167c69e52bd24273a91b4ccf8f27869e159d8c65ab43a1c02cafcad73",
+  "binary_bytes": 4422,
+  "maximum_allowed_bytes": 5000,
+  "budget_satisfied": true,
+  "byte_budget": {
+    "header_bytes": 98,
+    "payload_bytes": 4324,
+    "total_bytes": 4422,
+    "tensors": [
+      {
+        "name": "blocks.0.conv.weight",
+        "shape": [
+          6,
+          3,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 105
+      },
+      {
+        "name": "blocks.0.norm.weight",
+        "shape": [
+          6
+        ],
+        "encoding": "f16",
+        "bytes": 12
+      },
+      {
+        "name": "blocks.0.norm.bias",
+        "shape": [
+          6
+        ],
+        "encoding": "f16",
+        "bytes": 12
+      },
+      {
+        "name": "blocks.1.conv.weight",
+        "shape": [
+          8,
+          6,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 248
+      },
+      {
+        "name": "blocks.1.norm.weight",
+        "shape": [
+          8
+        ],
+        "encoding": "f16",
+        "bytes": 16
+      },
+      {
+        "name": "blocks.1.norm.bias",
+        "shape": [
+          8
+        ],
+        "encoding": "f16",
+        "bytes": 16
+      },
+      {
+        "name": "blocks.2.conv.weight",
+        "shape": [
+          10,
+          8,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 400
+      },
+      {
+        "name": "blocks.2.norm.weight",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.2.norm.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.3.conv.weight",
+        "shape": [
+          10,
+          10,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 490
+      },
+      {
+        "name": "blocks.3.norm.weight",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.3.norm.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.4.conv.weight",
+        "shape": [
+          12,
+          10,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 588
+      },
+      {
+        "name": "blocks.4.norm.weight",
+        "shape": [
+          12
+        ],
+        "encoding": "f16",
+        "bytes": 24
+      },
+      {
+        "name": "blocks.4.norm.bias",
+        "shape": [
+          12
+        ],
+        "encoding": "f16",
+        "bytes": 24
+      },
+      {
+        "name": "blocks.5.conv.weight",
+        "shape": [
+          12,
+          12,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 696
+      },
+      {
+        "name": "blocks.5.norm.weight",
+        "shape": [
+          12
+        ],
+        "encoding": "f16",
+        "bytes": 24
+      },
+      {
+        "name": "blocks.5.norm.bias",
+        "shape": [
+          12
+        ],
+        "encoding": "f16",
+        "bytes": 24
+      },
+      {
+        "name": "blocks.6.conv.weight",
+        "shape": [
+          10,
+          10,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 490
+      },
+      {
+        "name": "blocks.6.norm.weight",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.6.norm.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.7.conv.weight",
+        "shape": [
+          10,
+          10,
+          3,
+          3
+        ],
+        "encoding": "q",
+        "bytes": 490
+      },
+      {
+        "name": "blocks.7.norm.weight",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "blocks.7.norm.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "lateral8.weight",
+        "shape": [
+          10,
+          10,
+          1,
+          1
+        ],
+        "encoding": "q",
+        "bytes": 90
+      },
+      {
+        "name": "lateral8.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "lateral16.weight",
+        "shape": [
+          10,
+          10,
+          1,
+          1
+        ],
+        "encoding": "q",
+        "bytes": 90
+      },
+      {
+        "name": "lateral16.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "lateral32.weight",
+        "shape": [
+          10,
+          12,
+          1,
+          1
+        ],
+        "encoding": "q",
+        "bytes": 100
+      },
+      {
+        "name": "lateral32.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "head1.weight",
+        "shape": [
+          10,
+          10,
+          1,
+          1
+        ],
+        "encoding": "q",
+        "bytes": 90
+      },
+      {
+        "name": "head1.bias",
+        "shape": [
+          10
+        ],
+        "encoding": "f16",
+        "bytes": 20
+      },
+      {
+        "name": "head2.weight",
+        "shape": [
+          5,
+          10,
+          1,
+          1
+        ],
+        "encoding": "q",
+        "bytes": 45
+      },
+      {
+        "name": "head2.bias",
+        "shape": [
+          5
+        ],
+        "encoding": "f16",
+        "bytes": 10
+      }
+    ]
+  },
+  "metadata_in_binary": {
+    "format_version": 1,
+    "variant": "dense4",
+    "bits": 4,
+    "groups": 2,
+    "channels": [
+      6,
+      8,
+      10,
+      10,
+      12,
+      12,
+      10,
+      10
+    ],
+    "input_width": 512,
+    "input_height": 192,
+    "stride": 8,
+    "power_generated_filters": 0,
+    "power_first_exponent": 11,
+    "padding_value": 114,
+    "local_maximum_window": 3,
+    "color_order": 1,
+    "resize_policy": 1,
+    "max_candidates": 200,
+    "threshold": 0.15000000596046448,
+    "nms_iou": 0.4000000059604645,
+    "norm_epsilon": 9.999999747378752e-06,
+    "kernel_norm_epsilon": 9.999999974752427e-07,
+    "input_scale": 0.003921568859368563,
+    "logit_clip": 30.0,
+    "log_size_min": -3.0,
+    "log_size_max": 7.0,
+    "minimum_box_side": 1.0,
+    "recommended_roi": [
+      0.0,
+      0.2199999988079071,
+      0.9599999785423279,
+      0.5799999833106995
+    ],
+    "training_seed": 20270101,
+    "model_bytes": 4422,
+    "display_name": "Tiny5K dense int4"
+  },
+  "selected_epoch": 177,
+  "selected_validation": {
+    "threshold": 0.15,
+    "tp": 21,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9545454545454546,
+    "f1": 0.9767441860465116,
+    "mean_matched_iou": 0.754917579275964
+  },
+  "quantized_native_validation": {
+    "threshold": 0.15,
+    "tp": 21,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9545454545454546,
+    "f1": 0.9767441860465116,
+    "mean_matched_iou": 0.754917579275964
+  },
+  "actual_binary_validation": {
+    "threshold": 0.15,
+    "tp": 21,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9545454545454546,
+    "f1": 0.9767441860465116,
+    "mean_matched_iou": 0.7549175415495311
+  },
+  "validation_thresholds": [
+    {
+      "threshold": 0.05,
+      "tp": 21,
+      "fp": 18,
+      "fn": 1,
+      "precision": 0.5384615384615384,
+      "recall": 0.9545454545454546,
+      "f1": 0.6885245901639344,
+      "mean_matched_iou": 0.7549175415495311
+    },
+    {
+      "threshold": 0.1,
+      "tp": 21,
+      "fp": 8,
+      "fn": 1,
+      "precision": 0.7241379310344828,
+      "recall": 0.9545454545454546,
+      "f1": 0.8235294117647058,
+      "mean_matched_iou": 0.7549175415495311
+    },
+    {
+      "threshold": 0.15,
+      "tp": 21,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9545454545454546,
+      "f1": 0.9767441860465116,
+      "mean_matched_iou": 0.7549175415495311
+    },
+    {
+      "threshold": 0.2,
+      "tp": 19,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.8636363636363636,
+      "f1": 0.926829268292683,
+      "mean_matched_iou": 0.764314005336481
+    },
+    {
+      "threshold": 0.25,
+      "tp": 19,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.8636363636363636,
+      "f1": 0.926829268292683,
+      "mean_matched_iou": 0.764314005336481
+    },
+    {
+      "threshold": 0.3,
+      "tp": 19,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.8636363636363636,
+      "f1": 0.926829268292683,
+      "mean_matched_iou": 0.764314005336481
+    },
+    {
+      "threshold": 0.35,
+      "tp": 19,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.8636363636363636,
+      "f1": 0.926829268292683,
+      "mean_matched_iou": 0.764314005336481
+    },
+    {
+      "threshold": 0.4,
+      "tp": 15,
+      "fp": 0,
+      "fn": 7,
+      "precision": 1.0,
+      "recall": 0.6818181818181818,
+      "f1": 0.8108108108108109,
+      "mean_matched_iou": 0.8136038383828411
+    },
+    {
+      "threshold": 0.5,
+      "tp": 12,
+      "fp": 0,
+      "fn": 10,
+      "precision": 1.0,
+      "recall": 0.5454545454545454,
+      "f1": 0.7058823529411765,
+      "mean_matched_iou": 0.8256847231229636
+    },
+    {
+      "threshold": 0.6,
+      "tp": 11,
+      "fp": 0,
+      "fn": 11,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "mean_matched_iou": 0.8334159915603938
+    },
+    {
+      "threshold": 0.7,
+      "tp": 9,
+      "fp": 0,
+      "fn": 13,
+      "precision": 1.0,
+      "recall": 0.4090909090909091,
+      "f1": 0.5806451612903226,
+      "mean_matched_iou": 0.8346811496842478
+    }
+  ],
+  "parity_per_image": [
+    {
+      "image_id": 250,
+      "sha256": "bde916e6bd69dddbaa348c23eee0593720d5a325975d8231e1ecc5ea8a5e7c44",
+      "max_raw_absolute_error": 2.384185791015625e-06,
+      "native_detections": 4,
+      "binary_detections": 4,
+      "max_box_error_pixels": 1.52587890625e-05,
+      "max_score_error": 1.1920928955078125e-07
+    },
+    {
+      "image_id": 262,
+      "sha256": "c78575d060a0a5ca2026c1602c129a8eb541aa494fe94cd80860383261ffd8d8",
+      "max_raw_absolute_error": 2.86102294921875e-06,
+      "native_detections": 4,
+      "binary_detections": 4,
+      "max_box_error_pixels": 3.0517578125e-05,
+      "max_score_error": 1.7881393432617188e-07
+    },
+    {
+      "image_id": 275,
+      "sha256": "adde310fa76b4f5ee79eef4ccce388deb0a65846eaf3356fba9ac510279f69bc",
+      "max_raw_absolute_error": 2.2649765014648438e-06,
+      "native_detections": 4,
+      "binary_detections": 4,
+      "max_box_error_pixels": 3.0517578125e-05,
+      "max_score_error": 2.384185791015625e-07
+    },
+    {
+      "image_id": 288,
+      "sha256": "109eec9500ee6cfe5680bd3caa3c6069956fb95096b40ccb91e6b3712f5b49a7",
+      "max_raw_absolute_error": 2.86102294921875e-06,
+      "native_detections": 3,
+      "binary_detections": 3,
+      "max_box_error_pixels": 1.52587890625e-05,
+      "max_score_error": 5.960464477539063e-08
+    },
+    {
+      "image_id": 300,
+      "sha256": "f648447b014d972c855b856ae201cbb2f13a5443da26c851de88144e7b938d88",
+      "max_raw_absolute_error": 2.384185791015625e-06,
+      "native_detections": 3,
+      "binary_detections": 3,
+      "max_box_error_pixels": 3.0517578125e-05,
+      "max_score_error": 7.450580596923828e-08
+    },
+    {
+      "image_id": 312,
+      "sha256": "9f0d62bb3df71ebd4ff688acaf96562351eb6f15e7a7e59d338c4ea979916815",
+      "max_raw_absolute_error": 2.384185791015625e-06,
+      "native_detections": 3,
+      "binary_detections": 3,
+      "max_box_error_pixels": 6.103515625e-05,
+      "max_score_error": 2.980232238769531e-07
+    }
+  ],
+  "teacher_used_only_for_training": true,
+  "external_runtime_model_files": [],
+  "runtime_libraries": [
+    "Python standard library",
+    "NumPy",
+    "OpenCV"
+  ],
+  "storage_arithmetic": "int4/int8 coefficients; per-output float32 scales; FP16 bias/normalization; uint8 seeds",
+  "runtime_arithmetic": "Dequantized float32 convolution; power64 fixed kernels regenerated once at load",
+  "former_test_read": false,
+  "fresh_images_read": false,
+  "source_sha256": {
+    "scripts/export_tiny5k.py": "7f83c60d05cc909147e4793de16d86e1ccbf8e0d96b17207cbf1748a1d15e06a",
+    "src/detection/tiny5k_codec.py": "5af66b41a568e7a73c82dc1a09b5e83e03628453046278eea689cbe598b5e5ca",
+    "src/detection/tiny5k.py": "2305500240b9f0ab538e3f5976d28a73b011e5d2582dd473e5014e253911ac21",
+    "src/detection/tiny5k_network.py": "fd32b703e6eb568b8243d8281125fceae73a2ccaee16274b123fc991039b0249"
+  },
+  "scope": "Quantized validation selection; same Capping source and same four physical bottles. No independent accuracy claim."
+}

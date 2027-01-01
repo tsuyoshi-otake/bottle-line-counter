@@ -1,0 +1,812 @@
+{
+  "schema_version": "1.0",
+  "audit_date": "2027-01-01",
+  "date_basis": "Asia/Tokyo client context",
+  "model": {
+    "path": "models/v3/calibrated/cnn_dw8.bin",
+    "bytes": 4408,
+    "sha256": "9d28eb11b3faada4ffbae48536d72d1ef47c2ece78d83a3a3bbe00f5dbc2b762"
+  },
+  "byte_limit": 5000,
+  "byte_gate_pass": true,
+  "full_compliance_pass": true,
+  "compliance_scope": "Frozen artifact and listed runtime source hashes, byte layout, codec checks and bounded dependency smoke. This is not a universal proof about arbitrary modified runtime code.",
+  "family": "cnn",
+  "metadata": {
+    "format_version": 1,
+    "variant": "dw8",
+    "bits": 8,
+    "groups": 2,
+    "channels": [
+      8,
+      8,
+      12,
+      16,
+      16,
+      16,
+      12,
+      12
+    ],
+    "input_width": 512,
+    "input_height": 192,
+    "stride": 8,
+    "power_generated_filters": 0,
+    "power_first_exponent": 11,
+    "padding_value": 114,
+    "local_maximum_window": 3,
+    "color_order": 1,
+    "resize_policy": 1,
+    "max_candidates": 200,
+    "threshold": 0.30000001192092896,
+    "nms_iou": 0.4000000059604645,
+    "norm_epsilon": 9.999999747378752e-06,
+    "kernel_norm_epsilon": 9.999999974752427e-07,
+    "input_scale": 0.003921568859368563,
+    "logit_clip": 30.0,
+    "log_size_min": -3.0,
+    "log_size_max": 7.0,
+    "minimum_box_side": 1.0,
+    "recommended_roi": [
+      0.0,
+      0.2199999988079071,
+      0.9599999785423279,
+      0.5799999833106995
+    ],
+    "training_seed": 20270101,
+    "model_bytes": 4408,
+    "display_name": "Tiny5K depthwise int8"
+  },
+  "exact_byte_breakdown": {
+    "header_including_settings_and_crc": 98,
+    "packed_weights": 2856,
+    "fp32_scales": 948,
+    "fp16_normalization_and_bias": 506,
+    "seed_bytes": 0
+  },
+  "decoded_parameter_ram": {
+    "decoded_tensor_buffer_bytes": 12436,
+    "additional_generated_kernel_bytes": 0,
+    "persistent_numeric_parameter_buffer_bytes": 12436,
+    "representation": "Stored int4/int8/FP16 decode to FP32 tensors; uint8 seed arrays remain bytes.",
+    "excluded": "Python object/dict overhead, decoder metadata, allocator overhead, per-frame activations/image buffers and interpreter/library RSS."
+  },
+  "checksum": {
+    "algorithm": "CRC32",
+    "embedded": 1616859242,
+    "recomputed": 1616859242,
+    "passed": true,
+    "role": "Accidental-corruption check, not authenticity."
+  },
+  "byte_layout": {
+    "status": "pass",
+    "errors": [],
+    "sections": [
+      {
+        "name": "header.magic",
+        "offset": 0,
+        "bytes": 8,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.format_version",
+        "offset": 8,
+        "bytes": 1,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.architecture_id",
+        "offset": 9,
+        "bytes": 1,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.quantization_bits",
+        "offset": 10,
+        "bytes": 1,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.normalization_groups",
+        "offset": 11,
+        "bytes": 1,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.channels",
+        "offset": 12,
+        "bytes": 8,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.input_width",
+        "offset": 20,
+        "bytes": 2,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.input_height",
+        "offset": 22,
+        "bytes": 2,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.stride",
+        "offset": 24,
+        "bytes": 1,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.generated_bank_count",
+        "offset": 25,
+        "bytes": 1,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.first_power_exponent",
+        "offset": 26,
+        "bytes": 1,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.padding",
+        "offset": 27,
+        "bytes": 1,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.local_maximum_window",
+        "offset": 28,
+        "bytes": 1,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.color_order",
+        "offset": 29,
+        "bytes": 1,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.resize_policy",
+        "offset": 30,
+        "bytes": 1,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.reserved",
+        "offset": 31,
+        "bytes": 1,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.max_candidates",
+        "offset": 32,
+        "bytes": 2,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.threshold",
+        "offset": 34,
+        "bytes": 4,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.nms_iou",
+        "offset": 38,
+        "bytes": 4,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.norm_epsilon",
+        "offset": 42,
+        "bytes": 4,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.kernel_norm_epsilon",
+        "offset": 46,
+        "bytes": 4,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.input_scale",
+        "offset": 50,
+        "bytes": 4,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.logit_clip",
+        "offset": 54,
+        "bytes": 4,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.log_size_min",
+        "offset": 58,
+        "bytes": 4,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.log_size_max",
+        "offset": 62,
+        "bytes": 4,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.minimum_box_side",
+        "offset": 66,
+        "bytes": 4,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.recommended_roi",
+        "offset": 70,
+        "bytes": 16,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.payload_length",
+        "offset": 86,
+        "bytes": 4,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.training_seed",
+        "offset": 90,
+        "bytes": 4,
+        "role": "model/decoder/settings/header"
+      },
+      {
+        "name": "header.crc32",
+        "offset": 94,
+        "bytes": 4,
+        "role": "header/checksum"
+      },
+      {
+        "name": "blocks.0.conv.weight.scales",
+        "offset": 98,
+        "bytes": 32,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.0.conv.weight.packed",
+        "offset": 130,
+        "bytes": 216,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.0.norm.weight",
+        "offset": 346,
+        "bytes": 16,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.0.norm.bias",
+        "offset": 362,
+        "bytes": 16,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.1.depthwise.weight.scales",
+        "offset": 378,
+        "bytes": 32,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.1.depthwise.weight.packed",
+        "offset": 410,
+        "bytes": 72,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.1.project.weight.scales",
+        "offset": 482,
+        "bytes": 32,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.1.project.weight.packed",
+        "offset": 514,
+        "bytes": 64,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.1.norm.weight",
+        "offset": 578,
+        "bytes": 16,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.1.norm.bias",
+        "offset": 594,
+        "bytes": 16,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.2.depthwise.weight.scales",
+        "offset": 610,
+        "bytes": 32,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.2.depthwise.weight.packed",
+        "offset": 642,
+        "bytes": 72,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.2.project.weight.scales",
+        "offset": 714,
+        "bytes": 48,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.2.project.weight.packed",
+        "offset": 762,
+        "bytes": 96,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.2.norm.weight",
+        "offset": 858,
+        "bytes": 24,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.2.norm.bias",
+        "offset": 882,
+        "bytes": 24,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.3.depthwise.weight.scales",
+        "offset": 906,
+        "bytes": 48,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.3.depthwise.weight.packed",
+        "offset": 954,
+        "bytes": 108,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.3.project.weight.scales",
+        "offset": 1062,
+        "bytes": 64,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.3.project.weight.packed",
+        "offset": 1126,
+        "bytes": 192,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.3.norm.weight",
+        "offset": 1318,
+        "bytes": 32,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.3.norm.bias",
+        "offset": 1350,
+        "bytes": 32,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.4.depthwise.weight.scales",
+        "offset": 1382,
+        "bytes": 64,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.4.depthwise.weight.packed",
+        "offset": 1446,
+        "bytes": 144,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.4.project.weight.scales",
+        "offset": 1590,
+        "bytes": 64,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.4.project.weight.packed",
+        "offset": 1654,
+        "bytes": 256,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.4.norm.weight",
+        "offset": 1910,
+        "bytes": 32,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.4.norm.bias",
+        "offset": 1942,
+        "bytes": 32,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.5.depthwise.weight.scales",
+        "offset": 1974,
+        "bytes": 64,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.5.depthwise.weight.packed",
+        "offset": 2038,
+        "bytes": 144,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.5.project.weight.scales",
+        "offset": 2182,
+        "bytes": 64,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.5.project.weight.packed",
+        "offset": 2246,
+        "bytes": 256,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.5.norm.weight",
+        "offset": 2502,
+        "bytes": 32,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.5.norm.bias",
+        "offset": 2534,
+        "bytes": 32,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.6.depthwise.weight.scales",
+        "offset": 2566,
+        "bytes": 48,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.6.depthwise.weight.packed",
+        "offset": 2614,
+        "bytes": 108,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.6.project.weight.scales",
+        "offset": 2722,
+        "bytes": 48,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.6.project.weight.packed",
+        "offset": 2770,
+        "bytes": 144,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.6.norm.weight",
+        "offset": 2914,
+        "bytes": 24,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.6.norm.bias",
+        "offset": 2938,
+        "bytes": 24,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.7.depthwise.weight.scales",
+        "offset": 2962,
+        "bytes": 48,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.7.depthwise.weight.packed",
+        "offset": 3010,
+        "bytes": 108,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.7.project.weight.scales",
+        "offset": 3118,
+        "bytes": 48,
+        "role": "quantization scales"
+      },
+      {
+        "name": "blocks.7.project.weight.packed",
+        "offset": 3166,
+        "bytes": 144,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "blocks.7.norm.weight",
+        "offset": 3310,
+        "bytes": 24,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "blocks.7.norm.bias",
+        "offset": 3334,
+        "bytes": 24,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "lateral8.weight.scales",
+        "offset": 3358,
+        "bytes": 48,
+        "role": "quantization scales"
+      },
+      {
+        "name": "lateral8.weight.packed",
+        "offset": 3406,
+        "bytes": 144,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "lateral8.bias",
+        "offset": 3550,
+        "bytes": 24,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "lateral16.weight.scales",
+        "offset": 3574,
+        "bytes": 48,
+        "role": "quantization scales"
+      },
+      {
+        "name": "lateral16.weight.packed",
+        "offset": 3622,
+        "bytes": 192,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "lateral16.bias",
+        "offset": 3814,
+        "bytes": 24,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "lateral32.weight.scales",
+        "offset": 3838,
+        "bytes": 48,
+        "role": "quantization scales"
+      },
+      {
+        "name": "lateral32.weight.packed",
+        "offset": 3886,
+        "bytes": 192,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "lateral32.bias",
+        "offset": 4078,
+        "bytes": 24,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "head1.weight.scales",
+        "offset": 4102,
+        "bytes": 48,
+        "role": "quantization scales"
+      },
+      {
+        "name": "head1.weight.packed",
+        "offset": 4150,
+        "bytes": 144,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "head1.bias",
+        "offset": 4294,
+        "bytes": 24,
+        "role": "learned normalization/bias"
+      },
+      {
+        "name": "head2.weight.scales",
+        "offset": 4318,
+        "bytes": 20,
+        "role": "quantization scales"
+      },
+      {
+        "name": "head2.weight.packed",
+        "offset": 4338,
+        "bytes": 60,
+        "role": "learned quantized weights"
+      },
+      {
+        "name": "head2.bias",
+        "offset": 4398,
+        "bytes": 10,
+        "role": "learned normalization/bias"
+      }
+    ],
+    "declared_section_bytes": 4408,
+    "scope": "Byte coverage only; codec semantics and embedded checksum still require inspection."
+  },
+  "threshold_setter_checks": [
+    {
+      "requested": 0.05,
+      "decoded": 0.05000000074505806,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.1,
+      "decoded": 0.10000000149011612,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.15,
+      "decoded": 0.15000000596046448,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.2,
+      "decoded": 0.20000000298023224,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.25,
+      "decoded": 0.25,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.3,
+      "decoded": 0.30000001192092896,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.35,
+      "decoded": 0.3499999940395355,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.4,
+      "decoded": 0.4000000059604645,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.5,
+      "decoded": 0.5,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.6,
+      "decoded": 0.6000000238418579,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.7,
+      "decoded": 0.699999988079071,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.8,
+      "decoded": 0.800000011920929,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    }
+  ],
+  "original_candidate_comparison": {
+    "original": {
+      "path": "models/v3/cnn_dw8.bin",
+      "bytes": 4408,
+      "sha256": "9d28eb11b3faada4ffbae48536d72d1ef47c2ece78d83a3a3bbe00f5dbc2b762"
+    },
+    "changed_byte_offsets": [],
+    "only_threshold_and_checksum_changed": true
+  },
+  "deployment_config_check": {
+    "path": "configs/v3/candidates/cnn_dw8.json",
+    "bytes": 1416,
+    "sha256": "527969bca452f7afff36317b1fe28b4750ec54e61cfd81bf4111b2add746de02",
+    "bin_threshold_matches": true,
+    "decoded_threshold": 0.30000001192092896,
+    "detector_mode": "tiny5k",
+    "configured_model_path": "models/v3/calibrated/cnn_dw8.bin",
+    "scope": "External user ROI/line/motion config measured separately; calibrated detector threshold duplicates the bin value exactly."
+  },
+  "source_review": {
+    "path": "reports/v3/audit/runtime_review_cnn.json",
+    "bytes": 2084,
+    "sha256": "0caedb9fb47231c56fec7d6122dc33ff3fa7480e216ba39d367a2e416728e713"
+  },
+  "runtime_source_files": [
+    {
+      "path": "src/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/detection/__init__.py",
+      "bytes": 82,
+      "sha256": "41b1be7562a3f1a3a851f3b0c607546d9c6ff972a32bc2d64c0bb26dd44dc5a4"
+    },
+    {
+      "path": "src/detection/tiny5k_codec.py",
+      "bytes": 13872,
+      "sha256": "5af66b41a568e7a73c82dc1a09b5e83e03628453046278eea689cbe598b5e5ca"
+    },
+    {
+      "path": "src/detection/tiny5k.py",
+      "bytes": 8068,
+      "sha256": "2305500240b9f0ab538e3f5976d28a73b011e5d2582dd473e5014e253911ac21"
+    },
+    {
+      "path": "src/detection/common.py",
+      "bytes": 1237,
+      "sha256": "2e3a7f889f6ba3f459c559d3c67af26b9ed91ab4e5f4256cd4a7cae3ffe26c88"
+    }
+  ],
+  "runtime_source_bytes": 23259,
+  "installed_direct_libraries": [
+    {
+      "distribution": "numpy",
+      "version": "2.3.5",
+      "record_listed_file_bytes": 55179797,
+      "regular_files_counted": 592,
+      "scope": "Installed distribution RECORD-listed files only; excludes interpreter, OS libraries and unlisted caches."
+    },
+    {
+      "distribution": "opencv-python-headless",
+      "version": "5.1.0.95",
+      "record_listed_file_bytes": 180229734,
+      "regular_files_counted": 75,
+      "scope": "Installed distribution RECORD-listed files only; excludes interpreter, OS libraries and unlisted caches."
+    }
+  ],
+  "external_dependency_audit": {
+    "passed": true,
+    "python_file_opens_after_imports": [
+      "only_model.bin"
+    ],
+    "blocked_access_attempts": [],
+    "training_and_alternate_model_imports_blocked": [
+      "torch",
+      "onnx",
+      "onnxruntime",
+      "sklearn"
+    ],
+    "synthetic_input_shape": [
+      64,
+      64,
+      3
+    ],
+    "output_shape_valid": true,
+    "output_finite": true,
+    "scope": "One synthetic CPU frame. Python audit hooks cover post-import file/socket events; native-library I/O and OS dependencies are not completely sandboxed.",
+    "accuracy_or_speed_benchmark": false
+  },
+  "teacher_policy": "cnn_dense4 uses models/v2/standard_strong.pt only for training; other CNN variants have no teacher. No teacher path is read by this runtime.",
+  "runtime_threshold_override_risk": "Explicit API overrides exist. This audit uses the bin default; formal deployment config must match the decoded bin threshold. Diagnostic AP/proposal floors are separate evaluator settings.",
+  "accuracy_measured_by_this_audit": false,
+  "performance_benchmark_performed": false,
+  "protocol": {
+    "path": "configs/v3/protocol.json",
+    "bytes": 15790,
+    "sha256": "b43d0f13f4006b9ee50240a3ab0415ee000317f2d3dde2dc968e4a3049ff78d9"
+  },
+  "audit_script": {
+    "path": "scripts/audit_v3_payload.py",
+    "bytes": 16199,
+    "sha256": "a21cc87579dab4eb238f8babd683df0203b4543141b96450e19021fe9cb99dd7"
+  }
+}

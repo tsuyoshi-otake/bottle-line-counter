@@ -1,0 +1,1162 @@
+{
+  "schema_version": "v2-fixed-image-evaluation",
+  "mode": "tiny5k_features",
+  "model_name": "Tiny5K / learned HOG + color",
+  "scope": "v3_validation_only_known_recording",
+  "annotations": "data/annotations/capping_manual_validation.json",
+  "annotation_sha256": "840d4e6d57a81c9378263f360e9fd702a8f25c129ce49bda69230e2e7d9ed4ec",
+  "dataset_info": {
+    "description": "Source-only assistant visual GT for a single-video environment-adaptation demonstration; not an independent-video benchmark.",
+    "source": "data/raw/capping.webm",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+    "source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+    "reviewer": "independent visual review by assistant; not dual-human certified",
+    "date_created": "2027-01-01",
+    "annotation_policy": "Tight axis-aligned envelope around unambiguously visible pixels of each bottle, including its cap when visible. Enclose disconnected visible regions across rail occlusion; do not infer invisible bottle bottoms behind the capping machine. Under the capping head, only the visible neck/shoulders may be labeled. When the head obscures the cap, use the top of the clear visible neck. Clip bottles at image boundaries, retain these difficult examples, and omit completely invisible individuals. Silver machine reflections are not additional bottles. Approximate manual edge uncertainty is 5-10 px; no segmentation mask is claimed.",
+    "model_predictions_consulted": false,
+    "frame_rate": 25,
+    "width": 1920,
+    "height": 1080,
+    "limitations": [
+      "One continuous 20.689-second source video; the same physical bottles appear in several temporal splits.",
+      "Four physical bottles and four line-crossing events in the whole video; the test window contains one crossing only.",
+      "Single assistant visual annotation, not independent dual-human adjudication.",
+      "Sparse 2-fps-style bbox sampling is suitable for sampled detection evaluation, not full-frame MOTA/IDF1/HOTA validation.",
+      "About 0.04-second event timing uncertainty; about 5-10 pixel bbox edge uncertainty."
+    ],
+    "split_decision": {
+      "basis": "Source-only examination showed the originally proposed t>=17s test window contained zero line-crossing events. The temporal split was fixed before model training, validation or threshold tuning to retain positive events and an empty-line tail.",
+      "train": "0 <= t < 9.0",
+      "validation": "9.8 <= t <= 12.7",
+      "test": "13.5 <= t < 20.689",
+      "embargo": "9.0 <= t < 9.8 and 12.7 < t < 13.5",
+      "independent_video": false,
+      "identity_disjoint": false
+    }
+  },
+  "config_path": "configs/v3/candidates/features_hogcolor.json",
+  "config_sha256": "2654fcd453575457336f4ba905f2e5d19afd8004450bbb31949708ab8d2d79ad",
+  "model_path": "models/v3/calibrated/features_hogcolor.bin",
+  "model_sha256": "6903c9edd235d83d9d30faa5fa411726f1e73b8b9213b8436e99de5187152e5c",
+  "operating_threshold": 0.6000000238418579,
+  "ap_score_floor": 0.001,
+  "roi": [
+    0.0,
+    0.22,
+    0.96,
+    0.58
+  ],
+  "full_frame_override": false,
+  "operating_metric_scope": "All emitted detections at the operating threshold; no additional evaluator top-100 truncation.",
+  "evaluation_script_sha256": "87078d99b27cd03788962cf8f50130792b3d7981cdb7f4dd523b7dd303697c35",
+  "model_or_threshold_selection": false,
+  "images_excluded": 0,
+  "counting_status": "not evaluated: still-image metrics do not establish passage accuracy",
+  "image_sha256": {
+    "data/annotations/gt_review/full_frame_0250.jpg": "bde916e6bd69dddbaa348c23eee0593720d5a325975d8231e1ecc5ea8a5e7c44",
+    "data/annotations/gt_review/full_frame_0262.jpg": "c78575d060a0a5ca2026c1602c129a8eb541aa494fe94cd80860383261ffd8d8",
+    "data/annotations/gt_review/full_frame_0275.jpg": "adde310fa76b4f5ee79eef4ccce388deb0a65846eaf3356fba9ac510279f69bc",
+    "data/annotations/gt_review/full_frame_0288.jpg": "109eec9500ee6cfe5680bd3caa3c6069956fb95096b40ccb91e6b3712f5b49a7",
+    "data/annotations/gt_review/full_frame_0300.jpg": "f648447b014d972c855b856ae201cbb2f13a5443da26c851de88144e7b938d88",
+    "data/annotations/gt_review/full_frame_0312.jpg": "9f0d62bb3df71ebd4ff688acaf96562351eb6f15e7a7e59d338c4ea979916815"
+  },
+  "latency_ms": [
+    457.75588899959985,
+    354.7202970003127,
+    338.05820800080255,
+    311.3418820012157,
+    304.68405000101484,
+    304.0583700003481
+  ],
+  "latency_scope": "Each actual image call, no warmup; diagnostic only, not the controlled CPU benchmark.",
+  "predictions": {
+    "250": [
+      [
+        205.77984619140625,
+        404.60076904296875,
+        332.169189453125,
+        807.9867553710938,
+        1.0
+      ],
+      [
+        573.5620727539062,
+        304.78973388671875,
+        735.8613891601562,
+        864.0,
+        0.9999921321868896
+      ],
+      [
+        1076.986572265625,
+        303.23529052734375,
+        1242.5673828125,
+        862.2847290039062,
+        0.9994750618934631
+      ],
+      [
+        828.1689453125,
+        272.4178466796875,
+        964.1824951171875,
+        650.04150390625,
+        0.9991416931152344
+      ],
+      [
+        1457.8092041015625,
+        353.7157897949219,
+        1598.7135009765625,
+        720.1795654296875,
+        0.157821387052536
+      ]
+    ],
+    "262": [
+      [
+        514.4644775390625,
+        313.7785339355469,
+        653.3603515625,
+        773.746337890625,
+        0.9984570741653442
+      ],
+      [
+        1015.3380126953125,
+        268.3817138671875,
+        1181.0516357421875,
+        825.984375,
+        0.9851207733154297
+      ],
+      [
+        103.18780517578125,
+        478.2349548339844,
+        217.32485961914062,
+        818.11279296875,
+        0.1598941683769226
+      ],
+      [
+        1453.961181640625,
+        393.79534912109375,
+        1591.788818359375,
+        745.4708862304688,
+        0.03214097023010254
+      ],
+      [
+        821.4325561523438,
+        337.50164794921875,
+        967.0310668945312,
+        567.4060668945312,
+        0.019285274669528008
+      ],
+      [
+        572.2177124023438,
+        502.0565490722656,
+        699.0388793945312,
+        864.0,
+        0.004108982626348734
+      ]
+    ],
+    "275": [
+      [
+        426.12774658203125,
+        329.74755859375,
+        564.8396606445312,
+        797.5726928710938,
+        0.9999998807907104
+      ],
+      [
+        1035.938232421875,
+        346.7581787109375,
+        1178.924560546875,
+        787.4013061523438,
+        0.930486261844635
+      ],
+      [
+        821.0714721679688,
+        352.4482727050781,
+        967.8314819335938,
+        567.8740234375,
+        0.3714509606361389
+      ],
+      [
+        1.639739990234375,
+        498.49176025390625,
+        122.54365539550781,
+        824.2216186523438,
+        0.2678399682044983
+      ],
+      [
+        1454.025146484375,
+        390.52130126953125,
+        1591.666015625,
+        745.4758911132812,
+        0.05089454725384712
+      ],
+      [
+        607.0140380859375,
+        705.34814453125,
+        730.6358642578125,
+        864.0,
+        0.0037155747413635254
+      ]
+    ],
+    "288": [
+      [
+        322.3511657714844,
+        393.9473571777344,
+        450.7979431152344,
+        800.9737548828125,
+        1.0
+      ],
+      [
+        818.7606811523438,
+        332.056640625,
+        963.3291625976562,
+        565.0505981445312,
+        0.9998786449432373
+      ],
+      [
+        1013.612060546875,
+        259.9841003417969,
+        1177.458984375,
+        815.8431396484375,
+        0.6988491415977478
+      ],
+      [
+        1455.8216552734375,
+        376.29638671875,
+        1595.1434326171875,
+        732.7853393554688,
+        0.04624670371413231
+      ]
+    ],
+    "300": [
+      [
+        621.918212890625,
+        238.0,
+        768.934814453125,
+        807.598876953125,
+        0.9999998807907104
+      ],
+      [
+        225.277587890625,
+        399.0677490234375,
+        353.82220458984375,
+        853.0584106445312,
+        0.9986904263496399
+      ],
+      [
+        868.496826171875,
+        251.79087829589844,
+        999.4766845703125,
+        665.1917114257812,
+        0.3805781602859497
+      ],
+      [
+        1455.5333251953125,
+        379.0162353515625,
+        1595.2691650390625,
+        729.5772705078125,
+        0.11893822252750397
+      ]
+    ],
+    "312": [
+      [
+        551.4367065429688,
+        297.5907897949219,
+        688.4520874023438,
+        788.0177001953125,
+        0.9999700784683228
+      ],
+      [
+        838.2227172851562,
+        286.3404235839844,
+        966.2400512695312,
+        629.8355712890625,
+        0.9997689127922058
+      ],
+      [
+        150.7657470703125,
+        430.59637451171875,
+        285.14166259765625,
+        846.8934326171875,
+        0.7212215662002563
+      ],
+      [
+        1455.463623046875,
+        376.0887756347656,
+        1594.97705078125,
+        728.999267578125,
+        0.09786760807037354
+      ],
+      [
+        1157.8558349609375,
+        447.02764892578125,
+        1278.2430419921875,
+        777.72314453125,
+        0.0015150272520259023
+      ]
+    ]
+  },
+  "results": {
+    "all": {
+      "operating": {
+        "image_count": 6,
+        "gt_count": 22,
+        "regular_gt_count": 22,
+        "crowd_region_count": 0,
+        "prediction_count": 16,
+        "ignored_prediction_count_at_50": 0,
+        "evaluated_prediction_count_at_50": 16,
+        "tp": 16,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.7272727272727273,
+        "f1": 0.8421052631578947,
+        "map50": 0.7227722772277227,
+        "map50_95": 0.2334295929592959,
+        "iou_threshold": 0.5,
+        "ap_recall_points": 101,
+        "ap_max_detections_per_image": 100,
+        "detections_exceeding_max_dets": 0,
+        "ap_by_iou": [
+          {
+            "iou": 0.5,
+            "ap": 0.7227722772277227,
+            "tp": 16,
+            "fp": 0,
+            "fn": 6,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.55,
+            "ap": 0.6051980198019802,
+            "tp": 14,
+            "fp": 2,
+            "fn": 8,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.6,
+            "ap": 0.41721672167216717,
+            "tp": 12,
+            "fp": 4,
+            "fn": 10,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.65,
+            "ap": 0.23161244695898156,
+            "tp": 9,
+            "fp": 7,
+            "fn": 13,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.7,
+            "ap": 0.23161244695898156,
+            "tp": 9,
+            "fp": 7,
+            "fn": 13,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.75,
+            "ap": 0.1188118811881188,
+            "tp": 6,
+            "fp": 10,
+            "fn": 16,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.8,
+            "ap": 0.0035360678925035354,
+            "tp": 1,
+            "fp": 15,
+            "fn": 21,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.85,
+            "ap": 0.0035360678925035354,
+            "tp": 1,
+            "fp": 15,
+            "fn": 21,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.9,
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 16,
+            "fn": 22,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.95,
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 16,
+            "fn": 22,
+            "ignored_prediction_count": 0
+          }
+        ],
+        "per_image": [
+          {
+            "image_id": 250,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 4,
+            "ignored_prediction_count": 0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          {
+            "image_id": 262,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 2,
+            "ignored_prediction_count": 0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2
+          },
+          {
+            "image_id": 275,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 2,
+            "ignored_prediction_count": 0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2
+          },
+          {
+            "image_id": 288,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 3,
+            "ignored_prediction_count": 0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 1
+          },
+          {
+            "image_id": 300,
+            "gt_count": 3,
+            "crowd_region_count": 0,
+            "prediction_count": 2,
+            "ignored_prediction_count": 0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 1
+          },
+          {
+            "image_id": 312,
+            "gt_count": 3,
+            "crowd_region_count": 0,
+            "prediction_count": 3,
+            "ignored_prediction_count": 0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          }
+        ],
+        "annotation_coverage": {
+          "regular_individual_annotations": 22,
+          "uncertain_crowd_regions": 0,
+          "images_with_crowd": 0,
+          "crowd_only_images": 0,
+          "negative_images": 0,
+          "images_excluded_due_to_crowd": 0,
+          "crowd_union_area_px": 0.0,
+          "total_image_area_px": 12441600.0,
+          "crowd_union_area_fraction": 0.0,
+          "per_image_area": [
+            {
+              "image_id": 250,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 262,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 275,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 288,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 300,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 312,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            }
+          ],
+          "labelable_individual_fraction": 1.0,
+          "labelable_fraction_reason": "No unresolved crowd regions are annotated; this describes the supplied labels, not hidden objects."
+        },
+        "crowd_policy": "COCO bbox: regular GT first, then intersection / detection-area overlap against crowd; multiple detections may be ignored by one crowd. Ignored predictions are neither TP nor FP, and crowd regions are not positive instances.",
+        "scope": "One-class bbox evaluation on labeled sampled frames. Metrics describe identifiable individuals; unresolved regions remain explicitly quantified and do not demonstrate successful detection.",
+        "empty_policy": "Undefined ratios/AP are null; no evaluable GT is not scored as perfect.",
+        "confusion_scope": "All emitted operating-threshold detections; no evaluator truncation. Explicit crowd matching still applies.",
+        "operating_detection_cap": null,
+        "ap_scope": "Operating-threshold diagnostic AP with a nontruncating per-image cap; these AP fields are not the low-floor COCO AP100 result. Use low_floor_ap for COCO AP100."
+      },
+      "low_floor_ap": {
+        "image_count": 6,
+        "gt_count": 22,
+        "regular_gt_count": 22,
+        "crowd_region_count": 0,
+        "prediction_count": 30,
+        "ignored_prediction_count_at_50": 0,
+        "evaluated_prediction_count_at_50": 30,
+        "tp": 18,
+        "fp": 12,
+        "fn": 4,
+        "precision": 0.6,
+        "recall": 0.8181818181818182,
+        "f1": 0.6923076923076923,
+        "map50": 0.7959295929592959,
+        "map50_95": 0.25468005133846716,
+        "iou_threshold": 0.5,
+        "ap_recall_points": 101,
+        "ap_max_detections_per_image": 100,
+        "detections_exceeding_max_dets": 0,
+        "ap_by_iou": [
+          {
+            "iou": 0.5,
+            "ap": 0.7959295929592959,
+            "tp": 18,
+            "fp": 12,
+            "fn": 4,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.55,
+            "ap": 0.6699211587825449,
+            "tp": 16,
+            "fp": 14,
+            "fn": 6,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.6,
+            "ap": 0.47350568390172354,
+            "tp": 14,
+            "fp": 16,
+            "fn": 8,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.65,
+            "ap": 0.24994761380899994,
+            "tp": 10,
+            "fp": 20,
+            "fn": 12,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.7,
+            "ap": 0.23161244695898156,
+            "tp": 9,
+            "fp": 21,
+            "fn": 13,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.75,
+            "ap": 0.1188118811881188,
+            "tp": 6,
+            "fp": 24,
+            "fn": 16,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.8,
+            "ap": 0.0035360678925035354,
+            "tp": 1,
+            "fp": 29,
+            "fn": 21,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.85,
+            "ap": 0.0035360678925035354,
+            "tp": 1,
+            "fp": 29,
+            "fn": 21,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.9,
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 30,
+            "fn": 22,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.95,
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 30,
+            "fn": 22,
+            "ignored_prediction_count": 0
+          }
+        ],
+        "per_image": [
+          {
+            "image_id": 250,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 5,
+            "ignored_prediction_count": 0,
+            "tp": 4,
+            "fp": 1,
+            "fn": 0
+          },
+          {
+            "image_id": 262,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 6,
+            "ignored_prediction_count": 0,
+            "tp": 3,
+            "fp": 3,
+            "fn": 1
+          },
+          {
+            "image_id": 275,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 6,
+            "ignored_prediction_count": 0,
+            "tp": 3,
+            "fp": 3,
+            "fn": 1
+          },
+          {
+            "image_id": 288,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 4,
+            "ignored_prediction_count": 0,
+            "tp": 3,
+            "fp": 1,
+            "fn": 1
+          },
+          {
+            "image_id": 300,
+            "gt_count": 3,
+            "crowd_region_count": 0,
+            "prediction_count": 4,
+            "ignored_prediction_count": 0,
+            "tp": 2,
+            "fp": 2,
+            "fn": 1
+          },
+          {
+            "image_id": 312,
+            "gt_count": 3,
+            "crowd_region_count": 0,
+            "prediction_count": 5,
+            "ignored_prediction_count": 0,
+            "tp": 3,
+            "fp": 2,
+            "fn": 0
+          }
+        ],
+        "annotation_coverage": {
+          "regular_individual_annotations": 22,
+          "uncertain_crowd_regions": 0,
+          "images_with_crowd": 0,
+          "crowd_only_images": 0,
+          "negative_images": 0,
+          "images_excluded_due_to_crowd": 0,
+          "crowd_union_area_px": 0.0,
+          "total_image_area_px": 12441600.0,
+          "crowd_union_area_fraction": 0.0,
+          "per_image_area": [
+            {
+              "image_id": 250,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 262,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 275,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 288,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 300,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 312,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            }
+          ],
+          "labelable_individual_fraction": 1.0,
+          "labelable_fraction_reason": "No unresolved crowd regions are annotated; this describes the supplied labels, not hidden objects."
+        },
+        "crowd_policy": "COCO bbox: regular GT first, then intersection / detection-area overlap against crowd; multiple detections may be ignored by one crowd. Ignored predictions are neither TP nor FP, and crowd regions are not positive instances.",
+        "scope": "One-class bbox evaluation on labeled sampled frames. Metrics describe identifiable individuals; unresolved regions remain explicitly quantified and do not demonstrate successful detection.",
+        "empty_policy": "Undefined ratios/AP are null; no evaluable GT is not scored as perfect.",
+        "ap_scope": "COCO-style 101-point bbox AP, maxDets=100, from proposals retained at the recorded low score floor."
+      }
+    },
+    "validation": {
+      "operating": {
+        "image_count": 6,
+        "gt_count": 22,
+        "regular_gt_count": 22,
+        "crowd_region_count": 0,
+        "prediction_count": 16,
+        "ignored_prediction_count_at_50": 0,
+        "evaluated_prediction_count_at_50": 16,
+        "tp": 16,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.7272727272727273,
+        "f1": 0.8421052631578947,
+        "map50": 0.7227722772277227,
+        "map50_95": 0.2334295929592959,
+        "iou_threshold": 0.5,
+        "ap_recall_points": 101,
+        "ap_max_detections_per_image": 100,
+        "detections_exceeding_max_dets": 0,
+        "ap_by_iou": [
+          {
+            "iou": 0.5,
+            "ap": 0.7227722772277227,
+            "tp": 16,
+            "fp": 0,
+            "fn": 6,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.55,
+            "ap": 0.6051980198019802,
+            "tp": 14,
+            "fp": 2,
+            "fn": 8,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.6,
+            "ap": 0.41721672167216717,
+            "tp": 12,
+            "fp": 4,
+            "fn": 10,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.65,
+            "ap": 0.23161244695898156,
+            "tp": 9,
+            "fp": 7,
+            "fn": 13,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.7,
+            "ap": 0.23161244695898156,
+            "tp": 9,
+            "fp": 7,
+            "fn": 13,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.75,
+            "ap": 0.1188118811881188,
+            "tp": 6,
+            "fp": 10,
+            "fn": 16,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.8,
+            "ap": 0.0035360678925035354,
+            "tp": 1,
+            "fp": 15,
+            "fn": 21,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.85,
+            "ap": 0.0035360678925035354,
+            "tp": 1,
+            "fp": 15,
+            "fn": 21,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.9,
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 16,
+            "fn": 22,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.95,
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 16,
+            "fn": 22,
+            "ignored_prediction_count": 0
+          }
+        ],
+        "per_image": [
+          {
+            "image_id": 250,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 4,
+            "ignored_prediction_count": 0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          {
+            "image_id": 262,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 2,
+            "ignored_prediction_count": 0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2
+          },
+          {
+            "image_id": 275,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 2,
+            "ignored_prediction_count": 0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2
+          },
+          {
+            "image_id": 288,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 3,
+            "ignored_prediction_count": 0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 1
+          },
+          {
+            "image_id": 300,
+            "gt_count": 3,
+            "crowd_region_count": 0,
+            "prediction_count": 2,
+            "ignored_prediction_count": 0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 1
+          },
+          {
+            "image_id": 312,
+            "gt_count": 3,
+            "crowd_region_count": 0,
+            "prediction_count": 3,
+            "ignored_prediction_count": 0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          }
+        ],
+        "annotation_coverage": {
+          "regular_individual_annotations": 22,
+          "uncertain_crowd_regions": 0,
+          "images_with_crowd": 0,
+          "crowd_only_images": 0,
+          "negative_images": 0,
+          "images_excluded_due_to_crowd": 0,
+          "crowd_union_area_px": 0.0,
+          "total_image_area_px": 12441600.0,
+          "crowd_union_area_fraction": 0.0,
+          "per_image_area": [
+            {
+              "image_id": 250,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 262,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 275,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 288,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 300,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 312,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            }
+          ],
+          "labelable_individual_fraction": 1.0,
+          "labelable_fraction_reason": "No unresolved crowd regions are annotated; this describes the supplied labels, not hidden objects."
+        },
+        "crowd_policy": "COCO bbox: regular GT first, then intersection / detection-area overlap against crowd; multiple detections may be ignored by one crowd. Ignored predictions are neither TP nor FP, and crowd regions are not positive instances.",
+        "scope": "One-class bbox evaluation on labeled sampled frames. Metrics describe identifiable individuals; unresolved regions remain explicitly quantified and do not demonstrate successful detection.",
+        "empty_policy": "Undefined ratios/AP are null; no evaluable GT is not scored as perfect.",
+        "confusion_scope": "All emitted operating-threshold detections; no evaluator truncation. Explicit crowd matching still applies.",
+        "operating_detection_cap": null,
+        "ap_scope": "Operating-threshold diagnostic AP with a nontruncating per-image cap; these AP fields are not the low-floor COCO AP100 result. Use low_floor_ap for COCO AP100."
+      },
+      "low_floor_ap": {
+        "image_count": 6,
+        "gt_count": 22,
+        "regular_gt_count": 22,
+        "crowd_region_count": 0,
+        "prediction_count": 30,
+        "ignored_prediction_count_at_50": 0,
+        "evaluated_prediction_count_at_50": 30,
+        "tp": 18,
+        "fp": 12,
+        "fn": 4,
+        "precision": 0.6,
+        "recall": 0.8181818181818182,
+        "f1": 0.6923076923076923,
+        "map50": 0.7959295929592959,
+        "map50_95": 0.25468005133846716,
+        "iou_threshold": 0.5,
+        "ap_recall_points": 101,
+        "ap_max_detections_per_image": 100,
+        "detections_exceeding_max_dets": 0,
+        "ap_by_iou": [
+          {
+            "iou": 0.5,
+            "ap": 0.7959295929592959,
+            "tp": 18,
+            "fp": 12,
+            "fn": 4,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.55,
+            "ap": 0.6699211587825449,
+            "tp": 16,
+            "fp": 14,
+            "fn": 6,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.6,
+            "ap": 0.47350568390172354,
+            "tp": 14,
+            "fp": 16,
+            "fn": 8,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.65,
+            "ap": 0.24994761380899994,
+            "tp": 10,
+            "fp": 20,
+            "fn": 12,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.7,
+            "ap": 0.23161244695898156,
+            "tp": 9,
+            "fp": 21,
+            "fn": 13,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.75,
+            "ap": 0.1188118811881188,
+            "tp": 6,
+            "fp": 24,
+            "fn": 16,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.8,
+            "ap": 0.0035360678925035354,
+            "tp": 1,
+            "fp": 29,
+            "fn": 21,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.85,
+            "ap": 0.0035360678925035354,
+            "tp": 1,
+            "fp": 29,
+            "fn": 21,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.9,
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 30,
+            "fn": 22,
+            "ignored_prediction_count": 0
+          },
+          {
+            "iou": 0.95,
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 30,
+            "fn": 22,
+            "ignored_prediction_count": 0
+          }
+        ],
+        "per_image": [
+          {
+            "image_id": 250,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 5,
+            "ignored_prediction_count": 0,
+            "tp": 4,
+            "fp": 1,
+            "fn": 0
+          },
+          {
+            "image_id": 262,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 6,
+            "ignored_prediction_count": 0,
+            "tp": 3,
+            "fp": 3,
+            "fn": 1
+          },
+          {
+            "image_id": 275,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 6,
+            "ignored_prediction_count": 0,
+            "tp": 3,
+            "fp": 3,
+            "fn": 1
+          },
+          {
+            "image_id": 288,
+            "gt_count": 4,
+            "crowd_region_count": 0,
+            "prediction_count": 4,
+            "ignored_prediction_count": 0,
+            "tp": 3,
+            "fp": 1,
+            "fn": 1
+          },
+          {
+            "image_id": 300,
+            "gt_count": 3,
+            "crowd_region_count": 0,
+            "prediction_count": 4,
+            "ignored_prediction_count": 0,
+            "tp": 2,
+            "fp": 2,
+            "fn": 1
+          },
+          {
+            "image_id": 312,
+            "gt_count": 3,
+            "crowd_region_count": 0,
+            "prediction_count": 5,
+            "ignored_prediction_count": 0,
+            "tp": 3,
+            "fp": 2,
+            "fn": 0
+          }
+        ],
+        "annotation_coverage": {
+          "regular_individual_annotations": 22,
+          "uncertain_crowd_regions": 0,
+          "images_with_crowd": 0,
+          "crowd_only_images": 0,
+          "negative_images": 0,
+          "images_excluded_due_to_crowd": 0,
+          "crowd_union_area_px": 0.0,
+          "total_image_area_px": 12441600.0,
+          "crowd_union_area_fraction": 0.0,
+          "per_image_area": [
+            {
+              "image_id": 250,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 262,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 275,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 288,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 300,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            },
+            {
+              "image_id": 312,
+              "crowd_union_area_px": 0.0,
+              "image_area_px": 2073600
+            }
+          ],
+          "labelable_individual_fraction": 1.0,
+          "labelable_fraction_reason": "No unresolved crowd regions are annotated; this describes the supplied labels, not hidden objects."
+        },
+        "crowd_policy": "COCO bbox: regular GT first, then intersection / detection-area overlap against crowd; multiple detections may be ignored by one crowd. Ignored predictions are neither TP nor FP, and crowd regions are not positive instances.",
+        "scope": "One-class bbox evaluation on labeled sampled frames. Metrics describe identifiable individuals; unresolved regions remain explicitly quantified and do not demonstrate successful detection.",
+        "empty_policy": "Undefined ratios/AP are null; no evaluable GT is not scored as perfect.",
+        "ap_scope": "COCO-style 101-point bbox AP, maxDets=100, from proposals retained at the recorded low score floor."
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Capping machine / adaptation study",
+  "roi": [
+    0.0,
+    0.22,
+    0.96,
+    0.58
+  ],
+  "line": {
+    "a": [
+      0.34,
+      0.25
+    ],
+    "b": [
+      0.34,
+      0.9
+    ],
+    "direction": 1,
+    "hysteresis": 0.008
+  },
+  "anchor": "center",
+  "detection_threshold": 0.05,
+  "input_size": 640,
+  "threads": 1,
+  "tracking": {
+    "max_lost_s": 0.8,
+    "min_hits": 2,
+    "high_threshold": 0.05,
+    "low_threshold": 0.1,
+    "max_center_distance": 80,
+    "implementation": "motion"
+  },
+  "counting": {
+    "max_gap_s": 0.8,
+    "id_switch_radius_px": 45,
+    "id_switch_window_s": 0.6
+  },
+  "source_credit": "Capping machine in action \u2014 Work With Sounds / La Fonderie \u2014 CC BY 3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "evaluation_scope": "Same-video environment adaptation; not an independent-line accuracy claim",
+  "detector_mode": "tiny5k",
+  "model_thresholds": {
+    "overflow": 0.2,
+    "standard": 0.15,
+    "yolox": 0.4,
+    "yolox_finetuned": 0.15,
+    "opencv": 0.35
+  },
+  "model_paths": {
+    "tiny5k": "models/v3/cnn_dense4.bin"
+  },
+  "start_s": 0,
+  "end_s": 12.72,
+  "write_video": false,
+  "record_tracking_detections": true,
+  "timing_scope": "Validation observations; may overlap training and are not a controlled speed benchmark"
+}

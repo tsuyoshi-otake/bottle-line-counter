@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "real_processor": true,
+  "mock_detector_used": false,
+  "transport": "FastAPI/Starlette TestClient with the actual background video-processing job",
+  "browser_ui_tested": false,
+  "physical_smartphone_tested": false,
+  "configuration_endpoint_status": 200,
+  "exposed_modes": [
+    "tiny5k",
+    "tiny5k_features",
+    "opencv"
+  ],
+  "job_status": "completed",
+  "processed_frames": 517,
+  "total_count": 4,
+  "events": 4,
+  "csv_rows": 4,
+  "model_bytes": 4422,
+  "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
+  "exports": {
+    "csv": {
+      "bytes": 530,
+      "sha256": "68d46e3e84cd58290be4cb9bcaa93e5d1254bca6ce347ff33d010eb864c4ac6c"
+    },
+    "json": {
+      "bytes": 1830464,
+      "sha256": "c7bc1f5ba9067049ef618c8b3992e4525e55a6a236f59e81dc78fb2c5fdfe66f"
+    },
+    "mp4": {
+      "bytes": 8247190,
+      "sha256": "fc180c872b9359a159def8af6cc5e7dddd9824e69e3bb38a8f59ab4154f09729"
+    }
+  },
+  "output_directory": "demo/v3/primary"
+}

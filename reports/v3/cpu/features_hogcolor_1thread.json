@@ -1,0 +1,305 @@
+{
+  "mode": "tiny5k_features",
+  "model_name": "Tiny5K / learned HOG + color",
+  "status": "measured",
+  "date_local": "2027-01-01",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "visible_cpu_count": 9,
+  "threads": 1,
+  "threads_requested": 1,
+  "opencv_threads": 1,
+  "batch_size": 1,
+  "precision": "FP32 learned linear coefficients; OpenCV HOG FP32; integral-image accumulation FP64",
+  "input_shapes": [
+    [
+      1,
+      3,
+      64,
+      32
+    ]
+  ],
+  "source_size": [
+    1920,
+    1080
+  ],
+  "config": {
+    "name": "Capping machine / adaptation study",
+    "roi": [
+      0.0,
+      0.22,
+      0.96,
+      0.58
+    ],
+    "line": {
+      "a": [
+        0.34,
+        0.25
+      ],
+      "b": [
+        0.34,
+        0.9
+      ],
+      "direction": 1,
+      "hysteresis": 0.008
+    },
+    "anchor": "center",
+    "detection_threshold": 0.6000000238418579,
+    "input_size": 640,
+    "threads": 1,
+    "tracking": {
+      "max_lost_s": 0.8,
+      "min_hits": 2,
+      "high_threshold": 0.6000000238418579,
+      "low_threshold": 0.1,
+      "max_center_distance": 80,
+      "implementation": "motion"
+    },
+    "counting": {
+      "max_gap_s": 0.8,
+      "id_switch_radius_px": 45,
+      "id_switch_window_s": 0.6
+    },
+    "source_credit": "Capping machine in action \u2014 Work With Sounds / La Fonderie \u2014 CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evaluation_scope": "Known same-recording development regression; not independent factory validation",
+    "detector_mode": "tiny5k_features",
+    "model_thresholds": {
+      "tiny5k_features": 0.6000000238418579
+    },
+    "model_paths": {
+      "tiny5k_features": "models/v3/calibrated/features_hogcolor.bin"
+    },
+    "write_video": true,
+    "record_tracking_detections": true,
+    "timing_scope": "Validation observations; may overlap training and are not a controlled speed benchmark",
+    "v3_calibration": "reports/v3/validation/features_hogcolor_calibration.json"
+  },
+  "config_path": "configs/v3/candidates/features_hogcolor.json",
+  "config_file_sha256": "2654fcd453575457336f4ba905f2e5d19afd8004450bbb31949708ab8d2d79ad",
+  "source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+  "source_frame_range": [
+    0,
+    104
+  ],
+  "training_frames_only": true,
+  "test_frames_read": 0,
+  "warmup_frames": 5,
+  "measured_frames": 100,
+  "initialization_seconds": 0.0014046110009076074,
+  "inference_fps": 3.1665540393158746,
+  "mean_inference_ms": 315.8007056200586,
+  "p50_inference_ms": 308.4662045002915,
+  "p95_inference_ms": 366.58579514969455,
+  "mean_detector_ms": 315.02986405004776,
+  "per_frame_ms": [
+    300.1795039999706,
+    296.6436030001205,
+    358.3108720013115,
+    330.71806999942055,
+    296.2734440006898,
+    283.6145020010008,
+    295.427822999045,
+    312.08666499878746,
+    365.6803209996724,
+    306.63668700071867,
+    302.66678600310115,
+    298.80824299834785,
+    297.05673799981014,
+    298.5582830006024,
+    301.2179469988041,
+    314.7716389976267,
+    283.51224300058675,
+    302.54038700149977,
+    312.7312719989277,
+    285.06343299886794,
+    296.8403449995094,
+    306.5172060014447,
+    317.7882050003973,
+    285.2481429981708,
+    295.656570000574,
+    306.9463660031033,
+    292.80575400116504,
+    397.4796629991033,
+    354.83239099994535,
+    360.12231600034283,
+    339.1357779983082,
+    318.2041719992412,
+    309.9733980016026,
+    403.8452159984445,
+    383.7898040001164,
+    281.87673299908056,
+    300.9197169994877,
+    292.9301359981764,
+    320.48690500232624,
+    300.31860199960647,
+    296.8649569993431,
+    498.0877939997299,
+    317.1259810005722,
+    302.2881610013428,
+    311.84500200106413,
+    318.1188660018961,
+    296.1225740000373,
+    317.87611300023855,
+    411.8910799988953,
+    320.5044650021591,
+    351.57107499981066,
+    315.5311190021166,
+    306.80495599881397,
+    308.5604890002287,
+    332.5295709983038,
+    323.6517539990018,
+    313.92567600050825,
+    303.14456799897016,
+    292.26639099942986,
+    322.01988200176856,
+    315.7805279988679,
+    294.6083200004068,
+    311.09047600330086,
+    303.1236240021826,
+    341.9654029967205,
+    314.05788399933954,
+    322.79484199898434,
+    360.14445799810346,
+    305.1541029999498,
+    322.06802400105516,
+    307.5769940005557,
+    308.3719200003543,
+    306.3861119990179,
+    302.04506700101774,
+    309.565596999164,
+    317.1111019983073,
+    312.7936250020866,
+    303.8293310019071,
+    320.7072840014007,
+    307.6447509993159,
+    323.4413799982576,
+    283.59222099970793,
+    292.4010639981134,
+    295.20158100058325,
+    293.352455002605,
+    283.95346799879917,
+    318.87137000012444,
+    319.9564200003806,
+    304.5363439996436,
+    292.5088310003048,
+    313.7622350004676,
+    293.81269000077737,
+    302.43461200007005,
+    316.8331679989933,
+    323.7347369977215,
+    323.2783150015166,
+    336.8348080002761,
+    291.2258060023305,
+    323.5861159992055,
+    290.9871400006523
+  ],
+  "peak_rss_bytes": 215453696,
+  "gpu": null,
+  "gpu_measured": false,
+  "model_size_bytes": 4156,
+  "model_sha256": "6903c9edd235d83d9d30faa5fa411726f1e73b8b9213b8436e99de5187152e5c",
+  "scope": "Preprocess + detection + postprocess + tracking + count; excludes decode, initialization, metrics, rendering and encoding.",
+  "memory_scope": "Whole fresh worker process RSS, including runtime and decoder; not model-only memory.",
+  "model_path": "models/v3/calibrated/features_hogcolor.bin",
+  "shared_host_caveat": "Other users and host scheduling are outside the experiment control; compare this paired batch, not best historical numbers.",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "opencv": "5.1.0"
+  },
+  "native_threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libopenblas",
+      "filepath": "opencv_python_headless.libs/libopenblasp-r0-59ffcd50.3.15.so",
+      "version": "0.3.15",
+      "threading_layer": "pthreads",
+      "architecture": "Prescott"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ],
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "last_frame_multiscale_preprocess_shapes": [
+    [
+      1,
+      3,
+      275,
+      531
+    ],
+    [
+      1,
+      3,
+      161,
+      476
+    ],
+    [
+      1,
+      3,
+      150,
+      449
+    ],
+    [
+      1,
+      3,
+      254,
+      481
+    ],
+    [
+      1,
+      3,
+      151,
+      432
+    ],
+    [
+      1,
+      3,
+      142,
+      407
+    ],
+    [
+      1,
+      3,
+      236,
+      441
+    ],
+    [
+      1,
+      3,
+      143,
+      395
+    ],
+    [
+      1,
+      3,
+      135,
+      373
+    ]
+  ],
+  "input_shape_scope": "input_shapes lists feature windows; last_frame_multiscale_preprocess_shapes lists all resized frame scales actually processed"
+}

@@ -1,0 +1,203 @@
+{
+  "protocol": "configs/v3/protocol.json",
+  "protocol_sha256": "b43d0f13f4006b9ee50240a3ab0415ee000317f2d3dde2dc968e4a3049ff78d9",
+  "purpose": "Prospective frozen order for known full-recording regression gate",
+  "v3_full_recording_results_consulted": false,
+  "known_data_is_not_independent": true,
+  "audits_reviewed_before_ranking": [
+    {
+      "path": "reports/v3/audit/cnn_dw8_audit.json",
+      "sha256": "40ba738a32acf20242ccc2c5de373cff0a58592835dea84f852bedbddeb166db"
+    },
+    {
+      "path": "reports/v3/audit/cnn_power8_audit.json",
+      "sha256": "c4eb88f350a134ab6f4e1e0ef942862e77b51c7065a1ea2bb91a9c07761aa8e7"
+    },
+    {
+      "path": "reports/v3/audit/cnn_dense4_audit.json",
+      "sha256": "b3f7142c3815d76ffcf1de82601fd90393e36d887818e95bbaa15e7c87fe3a99"
+    },
+    {
+      "path": "reports/v3/audit/features_hog_audit.json",
+      "sha256": "5c1e6f4dd8f5628f98f33e0350f21067a51470684356f0010c9d6c65bbb9c796"
+    },
+    {
+      "path": "reports/v3/audit/features_hogcolor_audit.json",
+      "sha256": "52e5d17d5a159ea4986b1d20deecaaf546e821885895fa939d6ac206a036cd19"
+    }
+  ],
+  "input_sha256": {
+    "reports/v3/validation/cnn_dw8_calibration.json": "b4285b7eceef77a6e0c8c831aac4f128c43a310e0106f70e94b470afa20a1798",
+    "reports/v3/validation/cnn_dw8_images.json": "9293680a008ff7cdf0c911b60ca9d8e252ea21ef979cd451468f9695848b499d",
+    "reports/v3/cpu/cnn_dw8_1thread.json": "0959d1fd6fd188d0fb98d798b3213edbf17e789d154f245eb2288d10278fadcc",
+    "configs/v3/candidates/cnn_dw8.json": "527969bca452f7afff36317b1fe28b4750ec54e61cfd81bf4111b2add746de02",
+    "models/v3/calibrated/cnn_dw8.bin": "9d28eb11b3faada4ffbae48536d72d1ef47c2ece78d83a3a3bbe00f5dbc2b762",
+    "reports/v3/validation/cnn_power8_calibration.json": "5c3329a1cebb4c4164b7069c06ebe1c54b4ea54a3ca97b273717a24137321acc",
+    "reports/v3/validation/cnn_power8_images.json": "b61ba2a751049ba132650df7e41519b0a8625c0c844a51b774732153ff0de6e2",
+    "reports/v3/cpu/cnn_power8_1thread.json": "9ea01942a5a3c320524feefa135927bf1b030715212e5611eb069aa27cb19432",
+    "configs/v3/candidates/cnn_power8.json": "f304f87dcebf747700e4d5b57e4309c65d5c559fc46dc87e4dc800fd387c8e63",
+    "models/v3/calibrated/cnn_power8.bin": "7c19709504442ac827510dc31c9950c4be70f851a8110cd6d2f4d7cdfd87910a",
+    "reports/v3/validation/cnn_dense4_calibration.json": "c6c1877f280fb6ff01533db5262d0d9f508f02ccdf6fb36042b99c2ed23ddf27",
+    "reports/v3/validation/cnn_dense4_images.json": "44a5021b785c32f606b86db4150fcb2f5df6a951b2a436b70fb0fc8e76e0f941",
+    "reports/v3/cpu/cnn_dense4_1thread.json": "e24bced0ae44dfe90f1b3d82d16e152799651ca2d7f41c534fc5ad54c1e350fa",
+    "configs/v3/candidates/cnn_dense4.json": "4d44a4e07e514eb613234b764abf13751469848c954b949e984236040d924999",
+    "models/v3/calibrated/cnn_dense4.bin": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
+    "reports/v3/validation/features_hog_calibration.json": "554c55a8e8fa3e751ea6817e5ab23fabd0c867edbce17ee77c677f6b4ae51555",
+    "reports/v3/validation/features_hog_images.json": "ef51fdd5265402ded2cefde0402733532b97359d37a16641eef7fe7920faab04",
+    "reports/v3/cpu/features_hog_1thread.json": "a6fb9803323681c1464590385937fea6994c024337dd666597d5c11e672c5367",
+    "configs/v3/candidates/features_hog.json": "b5fc32d5de9a98905341ea242826bac713d91366b3dad1bcfc41b071bfaaa4f3",
+    "models/v3/calibrated/features_hog.bin": "87413bf3faf5a6e13841c30c891b73553965d279c8adb948eae54e5c62b1a52b",
+    "reports/v3/validation/features_hogcolor_calibration.json": "798f476a684b523c440b107f0b46347fa317732f7c6efbb904815933bfbc7699",
+    "reports/v3/validation/features_hogcolor_images.json": "85ee9372f53092a25285c07b39411b74e0eff3756c8b7557963c96aea5499cdb",
+    "reports/v3/cpu/features_hogcolor_1thread.json": "7e55724a8db7babd139ac27ffca1e948460d277c8403c28a267ee763159b6f4c",
+    "configs/v3/candidates/features_hogcolor.json": "2654fcd453575457336f4ba905f2e5d19afd8004450bbb31949708ab8d2d79ad",
+    "models/v3/calibrated/features_hogcolor.bin": "6903c9edd235d83d9d30faa5fa411726f1e73b8b9213b8436e99de5187152e5c"
+  },
+  "ranking": [
+    {
+      "candidate_id": "cnn_dense4",
+      "mode": "tiny5k",
+      "model_name": "Tiny5K dense int4",
+      "config_path": "configs/v3/candidates/cnn_dense4.json",
+      "model_path": "models/v3/calibrated/cnn_dense4.bin",
+      "model_bytes": 4422,
+      "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
+      "validation": {
+        "requested_threshold": 0.35,
+        "threshold": 0.3499999940395355,
+        "implementation": "motion",
+        "event_f1": 1.0,
+        "event_tp": 2,
+        "event_fp": 0,
+        "event_fn": 0,
+        "ground_truth_count": 2,
+        "predicted_count": 2,
+        "absolute_count_error": 0,
+        "detection_f1": 0.926829268292683,
+        "detection_tp": 19,
+        "detection_fp": 0,
+        "detection_fn": 3
+      },
+      "validation_ap50": 0.9504950495049505,
+      "validation_ap50_95": 0.5166937120344226,
+      "cpu_1thread_fps": 70.96511856692284,
+      "rank": 1
+    },
+    {
+      "candidate_id": "features_hogcolor",
+      "mode": "tiny5k_features",
+      "model_name": "Tiny5K / learned HOG + color",
+      "config_path": "configs/v3/candidates/features_hogcolor.json",
+      "model_path": "models/v3/calibrated/features_hogcolor.bin",
+      "model_bytes": 4156,
+      "model_sha256": "6903c9edd235d83d9d30faa5fa411726f1e73b8b9213b8436e99de5187152e5c",
+      "validation": {
+        "requested_threshold": 0.6,
+        "threshold": 0.6000000238418579,
+        "implementation": "motion",
+        "event_f1": 1.0,
+        "event_tp": 2,
+        "event_fp": 0,
+        "event_fn": 0,
+        "ground_truth_count": 2,
+        "predicted_count": 2,
+        "absolute_count_error": 0,
+        "detection_f1": 0.8421052631578947,
+        "detection_tp": 16,
+        "detection_fp": 0,
+        "detection_fn": 6
+      },
+      "validation_ap50": 0.7959295929592959,
+      "validation_ap50_95": 0.25468005133846716,
+      "cpu_1thread_fps": 3.1665540393158746,
+      "rank": 2
+    },
+    {
+      "candidate_id": "cnn_dw8",
+      "mode": "tiny5k",
+      "model_name": "Tiny5K depthwise int8",
+      "config_path": "configs/v3/candidates/cnn_dw8.json",
+      "model_path": "models/v3/calibrated/cnn_dw8.bin",
+      "model_bytes": 4408,
+      "model_sha256": "9d28eb11b3faada4ffbae48536d72d1ef47c2ece78d83a3a3bbe00f5dbc2b762",
+      "validation": {
+        "requested_threshold": 0.3,
+        "threshold": 0.30000001192092896,
+        "implementation": "motion",
+        "event_f1": 1.0,
+        "event_tp": 2,
+        "event_fp": 0,
+        "event_fn": 0,
+        "ground_truth_count": 2,
+        "predicted_count": 2,
+        "absolute_count_error": 0,
+        "detection_f1": 0.8421052631578947,
+        "detection_tp": 16,
+        "detection_fp": 0,
+        "detection_fn": 6
+      },
+      "validation_ap50": 0.7227722772277227,
+      "validation_ap50_95": 0.4211291843470061,
+      "cpu_1thread_fps": 71.58996353705969,
+      "rank": 3
+    },
+    {
+      "candidate_id": "features_hog",
+      "mode": "tiny5k_features",
+      "model_name": "Tiny5K / learned HOG",
+      "config_path": "configs/v3/candidates/features_hog.json",
+      "model_path": "models/v3/calibrated/features_hog.bin",
+      "model_bytes": 3772,
+      "model_sha256": "87413bf3faf5a6e13841c30c891b73553965d279c8adb948eae54e5c62b1a52b",
+      "validation": {
+        "requested_threshold": 0.15,
+        "threshold": 0.15000000596046448,
+        "implementation": "motion",
+        "event_f1": 1.0,
+        "event_tp": 2,
+        "event_fp": 0,
+        "event_fn": 0,
+        "ground_truth_count": 2,
+        "predicted_count": 2,
+        "absolute_count_error": 0,
+        "detection_f1": 0.5660377358490566,
+        "detection_tp": 15,
+        "detection_fp": 16,
+        "detection_fn": 7
+      },
+      "validation_ap50": 0.5505397792526505,
+      "validation_ap50_95": 0.19455412903927755,
+      "cpu_1thread_fps": 3.0202906969925083,
+      "rank": 4
+    },
+    {
+      "candidate_id": "cnn_power8",
+      "mode": "tiny5k",
+      "model_name": "Tiny5K power64 int8",
+      "config_path": "configs/v3/candidates/cnn_power8.json",
+      "model_path": "models/v3/calibrated/cnn_power8.bin",
+      "model_bytes": 4540,
+      "model_sha256": "7c19709504442ac827510dc31c9950c4be70f851a8110cd6d2f4d7cdfd87910a",
+      "validation": {
+        "requested_threshold": 0.4,
+        "threshold": 0.4000000059604645,
+        "implementation": "motion",
+        "event_f1": 0.8,
+        "event_tp": 2,
+        "event_fp": 1,
+        "event_fn": 0,
+        "ground_truth_count": 2,
+        "predicted_count": 3,
+        "absolute_count_error": 1,
+        "detection_f1": 0.8108108108108109,
+        "detection_tp": 15,
+        "detection_fp": 0,
+        "detection_fn": 7
+      },
+      "validation_ap50": 0.7262090550140285,
+      "validation_ap50_95": 0.3991098620893694,
+      "cpu_1thread_fps": 72.47653569780425,
+      "rank": 5
+    }
+  ]
+}

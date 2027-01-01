@@ -1,0 +1,625 @@
+{
+  "info": {
+    "description": "Source-only assistant visual GT for a single-video environment-adaptation demonstration; not an independent-video benchmark.",
+    "source": "data/raw/capping.webm",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+    "source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+    "reviewer": "independent visual review by assistant; not dual-human certified",
+    "date_created": "2027-01-01",
+    "annotation_policy": "Tight axis-aligned envelope around unambiguously visible pixels of each bottle, including its cap when visible. Enclose disconnected visible regions across rail occlusion; do not infer invisible bottle bottoms behind the capping machine. Under the capping head, only the visible neck/shoulders may be labeled. When the head obscures the cap, use the top of the clear visible neck. Clip bottles at image boundaries, retain these difficult examples, and omit completely invisible individuals. Silver machine reflections are not additional bottles. Approximate manual edge uncertainty is 5-10 px; no segmentation mask is claimed.",
+    "model_predictions_consulted": false,
+    "frame_rate": 25,
+    "width": 1920,
+    "height": 1080,
+    "limitations": [
+      "One continuous 20.689-second source video; the same physical bottles appear in several temporal splits.",
+      "Four physical bottles and four line-crossing events in the whole video; the test window contains one crossing only.",
+      "Single assistant visual annotation, not independent dual-human adjudication.",
+      "Sparse 2-fps-style bbox sampling is suitable for sampled detection evaluation, not full-frame MOTA/IDF1/HOTA validation.",
+      "About 0.04-second event timing uncertainty; about 5-10 pixel bbox edge uncertainty."
+    ],
+    "split_decision": {
+      "basis": "Source-only examination showed the originally proposed t>=17s test window contained zero line-crossing events. The temporal split was fixed before model training, validation or threshold tuning to retain positive events and an empty-line tail.",
+      "train": "0 <= t < 9.0",
+      "validation": "9.8 <= t <= 12.7",
+      "test": "13.5 <= t < 20.689",
+      "embargo": "9.0 <= t < 9.8 and 12.7 < t < 13.5",
+      "independent_video": false,
+      "identity_disjoint": false
+    }
+  },
+  "licenses": [
+    {
+      "id": 1,
+      "name": "CC BY 3.0 source video; derived review images retain attribution requirements",
+      "url": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  ],
+  "images": [
+    {
+      "id": 338,
+      "file_name": "data/annotations/gt_review/full_frame_0338.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 338,
+      "timestamp": 13.52,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "57388abe322604ddfbc99fb53b79b8fdbb819132db60a67cc884d50b255e23b7",
+      "license": 1
+    },
+    {
+      "id": 350,
+      "file_name": "data/annotations/gt_review/full_frame_0350.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 350,
+      "timestamp": 14.0,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "d27b7748c23b7c8b51de99b9d46b6c2de06e0614480683c2236437a0b1a7ce8b",
+      "license": 1
+    },
+    {
+      "id": 362,
+      "file_name": "data/annotations/gt_review/full_frame_0362.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 362,
+      "timestamp": 14.48,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "0b4787097ea399c5d80b18a41e49efa6db7973fbba9ff5bcb51da89f8ac9f068",
+      "license": 1
+    },
+    {
+      "id": 375,
+      "file_name": "data/annotations/gt_review/full_frame_0375.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 375,
+      "timestamp": 15.0,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "57a2f0e323fda7185ea055f78d9bb74aa1391454746aa155ae559d42eb720e2f",
+      "license": 1
+    },
+    {
+      "id": 388,
+      "file_name": "data/annotations/gt_review/full_frame_0388.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 388,
+      "timestamp": 15.52,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "15a57cb6dd07bd83cd54075d6a69df0b0a131cc1dc294db8b465356566ff110a",
+      "license": 1
+    },
+    {
+      "id": 400,
+      "file_name": "data/annotations/gt_review/full_frame_0400.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 400,
+      "timestamp": 16.0,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "e344ccde2d097dec321766b2f3ab32f319f5eac332098c4620176c237210e780",
+      "license": 1
+    },
+    {
+      "id": 412,
+      "file_name": "data/annotations/gt_review/full_frame_0412.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 412,
+      "timestamp": 16.48,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "556ff0308d80a0efae65bf73915bab71d61c47e2c9f03d28a869c80cd048efbf",
+      "license": 1
+    },
+    {
+      "id": 425,
+      "file_name": "data/annotations/gt_review/full_frame_0425.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 425,
+      "timestamp": 17.0,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "1ff77f6b4910e60f693cad29a2c1847ba9d9ec87ccadd0732877b4511aaa1d05",
+      "license": 1
+    },
+    {
+      "id": 438,
+      "file_name": "data/annotations/gt_review/full_frame_0438.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 438,
+      "timestamp": 17.52,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "aeaf427ad2bf81194958d00c28a80b114355f239693ab7fe0989a6b873264dc2",
+      "license": 1
+    },
+    {
+      "id": 450,
+      "file_name": "data/annotations/gt_review/full_frame_0450.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 450,
+      "timestamp": 18.0,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "52f9702bb211abf451d1e02df1ee58025c95612a3a8b53c2d0d5f605ea43b953",
+      "license": 1
+    },
+    {
+      "id": 462,
+      "file_name": "data/annotations/gt_review/full_frame_0462.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 462,
+      "timestamp": 18.48,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "8493c012cb284b936306f00cd704e409e86fa2c2705dd3a716f17e7ae5715842",
+      "license": 1
+    },
+    {
+      "id": 475,
+      "file_name": "data/annotations/gt_review/full_frame_0475.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 475,
+      "timestamp": 19.0,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "fa67aa79c035568882dde85936739766400fe5fd3a694521822a4bb5776eb549",
+      "license": 1
+    },
+    {
+      "id": 488,
+      "file_name": "data/annotations/gt_review/full_frame_0488.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 488,
+      "timestamp": 19.52,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "ccddffcd6924baa79dcbbc9d6c60fe52b2f02e334f05ed2ee174de7561e65556",
+      "license": 1
+    },
+    {
+      "id": 500,
+      "file_name": "data/annotations/gt_review/full_frame_0500.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 500,
+      "timestamp": 20.0,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "30720b24351d03e138bc816f79a5a1571b06db356899a60a85df75e6b44b50e4",
+      "license": 1
+    },
+    {
+      "id": 512,
+      "file_name": "data/annotations/gt_review/full_frame_0512.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 512,
+      "timestamp": 20.48,
+      "split": "test",
+      "source_video": "capping.webm",
+      "sha256": "4e4036418be6ad057ca2fd9ee2dc24c9f8d640bc84f8fc4201dd7310b6ebcab1",
+      "license": 1
+    }
+  ],
+  "annotations": [
+    {
+      "id": 23,
+      "image_id": 338,
+      "category_id": 1,
+      "bbox": [
+        0,
+        305,
+        138,
+        544
+      ],
+      "area": 75072,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": true,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 24,
+      "image_id": 338,
+      "category_id": 1,
+      "bbox": [
+        362,
+        315,
+        149,
+        537
+      ],
+      "area": 80013,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": false,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 25,
+      "image_id": 338,
+      "category_id": 1,
+      "bbox": [
+        845,
+        326,
+        128,
+        220
+      ],
+      "area": 28160,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": false,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 26,
+      "image_id": 350,
+      "category_id": 1,
+      "bbox": [
+        0,
+        488,
+        64,
+        360
+      ],
+      "area": 23040,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": true,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 27,
+      "image_id": 350,
+      "category_id": 1,
+      "bbox": [
+        274,
+        311,
+        164,
+        538
+      ],
+      "area": 88232,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": false,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 28,
+      "image_id": 350,
+      "category_id": 1,
+      "bbox": [
+        698,
+        305,
+        157,
+        495
+      ],
+      "area": 77715,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": false,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 29,
+      "image_id": 362,
+      "category_id": 1,
+      "bbox": [
+        190,
+        308,
+        168,
+        543
+      ],
+      "area": 91224,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": false,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 30,
+      "image_id": 362,
+      "category_id": 1,
+      "bbox": [
+        588,
+        318,
+        147,
+        533
+      ],
+      "area": 78351,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": false,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 31,
+      "image_id": 375,
+      "category_id": 1,
+      "bbox": [
+        98,
+        307,
+        175,
+        543
+      ],
+      "area": 95025,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": false,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 32,
+      "image_id": 375,
+      "category_id": 1,
+      "bbox": [
+        501,
+        316,
+        149,
+        535
+      ],
+      "area": 79715,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": false,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 33,
+      "image_id": 388,
+      "category_id": 1,
+      "bbox": [
+        0,
+        304,
+        173,
+        548
+      ],
+      "area": 94804,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": true,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 34,
+      "image_id": 388,
+      "category_id": 1,
+      "bbox": [
+        405,
+        313,
+        153,
+        539
+      ],
+      "area": 82467,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": false,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 35,
+      "image_id": 400,
+      "category_id": 1,
+      "bbox": [
+        0,
+        391,
+        91,
+        460
+      ],
+      "area": 41860,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": true,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 36,
+      "image_id": 400,
+      "category_id": 1,
+      "bbox": [
+        316,
+        312,
+        161,
+        542
+      ],
+      "area": 87262,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": false,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 37,
+      "image_id": 412,
+      "category_id": 1,
+      "bbox": [
+        225,
+        310,
+        167,
+        540
+      ],
+      "area": 90180,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": false,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 38,
+      "image_id": 425,
+      "category_id": 1,
+      "bbox": [
+        128,
+        306,
+        179,
+        545
+      ],
+      "area": 97555,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": false,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 39,
+      "image_id": 438,
+      "category_id": 1,
+      "bbox": [
+        33,
+        303,
+        181,
+        546
+      ],
+      "area": 98826,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": false,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    },
+    {
+      "id": 40,
+      "image_id": 450,
+      "category_id": 1,
+      "bbox": [
+        0,
+        302,
+        126,
+        547
+      ],
+      "area": 68922,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "truncated": true,
+        "box_type": "visible_envelope",
+        "review_method": "manual_source_frame_inspection"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "bottle",
+      "supercategory": "product"
+    }
+  ]
+}

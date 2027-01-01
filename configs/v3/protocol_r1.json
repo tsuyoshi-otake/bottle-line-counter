@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "bottle-line-counter-v3-5000B",
+  "revision": 1,
+  "recorded_date": "2027-01-01",
+  "date_basis": "Asia/Tokyo client context",
+  "status": "Protocol fixed before this audit examines v3 candidate accuracy or full-recording passage results.",
+  "v3_candidate_results_consulted": false,
+  "purpose": "A genuine standalone detector payload of at most 5000 decimal bytes, with honest same-recording development evaluation.",
+  "size_budget": {
+    "max_model_bytes": 5000,
+    "unit": "bytes",
+    "kib_conversion_not_used": true,
+    "comparison": "0 < actual file byte length <= 5000",
+    "artifact_count": 1,
+    "artifact_format": "Single .bin consumed by the detector loader; codec format is audited separately.",
+    "counted_components": [
+      "all learned weights and generated-basis seeds",
+      "quantization scales, zero points, codebooks and biases",
+      "model architecture/input/preprocessing settings",
+      "candidate-specific decoding, anchor, size, NMS or correction settings",
+      "calibrated score/decision thresholds",
+      "header, format/version IDs, checksum and reserved/padding bytes"
+    ],
+    "separately_reported_components": [
+      "general runtime/decoder source bytes",
+      "Python/native runtime and third-party library bytes/versions",
+      "user ROI, measurement line, and unchanged motion-tracker/environment config bytes",
+      "decoded coefficient buffers, fixed runtime lookup tables, image buffers and peak RSS",
+      "training-only teachers, checkpoints and training dependencies"
+    ],
+    "forbidden_exclusions": [
+      "learned or model-specific tables placed in code/config instead of the bin",
+      "extra pretrained inference model, teacher, background template, calibration file or lookup cache not derivable from the bin and live input",
+      "cached predictions keyed by frame index, timestamp or image hash",
+      "measuring only weights while omitting headers/calibration",
+      "using ZIP/archive size instead of the actual detector-loaded payload"
+    ],
+    "internal_compression": "Allowed if the loaded bin itself is within budget and reconstructs all model-specific information without an external dictionary or learned table. Expanded RAM is reported separately.",
+    "generic_runtime_constants": "General mathematical/algorithmic constants independent of the learned candidate may remain in runtime code. Candidate-specific or fitted constants must be encoded in the bin.",
+    "external_sidecar": "Audit-only JSON may describe provenance/layout but must not supply any parameter needed for inference."
+  },
+  "reference_boundary": {
+    "repository": "https://github.com/tsuyoshi-otake/tiny-vision",
+    "inspected_commit": "22179cf1294d43735d3740f19be1830d4cdf4f42",
+    "readme_sha256": "1aa2dd64b46ff55f7435550691ea9ed9cf4fa645de60fb3f84bbef4ec0def22e",
+    "model": {
+      "path": "release/vision-5k-v26.bin",
+      "measured_bytes": 5000,
+      "sha256": "5ad092b354779437e79cf725d6ab9710379a028a910933ea8420e8c8d498fb27"
+    },
+    "javascript": {
+      "path": "release/tiny-vision-5k-v26.1.js",
+      "measured_bytes": 200104,
+      "sha256": "23b35fab16335b53b765bffd4cc42c3d06aad0343946e6a2a3f82c4845b33792"
+    },
+    "standalone_html": {
+      "path": "release/tiny-vision-5k-v26.1.html",
+      "measured_bytes": 276917,
+      "sha256": "3cff38c75b2b05e05cf6d24a8d6126ae15b1cd6eefc5f6bfba62901cc42f09e2"
+    },
+    "readme_declared_breakdown_bytes": {
+      "weights_coefficients": 4815,
+      "decision_settings": 168,
+      "headers_identifiers_checksums": 16,
+      "reserved": 1
+    },
+    "readme_declared_runtime_table_bytes": 10280,
+    "scope": "Reference boundary only. No upstream code, model bytes or training imagery is copied; person-detection results do not transfer to this bottle task."
+  },
+  "data": {
+    "source": {
+      "path": "data/raw/capping.webm",
+      "sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088"
+    },
+    "source_license": "CC-BY-3.0",
+    "source_author": "Work With Sounds / La Fonderie",
+    "training": {
+      "path": "data/annotations/capping_train_reviewed.json",
+      "sha256": "4ed3c8866175601c1e9618d796216550e265c088b8dfc211db252e5127ba38bc",
+      "original_frames": 29,
+      "boxes": 116,
+      "physical_bottles": 4,
+      "augmentation_views_are_not_new_sources": true
+    },
+    "validation": {
+      "path": "data/annotations/capping_manual_validation.json",
+      "sha256": "840d4e6d57a81c9378263f360e9fd702a8f25c129ce49bda69230e2e7d9ed4ec",
+      "original_frames": 6,
+      "boxes": 22,
+      "passage_events": 2,
+      "time_interval_seconds": [
+        9.8,
+        12.7
+      ],
+      "interval_end_inclusive": true
+    },
+    "events_gt": {
+      "path": "data/annotations/capping_events_gt.json",
+      "sha256": "a36bcf25bd61e085b6ca3cfde11c0292075025432c07547539f15505cbff9481"
+    },
+    "known_development_sets": [
+      {
+        "path": "data/annotations/capping_manual_test.json",
+        "sha256": "d5dc63c2078db187fd94048211ce459f4fa6821240370c9f65ce90adf311eb3d",
+        "name": "Capping former test",
+        "frames": 15,
+        "role": "Report all regression results; no new independence claim."
+      },
+      {
+        "path": "data/annotations/v2/fresh_stills_test.json",
+        "sha256": "75cea29b904624b77c1b7e0365c327c8a2f371b442bdb80c1b4675a16468bc08",
+        "name": "Previously evaluated fresh8 still photographs",
+        "images": 8,
+        "regular_boxes": 90,
+        "crowd_regions": 15,
+        "role": "Known-development detection stress report only; never used for v3 selection or threshold calibration."
+      }
+    ],
+    "gradient_training_allowed": "Reviewed train29 only; validation is for selection/calibration, not gradients.",
+    "independence": "No unseen v3 holdout is acquired. Capping train/validation/former-test share the same four physical bottles. All prior fresh8 results are now known.",
+    "gt_edit_allowed": false
+  },
+  "teacher_policy": {
+    "training_only_distillation_allowed": true,
+    "record_required": [
+      "teacher artifact hash and license",
+      "teacher code/version",
+      "which train images were passed to teacher",
+      "teacher-output/distillation settings",
+      "explicit confirmation that teacher is absent from inference dependencies"
+    ],
+    "teacher_on_validation_for_gradient_training_allowed": false,
+    "teacher_required_at_inference_allowed": false
+  },
+  "environment": {
+    "roi": [
+      0.0,
+      0.22,
+      0.96,
+      0.58
+    ],
+    "line": {
+      "a": [
+        0.34,
+        0.25
+      ],
+      "b": [
+        0.34,
+        0.9
+      ],
+      "direction": 1,
+      "hysteresis": 0.008
+    },
+    "anchor": "center",
+    "tracking_implementation": "motion",
+    "tracking_parameters": {
+      "max_lost_s": 0.8,
+      "min_hits": 2,
+      "high_threshold": 0.15,
+      "low_threshold": 0.1,
+      "max_center_distance": 80
+    },
+    "counting_parameters": {
+      "max_gap_s": 0.8,
+      "id_switch_radius_px": 45,
+      "id_switch_window_s": 0.6
+    },
+    "candidate_specific_score_threshold_rule": "Calibrated detector/decoder thresholds are read from the model bin. If a score threshold is calibrated or varies with the model, its value may not be hidden in this external environment config.",
+    "freeze_rule": "ROI, line, GT and generic motion/counting environment behavior stay fixed for all candidates. Report the external config file size separately."
+  },
+  "validation_calibration": {
+    "threshold_grid": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    "grid_is_fixed_before_v3_passage_results": true,
+    "binary_setter_required": "Encode the requested threshold through the codec setter and verify its decoded value/checksum; evaluate the serialized artifact, not an unquantized training-only equivalent.",
+    "record_requested_and_decoded_threshold": true,
+    "retain_precalibration_and_final_bin_hashes": true,
+    "observation_prefix": {
+      "source_fps": 25,
+      "first_frame": 0,
+      "last_frame_inclusive": 317,
+      "frame_count": 318,
+      "timestamps": "frame_index / 25",
+      "source_sha256_must_match_gt": true,
+      "no_future_frames_for_validation_tracking": true
+    },
+    "reporting_window": "9.8 <= geometric event timestamp <= 12.7; no summing per-frame bottle detections."
+  },
+  "metrics": {
+    "passage_events": {
+      "primary": true,
+      "matching": "Existing one-to-one maximum-cardinality then minimum-cost matching",
+      "time_tolerance_s": 0.25,
+      "line_coordinate_tolerance_px": 80.0,
+      "normal_axis_tolerance_px": 80.0,
+      "direction_required": true,
+      "report": [
+        "gt_count",
+        "predicted_count",
+        "tp",
+        "fp",
+        "fn",
+        "precision",
+        "recall",
+        "f1",
+        "absolute_count_error",
+        "relative_count_error",
+        "duplicates",
+        "misses",
+        "false_events"
+      ]
+    },
+    "detection": {
+      "operating_iou": 0.5,
+      "operating_predictions": "All emitted detections at the bin-calibrated threshold; do not silently cap TP/FP/FN at 100.",
+      "ap": "Separate low-floor COCO-style AP50 and AP50:95, maxDets=100, score floor <=0.001; freeze the decoder/NMS and candidate limits in the bin.",
+      "report": [
+        "precision",
+        "recall",
+        "f1",
+        "ap50",
+        "ap50_95",
+        "tp",
+        "fp",
+        "fn"
+      ]
+    },
+    "tracking_scope": "Motion tracker remains fixed. Sparse detection GT does not certify dense-video MOTA/IDF1/HOTA."
+  },
+  "selection": {
+    "eligibility_gate": [
+      "one detector-loaded bin, actual bytes <=5000",
+      "successful codec/layout/checksum/dependency audit",
+      "no external learned inference parameters or fallback teacher"
+    ],
+    "validation_rank_lexicographic": [
+      "maximize validation passage-event F1",
+      "minimize validation absolute count error",
+      "maximize validation operating detection F1",
+      "maximize validation low-floor AP50",
+      "maximize measured single-thread CPU detector FPS",
+      "lexicographically smallest predeclared candidate ID only for exact remaining ties"
+    ],
+    "validation_rank_frozen_before_full_recording_results": true,
+    "full_recording_regression_gate": {
+      "known_development": true,
+      "source_frames": 517,
+      "fps": 25,
+      "expected_events": 4,
+      "require": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "absolute_count_error": 0
+      },
+      "rule": "Try candidates in the already fixed validation rank; adopt the first byte-eligible candidate that passes. Keep reports for all tested failures."
+    },
+    "if_all_size_eligible_candidates_fail_full_recording": "Distribute the highest validation-ranked size-eligible candidate as an experimental 5KB model with counting failures stated. Do not run a larger legacy model while labeling it 5KB.",
+    "if_no_size_eligible_candidate": "Report unmet 5000-byte requirement; do not claim a 5KB detector or substitute another model silently.",
+    "fresh8_used_for_selection": false,
+    "full_regression_is_not_new_independent_validation": true
+  },
+  "cpu_measurement": {
+    "batch_size": 1,
+    "primary_threads": 1,
+    "device": "CPU",
+    "warmup_frames": 5,
+    "timed_repetitions": 3,
+    "timing_boundary": "Decoded source frame input through ROI/preprocessing, bin-based model and box decoder; exclude file/video decode, rendering and GUI. Report end-to-end video throughput separately.",
+    "fps_definition": "Processed frames divided by measured detector wall time; record latency distribution separately.",
+    "required_conditions": [
+      "actual CPU model",
+      "OS/Python/library versions",
+      "serialized precision and decoded accumulator type",
+      "source and model tensor resolutions",
+      "threads/affinity",
+      "model hash",
+      "warmup and timed frame IDs",
+      "median/p95 latency",
+      "runtime/decoder file bytes",
+      "peak RSS and decoded weight bytes"
+    ],
+    "candidate_input_shape": "May differ only as declared in each bin; publish it so speed comparisons are not presented as equal-resolution when they are not.",
+    "gpu_measurement_claim": "Only if actually measured; no estimated GPU FPS.",
+    "timed_frame_source": "All six validation images in their COCO order, each included in all three timed repetitions.",
+    "warmup_frame_source": "First five reviewed train images in their COCO order; warmup times excluded."
+  },
+  "initial_measurement_state": {
+    "candidate_model_bytes": null,
+    "candidate_accuracy": null,
+    "candidate_cpu_speed": null,
+    "candidate_runtime_dependency_audit": "not_performed"
+  },
+  "licensing": {
+    "original_project_code_and_new_weights": "MIT",
+    "source_frames": "CC-BY-3.0; retain Work With Sounds / La Fonderie credit",
+    "training_only_pretrained_teachers": "Separate source-specific license, hash and attribution; not included in runtime artifact",
+    "tiny_vision": "Conceptual reference only; no copied code/weights/data"
+  },
+  "change_control": "Any protocol change receives a new revision and records old/new hashes, reason, and which v3 outcomes had already been viewed."
+}

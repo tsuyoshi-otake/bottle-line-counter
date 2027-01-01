@@ -1,0 +1,115 @@
+# Bottle Line Counter
+
+**4,422バイトのCNNで、製造ラインを流れる透明なボトルを検出します。** ボトルをIDで追跡し、検出枠の中心が黄色い計測線を右から左へ通過したときに1本だけ加算します。モデルと素材を用意すれば、GPUもインターネット接続も不要です。
+
+[スマホで縦動画を見る](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb-mobile.mp4) · [原映像との比較動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb.mp4) · [学習済みモデル](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/v0.3.0) · [ESP32-P4への移植試算](docs/esp32-p4.md)
+
+[![左が工場の原映像、右がAIによる追跡結果。10.20秒で累計2本](docs/images/demo.jpg)](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb.mp4)
+
+原映像は [Capping machine in action](https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm) — Work With Sounds / La Fonderie、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。音声を除き、比較画面と計測情報を追加しました。
+
+> **評価の範囲**　この20.68秒の映像では正解の通過4件と推定4件がすべて一致しました。同じ録画の一部を学習と校正に使った、固定カメラ向けの適応デモです。他工場の静止画8枚では正解90枠のうち検出できたものは0枠でした。実ラインでの99%精度は未確認です。
+
+## どこで1本と数えるのか
+
+下の3コマは、**同じボトル（ID 12）** を追った実際の処理済み映像です。枠の中の白い四角は判定に使う中心点、黄色が計測線、左右の細い白線が判定を保留する範囲です。ボトルの先端や枠の端が線に触れても、まだ加算しません。
+
+![左は10.00秒の通過前。中央は10.04秒で中心が線を越えた直後。右は10.20秒で中心が保留範囲を抜けて2本目が確定](docs/images/crossing.jpg)
+
+[原映像](https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm) © Work With Sounds / La Fonderie、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。デモの第250・251・255フレームを切り抜き、[ログの実測座標](docs/images/crossing.json) から中心・境界・時刻・本数を追記しました。
+
+| 動画時刻 | 枠の中心 x | 判定 | 累計 |
+|---|---:|---|---:|
+| 10.00秒 | 676.72 px | 計測線の右側でID 12を確認。通過を待つ | 1本 |
+| 10.04秒 | 647.78 px | 中心が線を越えた直後。まだ白線の間なので保留 | 1本 |
+| 10.20秒 | 618.97 px | 左の白線を越えて確定。枠が青から緑に変わる | **2本** |
+
+原映像は1920×1080。計測線は左端から34%の **x = 652.80 px**、高さは **y = 270〜972 px** です。短辺の0.8%に当たる8.64 pxを両側に設け、中心を右側の661.44 px以上で観測したあと、左側の644.16 px以下で観測すると確定します。この幅をヒステリシスと呼びます。境界での停止や検出枠の小さな揺れによる誤計数を抑えます。
+
+[通過ログ](docs/events.csv) の `timestamp` は、前後の中心座標から補間した通過時刻です。ID 12では **10.033秒** です。`confirmed_at` は累計を更新した **10.20秒** です。計測線の延長上での交差、逆方向の通過、開始時点で線上にあるだけのボトルは加算しません。
+
+### 映像から通過イベントまで
+
+1. **検出**　[対象範囲の設定](configs/v3/capping_primary.json) に沿って画面を切り出し、縦横比を保って512×192に収めます。[Dense4](src/detection/tiny5k.py) が64×24の格子で中心の確からしさ、中心のずれ、幅、高さを推定します。局所的なピークから枠を復元し、重なる候補を絞ります。
+2. **追跡**　[MotionTracker](src/tracking/motion.py) が速度から予測した中心、枠の重なり、大きさを比べてIDを対応付けます。約0.35以上で新規追跡を始め、2回の検出で確定します。0.10以上で開始閾値に届かない候補は、既存の確定IDを見失ったときの再対応にだけ使います。
+3. **計数**　[LineCounter](src/counting/line_counter.py) が実際に観測した確定IDごとに、計測線のどちら側にいるかを記録します。予測位置だけでは加算しません。計数済みの個体は再加算を抑え、IDが途切れた場合は時間・距離・進行方向を照合します。0.8秒を超えて観測が途切れると、通過待ちの状態を解除します。
+
+## なぜ4,422バイトに収まるのか
+
+ボトル1種類と固定した撮影範囲に対象を絞り、小さなCNNに教師モデルの出力を学習させました。畳み込みの重みは4ビットずつ、1バイトに2個保存します。IDの割り当てと計測線の通過判定はプログラムが担当します。
+
+| 配布モデルの中身 | バイト数 |
+|---|---:|
+| 畳み込みの重み6,860個 | 3,430 |
+| 出力チャネルごとのスケール123個 | 492 |
+| 正規化係数とバイアス | 402 |
+| ヘッダー・検出設定・チェックサム | 98 |
+| **[cnn_dense4.bin](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/cnn_dense4.bin)** | **4,422** |
+
+5 KBの上限は5,000バイトで、対象は推論用モデルファイルです。PC版は重みを起動時にFP32へ展開し、パラメータだけで28,244バイトを使います。作業用メモリとプログラムは別途必要です。互換性確認用のONNXは44,365バイトです。[バイト単位の内訳](reports/v3/audit/cnn_dense4_audit.json)
+
+[tiny-vision](https://github.com/tsuyoshi-otake/tiny-vision) を参考に、ASCII文字の累乗を64ビットで意図的にオーバーフローさせ、3×3のフィルターを生成する [Power8](src/detection/tiny5k_codec.py) も実装しました。検証区間の正解2件に対してPower8は3件、Dense4は2件と判定したため、デモにはDense4を採用しました。
+
+## ESP32-P4の2コアで動くか
+
+**演算量から見ると、ESP32-P4の高性能コアを2つ使い、畳み込みをINT8向けに最適化すれば、検出・追跡・計数を比較的容易に移植できる可能性が高いと考えています。** 最初の目標は15 FPSです。
+
+- 配布モデルを読み込み、畳み込み13層の入出力から **10,477,056 MAC/フレーム** と算出しました。15 FPSなら毎秒約1.57億回の積和演算です。
+- [ESP32-P4 v3.x](https://www.espressif.com/en/news/ESP32_P4_v3.x_Upgrade) の400 MHz × 2コアでは、1フレームあたり66.67 msです。時間の半分を畳み込みに使うと仮定すると、1 MACあたり平均2.55コアサイクルが目安です。[ESP-DL](https://docs.espressif.com/projects/esp-dl/en/latest/introduction/readme.html) は畳み込みを2コアで並列実行できます。
+- PCで畳み込みの入力をINT8に丸めて全編を再計算し、通過4件の一致を確認しました。検出AP50は69.31%から67.33%に低下しました。正規化などにはFP32を使っています。
+
+[公式ESP Emulator](https://github.com/espressif/esp-emulator) での動作確認に向けて、原映像を仮想カメラに入力できるJPEG列に変換するスクリプトも用意しました。**P4向けファームウェアの移植、エミュレーター上の実行、実機でのFPS測定は未実施です。** [演算量の根拠・メモリ・仮想カメラの手順](docs/esp32-p4.md)
+
+## 使い方
+
+動作確認環境はLinux x86-64、Python 3.12、FFmpeg 7.1.6です。MP4の出力には `libx264` 対応のFFmpegをPATH上に用意します。通常の推論にPyTorchやONNX Runtimeは不要です。
+
+```bash
+git clone https://github.com/tsuyoshi-otake/bottle-line-counter.git
+cd bottle-line-counter
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-tiny5k.txt
+python scripts/setup_demo.py
+python -m backend.main
+```
+
+[http://127.0.0.1:8000](http://127.0.0.1:8000) を開き、`capping.webm` を選んで「解析を開始」を押します。解析結果と映像を同期して再生できます。動画のアップロード、対象範囲・計測線・搬送方向・閾値・追跡設定の変更、計数のリセット、CSV・JSON・MP4出力に対応します。設定の変更後は再解析してください。
+
+- 初回の取得先はWikimedia Commonsと[GitHub Releases](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/v0.3.0) です。[台帳](data/manifest.json) のサイズとSHA-256を照合します。`--with-demos` で完成動画も取得できます。
+- オフライン導入時は依存パッケージ、原本WebM、リリースの5個のbinとONNXを事前に準備し、`python scripts/setup_demo.py --from-dir /path/to/files` を実行します。`--verify-only` は通信せずに検証します。
+- 自分の動画では全画面・中央の縦線・左から右が初期設定です。ボトルの種類や背景が異なる場合は現場の画像で再学習してください。
+
+### コマンドラインで再現する
+
+```bash
+python scripts/run_video.py
+python scripts/evaluate.py --predictions demo/run/results.json --events-gt data/annotations/capping_events_gt.json --split all --no-sampled-tracking --output demo/run/metrics.json
+python scripts/run_video.py --mode opencv --output demo/opencv --no-video
+```
+
+`demo/run/` に `annotated.mp4`、`events.csv`、`results.json` と評価結果ができます。独自映像は `python scripts/run_video.py input.mp4 --output demo/custom` で指定します。[学習・校正・ONNX書き出し](docs/training.md) と [CPUテスト・動画生成](docs/verification.md) も参照してください。
+
+## 実測結果
+
+| 同じ517フレームでの比較 | 正解 | 推定 | 重複 | 漏れ | その他の誤計数 | 通過F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| [Dense4](reports/v3/regression/cnn_dense4_full.json) | 4 | 4 | 0 | 0 | 0 | 1.000 |
+| [OpenCV背景差分](reports/v3/regression/opencv_full.json) | 4 | 10 | 0 | 2 | 8 | 0.286 |
+
+正解は[原映像から付けた通過時刻と位置](data/annotations/capping_events_gt.json)です。時刻差±0.25秒以内、線方向と法線方向の距離差がそれぞれ80 px以内のイベントを一対一で対応付けました。単一のAIアシスタントによる目視注釈で、第三者による検収は行っていません。
+
+| 検出を評価した画像 | 正解枠 | 検出成功 | 誤検出 | 見逃し | 検出F1 | AP50 |
+|---|---:|---:|---:|---:|---:|---:|
+| 同じ映像の旧テスト区間15枚 | 18 | 9 | 0 | 9 | 66.67% | 81.59% |
+| 他工場などの写真8枚 | 90 | 0 | 18 | 90 | 0% | 0% |
+
+[静止画の評価記録](reports/v3/regression/cnn_fixed_image_summary.json) では低いスコアの候補も使ってAPを計算します。整数化比較は動画内の注釈付き21フレームを運用閾値で評価しているため、対象画像と候補の範囲が異なります。
+
+[CPU単独測定](reports/v3/cpu/cnn_dense4_1thread.json) ではIntel Xeon Platinum 8573C、1スレッド、バッチ1、512×192、FP32で、検出・追跡・計数が平均 **14.09 ms/フレーム（70.97 FPS）** でした。ウォームアップ5フレームの後に100フレームを測り、動画の復号・描画・再圧縮を除いています。デモ上のFPSは動画生成時の移動平均です。GPUの速度は未測定です。
+
+## ライセンス
+
+- 独自のコードと学習済みモデルは [MIT License](LICENSE) です。
+- 映像と切り抜きには [CC BY 3.0](VIDEO_CREDITS.md) が適用されます。出典と加工内容を明記してください。
+- [データセットの利用条件](DATASET_LICENSES.md) · [第三者ライセンス](THIRD_PARTY_LICENSES.md) · [モデル台帳](models/registry.json)

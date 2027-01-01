@@ -1,0 +1,3407 @@
+{
+  "info": {
+    "description": "Manually reviewed training annotations from a single fixed-camera source video; environment adaptation only.",
+    "source": "data/raw/capping.webm",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+    "source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+    "date_created": "2027-01-01",
+    "reviewer": "assistant source-frame visual review; not dual-human certified",
+    "review_status": "visually_reviewed_by_assistant",
+    "initial_proposal_source": "YOLOX-S automated proposals in capping_pseudo.json",
+    "final_label_source": "All retained training frames individually inspected; final XYXY coordinates manually assigned under the visible-envelope policy",
+    "annotation_policy": "Visible bottle envelope, including caps and any visible base fragments below the rail; no inferred invisible bottom behind the capping head. For severe machine occlusion, label only the visible neck/shoulder envelope. Clear visible cap parts are included, but motion-blurred cap ghosts hidden inside the rotating head are not used to extend a box. All four physical bottles are individually annotated. Silver-machine reflections are not objects. Coordinates are manual approximations from native frames and coordinate grids; edge uncertainty can reach 15 px near reflections/occlusion.",
+    "split": "train",
+    "original_train_images": 38,
+    "retained_train_images": 29,
+    "retained_boxes": 116,
+    "deduplication": {
+      "method": "visual near-duplicate review of initial stationary-bottle period",
+      "retained_stationary_frames": [
+        0,
+        36,
+        66
+      ],
+      "excluded_frames": [
+        6,
+        12,
+        18,
+        24,
+        30,
+        42,
+        48,
+        54,
+        60
+      ],
+      "reason": "Initial bottle poses are unchanged from 0 to 2.64 seconds; retain three representative frames instead of padding the corpus with nearly identical images."
+    },
+    "limitations": [
+      "Only four physical bottle instances on one source line.",
+      "Validation/test frames are separated by time but contain the same physical objects; not independent-video or identity-disjoint evaluation.",
+      "29 unique source frames, not 1000-5000 images. Augmented views must not be reported as newly collected independent images.",
+      "Manual review is assistant-only; professional multi-reviewer annotation remains outstanding."
+    ]
+  },
+  "images": [
+    {
+      "id": 1,
+      "file_name": "data/processed/capping/capping_000000.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 0,
+      "timestamp": 0.0,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "79db9f61f0a0fe49afbf0a67cce95181712e721efc63624c52621fb5a8ff2c3c",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0000.jpg",
+      "source_proposal_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 7,
+      "file_name": "data/processed/capping/capping_000036.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 36,
+      "timestamp": 1.44,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "f9a1fc42558f5b010ec7d0ee3d01cece8d5b292f5aafa47aa2534c3b08a969a0",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0036.jpg",
+      "source_proposal_ids": [
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "id": 12,
+      "file_name": "data/processed/capping/capping_000066.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 66,
+      "timestamp": 2.64,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "44a3e99ccea0e4848986d7a4b0bb5ac32460752e24ffd45d53bccc5893e87f11",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0066.jpg",
+      "source_proposal_ids": [
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "id": 13,
+      "file_name": "data/processed/capping/capping_000072.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 72,
+      "timestamp": 2.88,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "91e20fd7645ff8604a4ddb1636c05d21d9ab2f52953990b5a375f169c7adad49",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0072.jpg",
+      "source_proposal_ids": [
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "id": 14,
+      "file_name": "data/processed/capping/capping_000078.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 78,
+      "timestamp": 3.12,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "d776477682532023f95f3868c7630757508c5c2ab36aeaa67f972c12c370f34c",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0078.jpg",
+      "source_proposal_ids": [
+        54,
+        55,
+        56,
+        57
+      ]
+    },
+    {
+      "id": 15,
+      "file_name": "data/processed/capping/capping_000084.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 84,
+      "timestamp": 3.36,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "6494b38c12933ab4b9d291cd249460cef1ef2a16db52992aada57765e2a1ca78",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0084.jpg",
+      "source_proposal_ids": [
+        58,
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "id": 16,
+      "file_name": "data/processed/capping/capping_000090.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 90,
+      "timestamp": 3.6,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "f2cd99af1c15899c220b8ff1af41cd74aeef4735303584226b98a33c49c0f396",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0090.jpg",
+      "source_proposal_ids": [
+        62,
+        63,
+        64,
+        65
+      ]
+    },
+    {
+      "id": 17,
+      "file_name": "data/processed/capping/capping_000096.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 96,
+      "timestamp": 3.84,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "fe94e295ddb86306d2e649a6a290f8bba9390ec9a8af2a80e9c09f1054653dff",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0096.jpg",
+      "source_proposal_ids": [
+        66,
+        67,
+        68,
+        69
+      ]
+    },
+    {
+      "id": 18,
+      "file_name": "data/processed/capping/capping_000102.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 102,
+      "timestamp": 4.08,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "075a3b8fa3434117249cff845a58c9652e43978a6c9d490dedd32eff00698cab",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0102.jpg",
+      "source_proposal_ids": [
+        70,
+        71,
+        72,
+        73
+      ]
+    },
+    {
+      "id": 19,
+      "file_name": "data/processed/capping/capping_000108.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 108,
+      "timestamp": 4.32,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "4ee0a86113a779b9f6aad347b1be1c08d0196ce335fe67c991b83e129ecc3305",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0108.jpg",
+      "source_proposal_ids": [
+        74,
+        75,
+        76
+      ]
+    },
+    {
+      "id": 20,
+      "file_name": "data/processed/capping/capping_000114.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 114,
+      "timestamp": 4.56,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "19ee86c8b75cbb422bc9a0fc2550f1655e834ef1eddc2e99b6246369c7644537",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0114.jpg",
+      "source_proposal_ids": [
+        77,
+        78
+      ]
+    },
+    {
+      "id": 21,
+      "file_name": "data/processed/capping/capping_000120.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 120,
+      "timestamp": 4.8,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "111783eeede09081dd7092a4ba15af5d81eab8ad2ba70de781cfb47418860fef",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0120.jpg",
+      "source_proposal_ids": [
+        79,
+        80
+      ]
+    },
+    {
+      "id": 22,
+      "file_name": "data/processed/capping/capping_000126.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 126,
+      "timestamp": 5.04,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "6a4f98332073a76382f63d9ccd678ae1f8ec88162ef4fe9a5f88fbeb9dcb4872",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0126.jpg",
+      "source_proposal_ids": [
+        81,
+        82,
+        83,
+        84
+      ]
+    },
+    {
+      "id": 23,
+      "file_name": "data/processed/capping/capping_000132.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 132,
+      "timestamp": 5.28,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "227542263f99aeb3fd444c88fefcd30222730d494446cd38f756ca8b500a5222",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0132.jpg",
+      "source_proposal_ids": [
+        85,
+        86,
+        87,
+        88
+      ]
+    },
+    {
+      "id": 24,
+      "file_name": "data/processed/capping/capping_000138.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 138,
+      "timestamp": 5.52,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "4bd3c5b6a16703cead42eaf960765324eeec00f3300b1a8e2b05095e65341152",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0138.jpg",
+      "source_proposal_ids": [
+        89,
+        90,
+        91,
+        92
+      ]
+    },
+    {
+      "id": 25,
+      "file_name": "data/processed/capping/capping_000144.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 144,
+      "timestamp": 5.76,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "f04c6f7c82069245f258fb55bfd88365f2fd000d91b5290ae04017bf9417ca62",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0144.jpg",
+      "source_proposal_ids": [
+        93,
+        94,
+        95,
+        96
+      ]
+    },
+    {
+      "id": 26,
+      "file_name": "data/processed/capping/capping_000150.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 150,
+      "timestamp": 6.0,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "a8dc2296831023f7d966a94457f2bc60e13bc38e6d152cd2569adabc13e6a92f",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0150.jpg",
+      "source_proposal_ids": [
+        97,
+        98,
+        99,
+        100
+      ]
+    },
+    {
+      "id": 27,
+      "file_name": "data/processed/capping/capping_000156.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 156,
+      "timestamp": 6.24,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "aa1809c9ee6b8249b9a4207ca1ca3d43d418e0ad17b31a10cf851683c486f384",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0156.jpg",
+      "source_proposal_ids": [
+        101,
+        102,
+        103,
+        104
+      ]
+    },
+    {
+      "id": 28,
+      "file_name": "data/processed/capping/capping_000162.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 162,
+      "timestamp": 6.48,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "54a5b311b90c8ab83a92220211778ccd70937f1a7edb6fb095295eb7f971e9f3",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0162.jpg",
+      "source_proposal_ids": [
+        105,
+        106,
+        107,
+        108
+      ]
+    },
+    {
+      "id": 29,
+      "file_name": "data/processed/capping/capping_000168.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 168,
+      "timestamp": 6.72,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "0f6b1aca55c769e6aff94c2da195440a748c1c9290db6b4cb642fd6c698f620f",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0168.jpg",
+      "source_proposal_ids": [
+        109,
+        110,
+        111
+      ]
+    },
+    {
+      "id": 30,
+      "file_name": "data/processed/capping/capping_000174.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 174,
+      "timestamp": 6.96,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "0be1aedc4d07f438d4dfa76e9a57cacd8a373a073fa1cd4ad1f3c7b1da5c77b7",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0174.jpg",
+      "source_proposal_ids": [
+        112,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 31,
+      "file_name": "data/processed/capping/capping_000180.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 180,
+      "timestamp": 7.2,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "aa43ad56d78a876deb7ba9a02cb810e2d97245694894edd5a3b337439074f650",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0180.jpg",
+      "source_proposal_ids": [
+        115,
+        116,
+        117,
+        118
+      ]
+    },
+    {
+      "id": 32,
+      "file_name": "data/processed/capping/capping_000186.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 186,
+      "timestamp": 7.44,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "febbf6c6fd805fe97e502045ad277b650c495e8593a03951fd580519789e8213",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0186.jpg",
+      "source_proposal_ids": [
+        119,
+        120,
+        121
+      ]
+    },
+    {
+      "id": 33,
+      "file_name": "data/processed/capping/capping_000192.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 192,
+      "timestamp": 7.68,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "19bbb234b475c0157a68a765e0b0f34568ca8147c98569d42f03785b50be68b4",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0192.jpg",
+      "source_proposal_ids": [
+        122,
+        123,
+        124,
+        125
+      ]
+    },
+    {
+      "id": 34,
+      "file_name": "data/processed/capping/capping_000198.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 198,
+      "timestamp": 7.92,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "65d641f3faa5449f459790ef3494192f8d00c1063fb667a8b31f8672cf01b004",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0198.jpg",
+      "source_proposal_ids": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ]
+    },
+    {
+      "id": 35,
+      "file_name": "data/processed/capping/capping_000204.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 204,
+      "timestamp": 8.16,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "fd3c500efde00399b4d2537703505dfd26b146c3ee6c743e6242b4f73f9a7a92",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0204.jpg",
+      "source_proposal_ids": [
+        131,
+        132,
+        133,
+        134,
+        135
+      ]
+    },
+    {
+      "id": 36,
+      "file_name": "data/processed/capping/capping_000210.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 210,
+      "timestamp": 8.4,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "5f051cb3a3dde948cc182cf5f9b3b1c0d99460972e5d1d1b8d18f426e50db2df",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0210.jpg",
+      "source_proposal_ids": [
+        136,
+        137
+      ]
+    },
+    {
+      "id": 37,
+      "file_name": "data/processed/capping/capping_000216.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 216,
+      "timestamp": 8.64,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "8cb5aa129d70d69f3c9a0f0948541940174f89143fb84c7247b567705244a727",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0216.jpg",
+      "source_proposal_ids": [
+        138,
+        139
+      ]
+    },
+    {
+      "id": 38,
+      "file_name": "data/processed/capping/capping_000222.jpg",
+      "width": 1920,
+      "height": 1080,
+      "frame_index": 222,
+      "timestamp": 8.88,
+      "source_video": "capping",
+      "sequence_id": "capping",
+      "split": "train",
+      "sha256": "3c2be816966068ef3754db4a79a1e46d3c2b349426830e56003008f43299f948",
+      "review_status": "visually_reviewed_by_assistant",
+      "review_evidence": "data/annotations/train_review/grid_0222.jpg",
+      "source_proposal_ids": [
+        140,
+        141
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        1190,
+        339,
+        151,
+        515
+      ],
+      "area": 77765,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 2,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        1328,
+        343,
+        153,
+        513
+      ],
+      "area": 78489,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 3,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        1448,
+        346,
+        164,
+        513
+      ],
+      "area": 84132,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 4,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        1604,
+        349,
+        151,
+        513
+      ],
+      "area": 77463,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 5,
+      "image_id": 7,
+      "category_id": 1,
+      "bbox": [
+        1190,
+        339,
+        151,
+        515
+      ],
+      "area": 77765,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 6,
+      "image_id": 7,
+      "category_id": 1,
+      "bbox": [
+        1328,
+        343,
+        153,
+        513
+      ],
+      "area": 78489,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 7,
+      "image_id": 7,
+      "category_id": 1,
+      "bbox": [
+        1448,
+        346,
+        164,
+        513
+      ],
+      "area": 84132,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 8,
+      "image_id": 7,
+      "category_id": 1,
+      "bbox": [
+        1604,
+        349,
+        151,
+        513
+      ],
+      "area": 77463,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 9,
+      "image_id": 12,
+      "category_id": 1,
+      "bbox": [
+        1190,
+        339,
+        151,
+        515
+      ],
+      "area": 77765,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 10,
+      "image_id": 12,
+      "category_id": 1,
+      "bbox": [
+        1328,
+        343,
+        153,
+        513
+      ],
+      "area": 78489,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 11,
+      "image_id": 12,
+      "category_id": 1,
+      "bbox": [
+        1448,
+        346,
+        164,
+        513
+      ],
+      "area": 84132,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 12,
+      "image_id": 12,
+      "category_id": 1,
+      "bbox": [
+        1604,
+        349,
+        151,
+        513
+      ],
+      "area": 77463,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 13,
+      "image_id": 13,
+      "category_id": 1,
+      "bbox": [
+        1159,
+        338,
+        147,
+        516
+      ],
+      "area": 75852,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 14,
+      "image_id": 13,
+      "category_id": 1,
+      "bbox": [
+        1290,
+        342,
+        157,
+        515
+      ],
+      "area": 80855,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 15,
+      "image_id": 13,
+      "category_id": 1,
+      "bbox": [
+        1424,
+        344,
+        163,
+        514
+      ],
+      "area": 83782,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 16,
+      "image_id": 13,
+      "category_id": 1,
+      "bbox": [
+        1568,
+        347,
+        154,
+        513
+      ],
+      "area": 79002,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 17,
+      "image_id": 14,
+      "category_id": 1,
+      "bbox": [
+        1130,
+        338,
+        148,
+        504
+      ],
+      "area": 74592,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 18,
+      "image_id": 14,
+      "category_id": 1,
+      "bbox": [
+        1260,
+        341,
+        156,
+        514
+      ],
+      "area": 80184,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 19,
+      "image_id": 14,
+      "category_id": 1,
+      "bbox": [
+        1394,
+        344,
+        163,
+        514
+      ],
+      "area": 83782,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 20,
+      "image_id": 14,
+      "category_id": 1,
+      "bbox": [
+        1540,
+        347,
+        155,
+        512
+      ],
+      "area": 79360,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 21,
+      "image_id": 15,
+      "category_id": 1,
+      "bbox": [
+        1090,
+        336,
+        144,
+        471
+      ],
+      "area": 67824,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 22,
+      "image_id": 15,
+      "category_id": 1,
+      "bbox": [
+        1219,
+        340,
+        159,
+        516
+      ],
+      "area": 82044,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 23,
+      "image_id": 15,
+      "category_id": 1,
+      "bbox": [
+        1353,
+        343,
+        163,
+        516
+      ],
+      "area": 84108,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 24,
+      "image_id": 15,
+      "category_id": 1,
+      "bbox": [
+        1492,
+        346,
+        170,
+        514
+      ],
+      "area": 87380,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 25,
+      "image_id": 16,
+      "category_id": 1,
+      "bbox": [
+        1050,
+        336,
+        148,
+        471
+      ],
+      "area": 69708,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 26,
+      "image_id": 16,
+      "category_id": 1,
+      "bbox": [
+        1185,
+        339,
+        153,
+        517
+      ],
+      "area": 79101,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 27,
+      "image_id": 16,
+      "category_id": 1,
+      "bbox": [
+        1320,
+        343,
+        166,
+        516
+      ],
+      "area": 85656,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 28,
+      "image_id": 16,
+      "category_id": 1,
+      "bbox": [
+        1460,
+        346,
+        164,
+        514
+      ],
+      "area": 84296,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 29,
+      "image_id": 17,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        472
+      ],
+      "area": 70800,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 30,
+      "image_id": 17,
+      "category_id": 1,
+      "bbox": [
+        1190,
+        339,
+        148,
+        517
+      ],
+      "area": 76516,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 31,
+      "image_id": 17,
+      "category_id": 1,
+      "bbox": [
+        1320,
+        343,
+        165,
+        516
+      ],
+      "area": 85140,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 32,
+      "image_id": 17,
+      "category_id": 1,
+      "bbox": [
+        1462,
+        346,
+        161,
+        514
+      ],
+      "area": 82754,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 33,
+      "image_id": 18,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        472
+      ],
+      "area": 70800,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 34,
+      "image_id": 18,
+      "category_id": 1,
+      "bbox": [
+        1190,
+        339,
+        148,
+        517
+      ],
+      "area": 76516,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 35,
+      "image_id": 18,
+      "category_id": 1,
+      "bbox": [
+        1320,
+        343,
+        165,
+        516
+      ],
+      "area": 85140,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 36,
+      "image_id": 18,
+      "category_id": 1,
+      "bbox": [
+        1462,
+        346,
+        161,
+        514
+      ],
+      "area": 82754,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 37,
+      "image_id": 19,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        472
+      ],
+      "area": 70800,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 38,
+      "image_id": 19,
+      "category_id": 1,
+      "bbox": [
+        1190,
+        339,
+        148,
+        517
+      ],
+      "area": 76516,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 39,
+      "image_id": 19,
+      "category_id": 1,
+      "bbox": [
+        1320,
+        343,
+        165,
+        516
+      ],
+      "area": 85140,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 40,
+      "image_id": 19,
+      "category_id": 1,
+      "bbox": [
+        1462,
+        346,
+        161,
+        514
+      ],
+      "area": 82754,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 41,
+      "image_id": 20,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        472
+      ],
+      "area": 70800,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 42,
+      "image_id": 20,
+      "category_id": 1,
+      "bbox": [
+        1190,
+        339,
+        148,
+        517
+      ],
+      "area": 76516,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 43,
+      "image_id": 20,
+      "category_id": 1,
+      "bbox": [
+        1320,
+        343,
+        165,
+        516
+      ],
+      "area": 85140,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 44,
+      "image_id": 20,
+      "category_id": 1,
+      "bbox": [
+        1462,
+        346,
+        161,
+        514
+      ],
+      "area": 82754,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 45,
+      "image_id": 21,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        472
+      ],
+      "area": 70800,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 46,
+      "image_id": 21,
+      "category_id": 1,
+      "bbox": [
+        1190,
+        339,
+        148,
+        517
+      ],
+      "area": 76516,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 47,
+      "image_id": 21,
+      "category_id": 1,
+      "bbox": [
+        1320,
+        343,
+        165,
+        516
+      ],
+      "area": 85140,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 48,
+      "image_id": 21,
+      "category_id": 1,
+      "bbox": [
+        1462,
+        346,
+        161,
+        514
+      ],
+      "area": 82754,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 49,
+      "image_id": 22,
+      "category_id": 1,
+      "bbox": [
+        1023,
+        340,
+        139,
+        443
+      ],
+      "area": 61577,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 50,
+      "image_id": 22,
+      "category_id": 1,
+      "bbox": [
+        1152,
+        339,
+        158,
+        517
+      ],
+      "area": 81686,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 51,
+      "image_id": 22,
+      "category_id": 1,
+      "bbox": [
+        1298,
+        343,
+        157,
+        515
+      ],
+      "area": 80855,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 52,
+      "image_id": 22,
+      "category_id": 1,
+      "bbox": [
+        1435,
+        346,
+        160,
+        513
+      ],
+      "area": 82080,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 53,
+      "image_id": 23,
+      "category_id": 1,
+      "bbox": [
+        916,
+        307,
+        129,
+        344
+      ],
+      "area": 44376,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 54,
+      "image_id": 23,
+      "category_id": 1,
+      "bbox": [
+        1126,
+        338,
+        158,
+        518
+      ],
+      "area": 81844,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 55,
+      "image_id": 23,
+      "category_id": 1,
+      "bbox": [
+        1265,
+        342,
+        156,
+        514
+      ],
+      "area": 80184,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 56,
+      "image_id": 23,
+      "category_id": 1,
+      "bbox": [
+        1394,
+        345,
+        167,
+        512
+      ],
+      "area": 85504,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 57,
+      "image_id": 24,
+      "category_id": 1,
+      "bbox": [
+        846,
+        302,
+        130,
+        243
+      ],
+      "area": 31590,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 58,
+      "image_id": 24,
+      "category_id": 1,
+      "bbox": [
+        1097,
+        338,
+        144,
+        469
+      ],
+      "area": 67536,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 59,
+      "image_id": 24,
+      "category_id": 1,
+      "bbox": [
+        1228,
+        339,
+        159,
+        517
+      ],
+      "area": 82203,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 60,
+      "image_id": 24,
+      "category_id": 1,
+      "bbox": [
+        1364,
+        345,
+        164,
+        510
+      ],
+      "area": 83640,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 61,
+      "image_id": 25,
+      "category_id": 1,
+      "bbox": [
+        846,
+        302,
+        130,
+        243
+      ],
+      "area": 31590,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 62,
+      "image_id": 25,
+      "category_id": 1,
+      "bbox": [
+        1056,
+        337,
+        146,
+        470
+      ],
+      "area": 68620,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 63,
+      "image_id": 25,
+      "category_id": 1,
+      "bbox": [
+        1184,
+        340,
+        157,
+        518
+      ],
+      "area": 81326,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 64,
+      "image_id": 25,
+      "category_id": 1,
+      "bbox": [
+        1318,
+        344,
+        167,
+        513
+      ],
+      "area": 85671,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 65,
+      "image_id": 26,
+      "category_id": 1,
+      "bbox": [
+        846,
+        302,
+        130,
+        243
+      ],
+      "area": 31590,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 66,
+      "image_id": 26,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        472
+      ],
+      "area": 70800,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 67,
+      "image_id": 26,
+      "category_id": 1,
+      "bbox": [
+        1193,
+        340,
+        150,
+        518
+      ],
+      "area": 77700,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 68,
+      "image_id": 26,
+      "category_id": 1,
+      "bbox": [
+        1330,
+        344,
+        166,
+        513
+      ],
+      "area": 85158,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 69,
+      "image_id": 27,
+      "category_id": 1,
+      "bbox": [
+        845,
+        362,
+        132,
+        183
+      ],
+      "area": 24156,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 70,
+      "image_id": 27,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        472
+      ],
+      "area": 70800,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 71,
+      "image_id": 27,
+      "category_id": 1,
+      "bbox": [
+        1198,
+        340,
+        150,
+        518
+      ],
+      "area": 77700,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 72,
+      "image_id": 27,
+      "category_id": 1,
+      "bbox": [
+        1340,
+        344,
+        162,
+        513
+      ],
+      "area": 83106,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 73,
+      "image_id": 28,
+      "category_id": 1,
+      "bbox": [
+        845,
+        376,
+        132,
+        169
+      ],
+      "area": 22308,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 74,
+      "image_id": 28,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        472
+      ],
+      "area": 70800,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 75,
+      "image_id": 28,
+      "category_id": 1,
+      "bbox": [
+        1193,
+        340,
+        150,
+        518
+      ],
+      "area": 77700,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 76,
+      "image_id": 28,
+      "category_id": 1,
+      "bbox": [
+        1333,
+        344,
+        163,
+        513
+      ],
+      "area": 83619,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 77,
+      "image_id": 29,
+      "category_id": 1,
+      "bbox": [
+        845,
+        381,
+        132,
+        164
+      ],
+      "area": 21648,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 78,
+      "image_id": 29,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        472
+      ],
+      "area": 70800,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 79,
+      "image_id": 29,
+      "category_id": 1,
+      "bbox": [
+        1192,
+        340,
+        150,
+        518
+      ],
+      "area": 77700,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 80,
+      "image_id": 29,
+      "category_id": 1,
+      "bbox": [
+        1332,
+        344,
+        163,
+        513
+      ],
+      "area": 83619,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 81,
+      "image_id": 30,
+      "category_id": 1,
+      "bbox": [
+        845,
+        348,
+        132,
+        197
+      ],
+      "area": 26004,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 82,
+      "image_id": 30,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        472
+      ],
+      "area": 70800,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 83,
+      "image_id": 30,
+      "category_id": 1,
+      "bbox": [
+        1192,
+        340,
+        150,
+        518
+      ],
+      "area": 77700,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 84,
+      "image_id": 30,
+      "category_id": 1,
+      "bbox": [
+        1331,
+        344,
+        163,
+        513
+      ],
+      "area": 83619,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 85,
+      "image_id": 31,
+      "category_id": 1,
+      "bbox": [
+        793,
+        305,
+        145,
+        249
+      ],
+      "area": 36105,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 86,
+      "image_id": 31,
+      "category_id": 1,
+      "bbox": [
+        1020,
+        334,
+        155,
+        449
+      ],
+      "area": 69595,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 87,
+      "image_id": 31,
+      "category_id": 1,
+      "bbox": [
+        1190,
+        339,
+        142,
+        517
+      ],
+      "area": 73414,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 88,
+      "image_id": 31,
+      "category_id": 1,
+      "bbox": [
+        1315,
+        343,
+        159,
+        514
+      ],
+      "area": 81726,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 89,
+      "image_id": 32,
+      "category_id": 1,
+      "bbox": [
+        670,
+        309,
+        143,
+        490
+      ],
+      "area": 70070,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 90,
+      "image_id": 32,
+      "category_id": 1,
+      "bbox": [
+        945,
+        309,
+        147,
+        362
+      ],
+      "area": 53214,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 91,
+      "image_id": 32,
+      "category_id": 1,
+      "bbox": [
+        1131,
+        338,
+        161,
+        518
+      ],
+      "area": 83398,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 92,
+      "image_id": 32,
+      "category_id": 1,
+      "bbox": [
+        1268,
+        342,
+        165,
+        514
+      ],
+      "area": 84810,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 93,
+      "image_id": 33,
+      "category_id": 1,
+      "bbox": [
+        619,
+        319,
+        153,
+        531
+      ],
+      "area": 81243,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 94,
+      "image_id": 33,
+      "category_id": 1,
+      "bbox": [
+        845,
+        300,
+        128,
+        245
+      ],
+      "area": 31360,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 95,
+      "image_id": 33,
+      "category_id": 1,
+      "bbox": [
+        1108,
+        336,
+        148,
+        471
+      ],
+      "area": 69708,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 96,
+      "image_id": 33,
+      "category_id": 1,
+      "bbox": [
+        1263,
+        340,
+        159,
+        516
+      ],
+      "area": 82044,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 97,
+      "image_id": 34,
+      "category_id": 1,
+      "bbox": [
+        574,
+        320,
+        147,
+        531
+      ],
+      "area": 78057,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 98,
+      "image_id": 34,
+      "category_id": 1,
+      "bbox": [
+        843,
+        300,
+        129,
+        245
+      ],
+      "area": 31605,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 99,
+      "image_id": 34,
+      "category_id": 1,
+      "bbox": [
+        1066,
+        335,
+        148,
+        473
+      ],
+      "area": 70004,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 100,
+      "image_id": 34,
+      "category_id": 1,
+      "bbox": [
+        1228,
+        340,
+        166,
+        516
+      ],
+      "area": 85656,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 101,
+      "image_id": 35,
+      "category_id": 1,
+      "bbox": [
+        529,
+        318,
+        151,
+        533
+      ],
+      "area": 80483,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 102,
+      "image_id": 35,
+      "category_id": 1,
+      "bbox": [
+        844,
+        332,
+        130,
+        213
+      ],
+      "area": 27690,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 103,
+      "image_id": 35,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        473
+      ],
+      "area": 70950,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 104,
+      "image_id": 35,
+      "category_id": 1,
+      "bbox": [
+        1191,
+        339,
+        167,
+        517
+      ],
+      "area": 86339,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 105,
+      "image_id": 36,
+      "category_id": 1,
+      "bbox": [
+        486,
+        318,
+        151,
+        533
+      ],
+      "area": 80483,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 106,
+      "image_id": 36,
+      "category_id": 1,
+      "bbox": [
+        844,
+        332,
+        130,
+        213
+      ],
+      "area": 27690,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 107,
+      "image_id": 36,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        473
+      ],
+      "area": 70950,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 108,
+      "image_id": 36,
+      "category_id": 1,
+      "bbox": [
+        1183,
+        339,
+        160,
+        517
+      ],
+      "area": 82720,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 109,
+      "image_id": 37,
+      "category_id": 1,
+      "bbox": [
+        441,
+        317,
+        154,
+        533
+      ],
+      "area": 82082,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 110,
+      "image_id": 37,
+      "category_id": 1,
+      "bbox": [
+        845,
+        335,
+        129,
+        210
+      ],
+      "area": 27090,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 111,
+      "image_id": 37,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        473
+      ],
+      "area": 70950,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 112,
+      "image_id": 37,
+      "category_id": 1,
+      "bbox": [
+        1183,
+        339,
+        160,
+        517
+      ],
+      "area": 82720,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 113,
+      "image_id": 38,
+      "category_id": 1,
+      "bbox": [
+        396,
+        316,
+        155,
+        534
+      ],
+      "area": 82770,
+      "iscrowd": 0,
+      "track_id": 1,
+      "physical_id": 1,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 114,
+      "image_id": 38,
+      "category_id": 1,
+      "bbox": [
+        845,
+        371,
+        129,
+        174
+      ],
+      "area": 22446,
+      "iscrowd": 0,
+      "track_id": 2,
+      "physical_id": 2,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 115,
+      "image_id": 38,
+      "category_id": 1,
+      "bbox": [
+        1032,
+        335,
+        150,
+        473
+      ],
+      "area": 70950,
+      "iscrowd": 0,
+      "track_id": 3,
+      "physical_id": 3,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    },
+    {
+      "id": 116,
+      "image_id": 38,
+      "category_id": 1,
+      "bbox": [
+        1183,
+        339,
+        160,
+        517
+      ],
+      "area": 82720,
+      "iscrowd": 0,
+      "track_id": 4,
+      "physical_id": 4,
+      "review_status": "visually_reviewed_by_assistant",
+      "provenance": "YOLOX-S initial proposals replaced/corrected by manual source-frame visual review; silver reflections and machine proposals removed",
+      "attributes": {
+        "transparent": true,
+        "partial_occlusion": true,
+        "box_type": "visible_envelope",
+        "annotation_method": "manual_source_frame_review",
+        "approximate_edge_uncertainty_px": 15
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "bottle"
+    }
+  ]
+}

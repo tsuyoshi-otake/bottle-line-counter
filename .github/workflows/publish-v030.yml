@@ -1,0 +1,53 @@
+name: Publish verified v0.3.0 assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v030.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'tsuyoshi-otake/bottle-line-counter' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify staged objects against the release manifest and publish once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v0.3.0 > /dev/null 2>&1; then
+            echo "v0.3.0 already exists. Leaving its files untouched."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess
+          root = pathlib.Path("assets")
+          root.mkdir()
+          records = json.loads(pathlib.Path("data/manifest.json").read_text())["files"]
+          sums = []
+          for file in records:
+              if "release_blob" not in file:
+                  continue
+              oid = file["release_blob"]
+              name = pathlib.Path(file["path"]).name
+              assert re.fullmatch(r"[0-9a-f]{40}", oid)
+              assert re.fullmatch(r"[a-z0-9_-]+[.](mp4|bin|onnx)", name)
+              payload = subprocess.check_output(["gh", "api", "-H", "Accept: application/vnd.github.raw+json",
+                                                 f"repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs/{oid}"])
+              digest = hashlib.sha256(payload).hexdigest()
+              if len(payload) != file["bytes"] or digest != file["sha256"]:
+                  raise SystemExit(f"Manifest mismatch for {name}")
+              (root / name).write_bytes(payload)
+              sums.append(f"{digest}  {name}\n")
+              print(name, len(payload), digest)
+          assert len(sums) == 8 and len(list(root.iterdir())) == 8
+          (root / "SHA256SUMS").write_text("".join(sorted(sums)))
+          PY
+          cp LICENSE VIDEO_CREDITS.md assets/
+          gh release create v0.3.0 --target "$GITHUB_SHA" --title "Bottle Line Counter v0.3.0 · 4,422 bytes" --notes-file docs/release-v0.3.0.md assets/*

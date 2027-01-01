@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.0",
+  "audit_date": "2027-01-01",
+  "date_basis": "Asia/Tokyo client context",
+  "model": {
+    "path": "models/v3/calibrated/features_hog.bin",
+    "bytes": 3772,
+    "sha256": "87413bf3faf5a6e13841c30c891b73553965d279c8adb948eae54e5c62b1a52b"
+  },
+  "byte_limit": 5000,
+  "byte_gate_pass": true,
+  "full_compliance_pass": true,
+  "compliance_scope": "Frozen artifact and listed runtime source hashes, byte layout, codec checks and bounded dependency smoke. This is not a universal proof about arbitrary modified runtime code.",
+  "family": "features",
+  "metadata": {
+    "format_version": 1,
+    "color_classifier": false,
+    "feature_dim": 756,
+    "regressor_dim": 34,
+    "anchors": 9,
+    "descriptor_window": [
+      32,
+      64
+    ],
+    "stride": 4,
+    "threshold": 0.15000000596046448,
+    "config": {
+      "threshold": 0.15000000596046448,
+      "nms_iou": 0.30000001192092896,
+      "score_floor": 0.0010000000474974513,
+      "padding_value": 114.0,
+      "center_delta_clip": 0.4000000059604645,
+      "log_size_clip": 0.5,
+      "logit_clip": 30.0,
+      "color_divisor": 255.0,
+      "max_detections": 100.0,
+      "max_candidates": 500.0,
+      "minimum_box_size": 2.0,
+      "score_scale": 3.0985991954803467,
+      "score_bias": -13.082283020019531,
+      "regression_enabled": 1.0,
+      "maximum_resized_side": 2048.0,
+      "containment_iou": 1.0,
+      "hog_block_clip": 0.20000000298023224,
+      "hog_epsilon": 9.999999974752427e-07
+    }
+  },
+  "exact_byte_breakdown": {
+    "header": 36,
+    "settings": 72,
+    "learned_anchors": 72,
+    "classifier_including_bias": 3028,
+    "regressor_including_bias": 560,
+    "crc32": 4
+  },
+  "decoded_parameter_ram": {
+    "decoded_numpy_backing_store_bytes": 3732,
+    "persistent_numeric_parameter_buffer_bytes": 3732,
+    "learned_array_views_bytes": 3660,
+    "array_views_share_one_backing_buffer": true,
+    "representation": "FP32; one backing array includes all settings and learned coefficients. Config also creates Python floats.",
+    "excluded": "Python metadata/object overhead and per-image FP32 HOG / FP64 integral-image working buffers."
+  },
+  "checksum": {
+    "algorithm": "CRC32",
+    "embedded": 1226983076,
+    "recomputed": 1226983076,
+    "passed": true,
+    "role": "Accidental-corruption check, not authenticity."
+  },
+  "feature_scope": "HOG-only/HOG+color refers to classifier features. Both box regressors use coarse BGR, orientation and classifier-logit features.",
+  "byte_layout": {
+    "status": "pass",
+    "errors": [],
+    "sections": [
+      {
+        "name": "header",
+        "offset": 0,
+        "bytes": 36,
+        "role": "format and descriptor geometry"
+      },
+      {
+        "name": "settings",
+        "offset": 36,
+        "bytes": 72,
+        "role": "decoder, threshold and learned score calibration"
+      },
+      {
+        "name": "learned_anchors",
+        "offset": 108,
+        "bytes": 72,
+        "role": "learned anchor shapes"
+      },
+      {
+        "name": "classifier_including_bias",
+        "offset": 180,
+        "bytes": 3028,
+        "role": "learned classifier"
+      },
+      {
+        "name": "regressor_including_bias",
+        "offset": 3208,
+        "bytes": 560,
+        "role": "learned box regressor"
+      },
+      {
+        "name": "crc32",
+        "offset": 3768,
+        "bytes": 4,
+        "role": "checksum"
+      }
+    ],
+    "declared_section_bytes": 3772,
+    "scope": "Byte coverage only; codec semantics and embedded checksum still require inspection."
+  },
+  "threshold_setter_checks": [
+    {
+      "requested": 0.05,
+      "decoded": 0.05000000074505806,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.1,
+      "decoded": 0.10000000149011612,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.15,
+      "decoded": 0.15000000596046448,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.2,
+      "decoded": 0.20000000298023224,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.25,
+      "decoded": 0.25,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.3,
+      "decoded": 0.30000001192092896,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.35,
+      "decoded": 0.3499999940395355,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.4,
+      "decoded": 0.4000000059604645,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.5,
+      "decoded": 0.5,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.6,
+      "decoded": 0.6000000238418579,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.7,
+      "decoded": 0.699999988079071,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    },
+    {
+      "requested": 0.8,
+      "decoded": 0.800000011920929,
+      "unchanged_byte_length": true,
+      "only_threshold_and_checksum_changed": true
+    }
+  ],
+  "original_candidate_comparison": {
+    "original": {
+      "path": "models/v3/features_hog_c003_refined.bin",
+      "bytes": 3772,
+      "sha256": "87413bf3faf5a6e13841c30c891b73553965d279c8adb948eae54e5c62b1a52b"
+    },
+    "changed_byte_offsets": [],
+    "only_threshold_and_checksum_changed": true
+  },
+  "deployment_config_check": {
+    "path": "configs/v3/candidates/features_hog.json",
+    "bytes": 1453,
+    "sha256": "b5fc32d5de9a98905341ea242826bac713d91366b3dad1bcfc41b071bfaaa4f3",
+    "bin_threshold_matches": true,
+    "decoded_threshold": 0.15000000596046448,
+    "detector_mode": "tiny5k_features",
+    "configured_model_path": "models/v3/calibrated/features_hog.bin",
+    "scope": "External user ROI/line/motion config measured separately; calibrated detector threshold duplicates the bin value exactly."
+  },
+  "source_review": {
+    "path": "reports/v3/audit/runtime_review_features.json",
+    "bytes": 1785,
+    "sha256": "1f0581d3e17485a604243ce8aa54fcdeff7bae662dbc086c0b2afd91c07fe7a7"
+  },
+  "runtime_source_files": [
+    {
+      "path": "src/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/detection/__init__.py",
+      "bytes": 82,
+      "sha256": "41b1be7562a3f1a3a851f3b0c607546d9c6ff972a32bc2d64c0bb26dd44dc5a4"
+    },
+    {
+      "path": "src/detection/tiny5k_features.py",
+      "bytes": 19633,
+      "sha256": "e1019cdcf70830d142b6a96a744698336e2d7cb228737686121aef0ade46d004"
+    },
+    {
+      "path": "src/detection/common.py",
+      "bytes": 1237,
+      "sha256": "2e3a7f889f6ba3f459c559d3c67af26b9ed91ab4e5f4256cd4a7cae3ffe26c88"
+    }
+  ],
+  "runtime_source_bytes": 20952,
+  "installed_direct_libraries": [
+    {
+      "distribution": "numpy",
+      "version": "2.3.5",
+      "record_listed_file_bytes": 55179797,
+      "regular_files_counted": 592,
+      "scope": "Installed distribution RECORD-listed files only; excludes interpreter, OS libraries and unlisted caches."
+    },
+    {
+      "distribution": "opencv-python-headless",
+      "version": "5.1.0.95",
+      "record_listed_file_bytes": 180229734,
+      "regular_files_counted": 75,
+      "scope": "Installed distribution RECORD-listed files only; excludes interpreter, OS libraries and unlisted caches."
+    }
+  ],
+  "external_dependency_audit": {
+    "passed": true,
+    "python_file_opens_after_imports": [
+      "only_model.bin"
+    ],
+    "blocked_access_attempts": [],
+    "training_and_alternate_model_imports_blocked": [
+      "torch",
+      "onnx",
+      "onnxruntime",
+      "sklearn"
+    ],
+    "synthetic_input_shape": [
+      64,
+      64,
+      3
+    ],
+    "output_shape_valid": true,
+    "output_finite": true,
+    "scope": "One synthetic CPU frame. Python audit hooks cover post-import file/socket events; native-library I/O and OS dependencies are not completely sandboxed.",
+    "accuracy_or_speed_benchmark": false
+  },
+  "teacher_policy": "No teacher or pretrained model is used by these feature candidates.",
+  "runtime_threshold_override_risk": "Explicit API overrides exist. This audit uses the bin default; formal deployment config must match the decoded bin threshold. Diagnostic AP/proposal floors are separate evaluator settings.",
+  "accuracy_measured_by_this_audit": false,
+  "performance_benchmark_performed": false,
+  "protocol": {
+    "path": "configs/v3/protocol.json",
+    "bytes": 15790,
+    "sha256": "b43d0f13f4006b9ee50240a3ab0415ee000317f2d3dde2dc968e4a3049ff78d9"
+  },
+  "audit_script": {
+    "path": "scripts/audit_v3_payload.py",
+    "bytes": 16199,
+    "sha256": "a21cc87579dab4eb238f8babd683df0203b4543141b96450e19021fe9cb99dd7"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "scope": "Known Capping clip. CPU integer reference, no hardware timing or ESP-DL execution.",
+  "precision": "INT4 weights expanded to INT8, static symmetric INT8 conv inputs, INT32 accumulators. FP32 inter-layer ops, bias, normalization, SiLU and decode.",
+  "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
+  "source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+  "train_images": 29,
+  "activation_scales": {
+    "blocks.0.conv.weight": 0.007874015748031496,
+    "blocks.1.conv.weight": 0.02890003009105292,
+    "blocks.2.conv.weight": 0.024228584109328863,
+    "blocks.3.conv.weight": 0.029323399536252962,
+    "blocks.4.conv.weight": 0.03898712218277098,
+    "blocks.5.conv.weight": 0.024649070003839927,
+    "lateral16.weight": 0.03898712218277098,
+    "lateral32.weight": 0.023955024133517046,
+    "blocks.6.conv.weight": 0.02154635068938488,
+    "lateral8.weight": 0.029323399536252962,
+    "blocks.7.conv.weight": 0.0371606293625719,
+    "head1.weight": 0.04869237284022054,
+    "head2.weight": 0.038512079734501874
+  },
+  "frames": 517,
+  "convolutions_executed": 6721,
+  "threshold": 0.3499999940395355,
+  "events": [
+    {
+      "event_id": 1,
+      "track_id": 8,
+      "canonical_id": 8,
+      "timestamp": 7.793028754135207,
+      "confirmed_at": 7.96,
+      "point": [
+        652.8000000000001,
+        593.520592836858
+      ],
+      "direction": 1,
+      "count": 1,
+      "score": 0.8716611266136169,
+      "aliases": [
+        8
+      ]
+    },
+    {
+      "event_id": 2,
+      "track_id": 13,
+      "canonical_id": 13,
+      "timestamp": 10.032964257295198,
+      "confirmed_at": 10.2,
+      "point": [
+        652.8000000000001,
+        593.3179259038876
+      ],
+      "direction": 1,
+      "count": 2,
+      "score": 0.8538808822631836,
+      "aliases": [
+        13
+      ]
+    },
+    {
+      "event_id": 3,
+      "track_id": 14,
+      "canonical_id": 14,
+      "timestamp": 12.232875663578476,
+      "confirmed_at": 12.4,
+      "point": [
+        652.8000000000001,
+        593.16666268281
+      ],
+      "direction": 1,
+      "count": 3,
+      "score": 0.8456563353538513,
+      "aliases": [
+        14
+      ]
+    },
+    {
+      "event_id": 4,
+      "track_id": 16,
+      "canonical_id": 16,
+      "timestamp": 14.433094140477245,
+      "confirmed_at": 14.6,
+      "point": [
+        652.8000000000001,
+        588.6130247109419
+      ],
+      "direction": 1,
+      "count": 4,
+      "score": 0.8612262606620789,
+      "aliases": [
+        16
+      ]
+    }
+  ],
+  "counting": {
+    "ground_truth_count": 4,
+    "predicted_count": 4,
+    "absolute_error": 0,
+    "relative_error": 0.0,
+    "relative_error_percent": 0.0,
+    "net_count_agreement": 1.0,
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "duplicate_count": 0,
+    "missed_count": 0,
+    "false_count": 0,
+    "duplicate_rate_per_gt": 0.0,
+    "missed_rate_per_gt": 0.0,
+    "false_rate_per_gt": 0.0,
+    "event_error_rate_per_gt": 0.0,
+    "matching": {
+      "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+      "time_tolerance_s": 0.25,
+      "line_coordinate_tolerance_px": 80.0,
+      "normal_axis_tolerance_px": 80.0,
+      "time_definition": "geometric crossing timestamp, not confirmed_at",
+      "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+    },
+    "matches": [
+      {
+        "gt_index": 0,
+        "prediction_index": 0,
+        "gt_id": 1,
+        "track_id": 8,
+        "gt_timestamp": 7.88,
+        "predicted_timestamp": 7.793028754135207,
+        "absolute_time_error_s": 0.08697124586479266,
+        "line_coordinate_error_px": 10.520592836857986
+      },
+      {
+        "gt_index": 1,
+        "prediction_index": 1,
+        "gt_id": 2,
+        "track_id": 13,
+        "gt_timestamp": 10.12,
+        "predicted_timestamp": 10.032964257295198,
+        "absolute_time_error_s": 0.08703574270480097,
+        "line_coordinate_error_px": 10.317925903887613
+      },
+      {
+        "gt_index": 2,
+        "prediction_index": 2,
+        "gt_id": 3,
+        "track_id": 14,
+        "gt_timestamp": 12.34,
+        "predicted_timestamp": 12.232875663578476,
+        "absolute_time_error_s": 0.10712433642152419,
+        "line_coordinate_error_px": 10.166662682810056
+      },
+      {
+        "gt_index": 3,
+        "prediction_index": 3,
+        "gt_id": 4,
+        "track_id": 16,
+        "gt_timestamp": 14.54,
+        "predicted_timestamp": 14.433094140477245,
+        "absolute_time_error_s": 0.10690585952275455,
+        "line_coordinate_error_px": 5.613024710941886
+      }
+    ],
+    "duplicates": [],
+    "false_events": [],
+    "missed_events": [],
+    "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+    "status": "evaluated"
+  },
+  "sampled_video_detection": {
+    "map50": 0.6732673267326733,
+    "map50_95": 0.36812130789046416
+  }
+}
