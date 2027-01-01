@@ -1,0 +1,183 @@
+{
+  "target": "riscv32",
+  "limit_bytes": 5000,
+  "flash_bytes": 1540,
+  "remaining_bytes": 3460,
+  "raw_flash_bytes": 1525,
+  "alignment_bytes": 15,
+  "linked_padded_bytes": 1480,
+  "bss_bytes": 2936,
+  "section_bytes": {
+    "code": 1424,
+    "bss": 2936,
+    "rodata": 101
+  },
+  "undefined_symbols": [
+    "ulTaskGenericNotifyTake",
+    "xTaskCreatePinnedToCore",
+    "xTaskGenericNotify",
+    "xTaskGetCurrentTaskHandle"
+  ],
+  "forbidden_symbols": [],
+  "integer_only": true,
+  "passed": true,
+  "scope": "Pre-link ALLOC+CONTENTS. Round each up to max(4, ELF alignment). Use the larger of this and the optional padded map contributions. BSS, stacks, external runtime and instrumentation are separate.",
+  "objects": [
+    {
+      "file": "core.c.obj",
+      "arch": "riscv32",
+      "sections": [
+        {
+          "section": ".text.add",
+          "kind": "code",
+          "bytes": 230,
+          "padded": 232,
+          "alignment": 4
+        },
+        {
+          "section": ".text.scan",
+          "kind": "code",
+          "bytes": 210,
+          "padded": 212,
+          "alignment": 4
+        },
+        {
+          "section": ".text.finish",
+          "kind": "code",
+          "bytes": 726,
+          "padded": 728,
+          "alignment": 4
+        },
+        {
+          "section": ".sbss.last",
+          "kind": "bss",
+          "bytes": 4,
+          "padded": 4,
+          "alignment": 4
+        },
+        {
+          "section": ".bss.tr",
+          "kind": "bss",
+          "bytes": 432,
+          "padded": 432,
+          "alignment": 4
+        },
+        {
+          "section": ".bss.points",
+          "kind": "bss",
+          "bytes": 2048,
+          "padded": 2048,
+          "alignment": 4
+        },
+        {
+          "section": ".sbss.total",
+          "kind": "bss",
+          "bytes": 4,
+          "padded": 4,
+          "alignment": 4
+        },
+        {
+          "section": ".sbss.n",
+          "kind": "bss",
+          "bytes": 4,
+          "padded": 4,
+          "alignment": 4
+        },
+        {
+          "section": ".bss.box",
+          "kind": "bss",
+          "bytes": 432,
+          "padded": 432,
+          "alignment": 4
+        },
+        {
+          "section": ".rodata.R",
+          "kind": "rodata",
+          "bytes": 96,
+          "padded": 96,
+          "alignment": 4
+        }
+      ],
+      "floating_instructions": {}
+    },
+    {
+      "file": "scheduler.c.obj",
+      "arch": "riscv32",
+      "sections": [
+        {
+          "section": ".text.work",
+          "kind": "code",
+          "bytes": 66,
+          "padded": 68,
+          "alignment": 4
+        },
+        {
+          "section": ".rodata.setup_worker.str1.4",
+          "kind": "rodata",
+          "bytes": 5,
+          "padded": 8,
+          "alignment": 4
+        },
+        {
+          "section": ".text.setup_worker",
+          "kind": "code",
+          "bytes": 74,
+          "padded": 76,
+          "alignment": 4
+        },
+        {
+          "section": ".text.step",
+          "kind": "code",
+          "bytes": 118,
+          "padded": 120,
+          "alignment": 4
+        },
+        {
+          "section": ".sbss.image",
+          "kind": "bss",
+          "bytes": 4,
+          "padded": 4,
+          "alignment": 4
+        },
+        {
+          "section": ".sbss.helper",
+          "kind": "bss",
+          "bytes": 4,
+          "padded": 4,
+          "alignment": 4
+        },
+        {
+          "section": ".sbss.main_task",
+          "kind": "bss",
+          "bytes": 4,
+          "padded": 4,
+          "alignment": 4
+        }
+      ],
+      "floating_instructions": {}
+    }
+  ],
+  "source_files": [
+    {
+      "name": "core.c",
+      "bytes": 3094,
+      "sha256": "cc351a7b23176f7702d2d6350278c98c034d315b590fb05cc3f986521ab2a15f"
+    },
+    {
+      "name": "scheduler.c",
+      "bytes": 790,
+      "sha256": "b119e41b4c7ff2625f3fe43c2e74d16d2f8b40e24419f6d4f6f30195233eaf29"
+    },
+    {
+      "name": "core.h",
+      "bytes": 374,
+      "sha256": "17b158917fdf9596a1992d51448a3348fdf985744894bcaaf80a4581a6275bba"
+    },
+    {
+      "name": "rules.h",
+      "bytes": 406,
+      "sha256": "3aca264b18d6ba2131de3a7cfaf9f7858eaccce98a104e57b7830d056ef28813"
+    }
+  ],
+  "source_bytes": 4664
+}

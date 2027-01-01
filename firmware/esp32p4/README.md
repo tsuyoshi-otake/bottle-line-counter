@@ -6,6 +6,12 @@
 
 **Espressif公式のESP EmulatorでESP32-P4向けのCコードを動かし、実写映像の通過4件をすべて照合できました。** v0.2.0ではモデルを4,422バイトに保ち、2コアの仮想時間で画像読込から追跡・計数までを87.07 msから39.50 msに短縮しました。処理速度は11.48 FPSから**25.31 FPS（2.20倍）**になりました。実機、カメラ入力、消費電力は未検証です。
 
+### Heuristic Learningとの比較
+
+同じ104枚を使った2コアの平均仮想処理時間は、Dense4の **39.504 ms/枚** に対し、整数演算のHeuristic Learning版は **0.154 ms/枚** でした。両方式とも4本を計数しました。新方式は固定位置と赤いキャップに依存し、白黒に加工した映像をPCで試すと4本すべてを見逃しました。以下の手順はDense4用です。
+
+[両機種の比較と再現手順](../heuristic/) · [S3での比較動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-dense4-vs-hl.mp4) · [Heuristic Learning版の実行用ZIP](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-hl5k-esp32-v0.1.0.zip)
+
 ## 準備
 
 Linux x86-64向けの例です。空の作業ディレクトリで [ESP Emulator v1.7.0](https://github.com/espressif/esp-emulator/releases/tag/v1.7.0) を取得し、公開アーカイブのハッシュを検証します。以下は同じBashのシェルで順に実行します。ほかのOSでは対応する配布ファイルを使い、`esp-emu` をPATHに追加してください。自動計測スクリプトはLinux用です。

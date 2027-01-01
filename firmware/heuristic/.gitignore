@@ -1,0 +1,6 @@
+/build*/
+/sdkconfig*
+/out/
+/host
+*.bin
+*.mp4

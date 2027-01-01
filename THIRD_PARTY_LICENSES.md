@@ -8,6 +8,12 @@
 - この配布版のDense4の教師モデルは、学習区間の29枚から本プロジェクトで学習しました。YOLOX、Ultralytics、Grounding DINO、SAMなどの重みは配布物に含めていません。
 - 追跡・通過判定は独自実装です。ESP-DLとESP-NNは移植検討用の資料です。
 
+## Heuristic Learning 版
+
+[実験版](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/heuristic-v0.1.0) のC実装、判定規則と学習コードは [MIT](LICENSE) です。[Heuristic Learningの記事](https://trinkle23897.github.io/beating-neural-nets/) を参考に、製造ライン専用の画素比較と規則探索を独自に実装しました。記事のコードや学習済みデータは取り込んでいません。学習には既存の目視修正済み枠を再利用しました。初期候補の生成に使われたYOLOX-Sの重みは配布していません。
+
+ZIPには比較対象のDense4、ESP32-S3とESP32-P4の各方式のアプリとブートローダー、共通の104枚の入力、原映像、注釈、比較動画を収録しています。独自ソースのMIT、[映像と注釈のCC BY 3.0](VIDEO_CREDITS.md)、以下のSDKとランタイムの条件をそれぞれ適用します。`licenses/` の一覧と権利表示を保持してください。
+
 ## 実行環境
 
 依存ライブラリと実行ファイルは各配布元から別途インストールします。各パッケージの付属ライセンスと同梱ライブラリの権利表示を保持してください。

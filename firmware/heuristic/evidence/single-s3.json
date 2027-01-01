@@ -1,0 +1,218 @@
+{
+  "target": "xtensa",
+  "limit_bytes": 5000,
+  "flash_bytes": 1476,
+  "remaining_bytes": 3524,
+  "raw_flash_bytes": 1463,
+  "alignment_bytes": 13,
+  "linked_padded_bytes": null,
+  "bss_bytes": 2936,
+  "section_bytes": {
+    "literal": 152,
+    "code": 1210,
+    "rodata": 101,
+    "bss": 2936
+  },
+  "undefined_symbols": [
+    "ulTaskGenericNotifyTake",
+    "xTaskCreatePinnedToCore",
+    "xTaskGenericNotify",
+    "xTaskGetCurrentTaskHandle"
+  ],
+  "forbidden_symbols": [],
+  "integer_only": true,
+  "passed": true,
+  "scope": "Pre-link ALLOC+CONTENTS. Round each up to max(4, ELF alignment). Use the larger of this and the optional padded map contributions. BSS, stacks, external runtime and instrumentation are separate.",
+  "objects": [
+    {
+      "file": "single-s3.o",
+      "arch": "xtensa",
+      "sections": [
+        {
+          "section": ".literal.add",
+          "kind": "literal",
+          "bytes": 16,
+          "padded": 16,
+          "alignment": 4
+        },
+        {
+          "section": ".literal.scan$part$0",
+          "kind": "literal",
+          "bytes": 4,
+          "padded": 4,
+          "alignment": 4
+        },
+        {
+          "section": ".literal.scan",
+          "kind": "literal",
+          "bytes": 12,
+          "padded": 12,
+          "alignment": 4
+        },
+        {
+          "section": ".literal.work",
+          "kind": "literal",
+          "bytes": 20,
+          "padded": 20,
+          "alignment": 4
+        },
+        {
+          "section": ".literal.finish",
+          "kind": "literal",
+          "bytes": 44,
+          "padded": 44,
+          "alignment": 4
+        },
+        {
+          "section": ".literal.setup_worker",
+          "kind": "literal",
+          "bytes": 24,
+          "padded": 24,
+          "alignment": 4
+        },
+        {
+          "section": ".literal.step",
+          "kind": "literal",
+          "bytes": 32,
+          "padded": 32,
+          "alignment": 4
+        },
+        {
+          "section": ".text.add",
+          "kind": "code",
+          "bytes": 210,
+          "padded": 212,
+          "alignment": 4
+        },
+        {
+          "section": ".text.scan$part$0",
+          "kind": "code",
+          "bytes": 110,
+          "padded": 112,
+          "alignment": 4
+        },
+        {
+          "section": ".text.scan",
+          "kind": "code",
+          "bytes": 89,
+          "padded": 92,
+          "alignment": 4
+        },
+        {
+          "section": ".text.work",
+          "kind": "code",
+          "bytes": 51,
+          "padded": 52,
+          "alignment": 4
+        },
+        {
+          "section": ".text.finish",
+          "kind": "code",
+          "bytes": 614,
+          "padded": 616,
+          "alignment": 4
+        },
+        {
+          "section": ".rodata.setup_worker.str1.1",
+          "kind": "rodata",
+          "bytes": 5,
+          "padded": 8,
+          "alignment": 4
+        },
+        {
+          "section": ".text.setup_worker",
+          "kind": "code",
+          "bytes": 52,
+          "padded": 52,
+          "alignment": 4
+        },
+        {
+          "section": ".text.step",
+          "kind": "code",
+          "bytes": 84,
+          "padded": 84,
+          "alignment": 4
+        },
+        {
+          "section": ".bss.image",
+          "kind": "bss",
+          "bytes": 4,
+          "padded": 4,
+          "alignment": 4
+        },
+        {
+          "section": ".bss.helper",
+          "kind": "bss",
+          "bytes": 4,
+          "padded": 4,
+          "alignment": 4
+        },
+        {
+          "section": ".bss.main_task",
+          "kind": "bss",
+          "bytes": 4,
+          "padded": 4,
+          "alignment": 4
+        },
+        {
+          "section": ".bss.last",
+          "kind": "bss",
+          "bytes": 4,
+          "padded": 4,
+          "alignment": 4
+        },
+        {
+          "section": ".bss.tr",
+          "kind": "bss",
+          "bytes": 432,
+          "padded": 432,
+          "alignment": 4
+        },
+        {
+          "section": ".bss.points",
+          "kind": "bss",
+          "bytes": 2048,
+          "padded": 2048,
+          "alignment": 4
+        },
+        {
+          "section": ".bss.total",
+          "kind": "bss",
+          "bytes": 4,
+          "padded": 4,
+          "alignment": 4
+        },
+        {
+          "section": ".bss.n",
+          "kind": "bss",
+          "bytes": 4,
+          "padded": 4,
+          "alignment": 4
+        },
+        {
+          "section": ".bss.box",
+          "kind": "bss",
+          "bytes": 432,
+          "padded": 432,
+          "alignment": 4
+        },
+        {
+          "section": ".rodata.R",
+          "kind": "rodata",
+          "bytes": 96,
+          "padded": 96,
+          "alignment": 4
+        }
+      ],
+      "floating_instructions": {}
+    }
+  ],
+  "source_files": [
+    {
+      "name": "bottle-hl5k.c",
+      "bytes": 4596,
+      "sha256": "cfc512c73f661d5e246161cf65cfc4af3de97d0add67c8da59e6e5a31b176248"
+    }
+  ],
+  "source_bytes": 4596
+}

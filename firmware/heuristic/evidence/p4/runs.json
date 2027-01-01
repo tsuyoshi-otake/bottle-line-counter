@@ -1,0 +1,101 @@
+{
+  "chip": "esp32p4",
+  "workers": "CNN/scan workers; OS boots two cores",
+  "order": "1221",
+  "emulator": "esp-emu 1.7.0",
+  "emulator_sha256": "a79aefaed92c1944943a534736f97fd2a564ebf495db16fe4dfb9c1b150f4aba",
+  "source_tensor_sha256": "313b1bad7b1d8254fbd19329f74b148ecb35dec8934b3490833fe3e4f16d6657",
+  "app_sha256": "aa534128ed18053e7f20aa494fff06da799f0c0c4cc7b44b7886803be2862d9a",
+  "app_bytes": 171696,
+  "host": "x86_64",
+  "runs": [
+    {
+      "log": "run-01-1core.txt",
+      "workers": 1,
+      "command": [
+        "esp-emu",
+        "--chip",
+        "esp32p4",
+        "--firmware",
+        "build-p4/replay-1.bin",
+        "--psram-size",
+        "32M",
+        "--timeout",
+        "3600s",
+        "--exit-on",
+        "HL_RUN_FINISHED",
+        "--fail-text",
+        "Rebooting..."
+      ],
+      "host_wall_ns": 447317366,
+      "log_sha256": "b5af4f8a47409ce63ce7bb10a21223a3bd59c784112d305be64241bd709cd84d",
+      "image_sha256": "dae4048fa0146e179232ea46b61e6c9b5011953d9fd5df3aca260f2c00880a2c"
+    },
+    {
+      "log": "run-02-2core.txt",
+      "workers": 2,
+      "command": [
+        "esp-emu",
+        "--chip",
+        "esp32p4",
+        "--firmware",
+        "build-p4/replay-2.bin",
+        "--psram-size",
+        "32M",
+        "--timeout",
+        "3600s",
+        "--exit-on",
+        "HL_RUN_FINISHED",
+        "--fail-text",
+        "Rebooting..."
+      ],
+      "host_wall_ns": 1193436302,
+      "log_sha256": "56ffb2eaad03904ccb507de7e4934e3695e8a41a3c4867c7e9932cb02ea0b978",
+      "image_sha256": "f18de1cb9296a6d24a3a51e54991ad1e87070331605b9e8ba212566b50a7275e"
+    },
+    {
+      "log": "run-03-2core.txt",
+      "workers": 2,
+      "command": [
+        "esp-emu",
+        "--chip",
+        "esp32p4",
+        "--firmware",
+        "build-p4/replay-2.bin",
+        "--psram-size",
+        "32M",
+        "--timeout",
+        "3600s",
+        "--exit-on",
+        "HL_RUN_FINISHED",
+        "--fail-text",
+        "Rebooting..."
+      ],
+      "host_wall_ns": 1072066978,
+      "log_sha256": "56ffb2eaad03904ccb507de7e4934e3695e8a41a3c4867c7e9932cb02ea0b978",
+      "image_sha256": "f18de1cb9296a6d24a3a51e54991ad1e87070331605b9e8ba212566b50a7275e"
+    },
+    {
+      "log": "run-04-1core.txt",
+      "workers": 1,
+      "command": [
+        "esp-emu",
+        "--chip",
+        "esp32p4",
+        "--firmware",
+        "build-p4/replay-1.bin",
+        "--psram-size",
+        "32M",
+        "--timeout",
+        "3600s",
+        "--exit-on",
+        "HL_RUN_FINISHED",
+        "--fail-text",
+        "Rebooting..."
+      ],
+      "host_wall_ns": 1073938547,
+      "log_sha256": "b5af4f8a47409ce63ce7bb10a21223a3bd59c784112d305be64241bd709cd84d",
+      "image_sha256": "dae4048fa0146e179232ea46b61e6c9b5011953d9fd5df3aca260f2c00880a2c"
+    }
+  ]
+}

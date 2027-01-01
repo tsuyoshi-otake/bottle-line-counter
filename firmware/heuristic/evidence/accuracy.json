@@ -1,0 +1,2187 @@
+{
+  "protocol": [
+    "Capping machine in action. One known recording with four physical crossings.",
+    "Ground truth is a single assistant visual review, not two-person adjudication.",
+    "All 104 sampled inputs per run. All includes reviewed train, validation and test images.",
+    "Only exact source-frame intersections are used for box and sparse identity scoring.",
+    "Test t >= 13.5 s is a same-recording temporal slice with continuous track history.",
+    "The same physical bottles may occur in several slices. No independent-line claim.",
+    "The evaluator uses every FRAME candidate including track ID 0. P/R/F1 at IoU 0.50.",
+    "assigned_boxes repeats detection scoring for displayed boxes only, excluding track ID 0.",
+    "One-class AP uses 101 recall points and scores emitted by each firmware after filtering.",
+    "Events use geometric crossing time with ±250 ms and ±80 px gates, not confirmation time.",
+    "Sparse MOT uses assigned detections only. Intermediate ID changes can go unobserved."
+  ],
+  "annotations_sha256": {
+    "capping_train_reviewed.json": "4ed3c8866175601c1e9618d796216550e265c088b8dfc211db252e5127ba38bc",
+    "capping_manual_coco.json": "1c0361025431a7d8f5705a39354de711dd20486b645a6fc66a3a1678fe5a403c",
+    "capping_events_gt.json": "a36bcf25bd61e085b6ca3cfde11c0292075025432c07547539f15505cbff9481"
+  },
+  "dense4_input_sha256": "313b1bad7b1d8254fbd19329f74b148ecb35dec8934b3490833fe3e4f16d6657",
+  "runs": {
+    "dense4_s3": {
+      "log_name": "run-02-2core.txt",
+      "log_sha256": "04451293ca215fff023d55d76d0fdc7f4fcaf03bdf23a422ef59f3f17a11fa2c",
+      "frame_count": 104,
+      "candidates": 441,
+      "predictions": [
+        {
+          "track_id": 8,
+          "frame_index": 200,
+          "timestamp": 7.783,
+          "confirmed_at": 8.0,
+          "count": 1,
+          "direction": 1,
+          "point": [
+            652.8,
+            591
+          ]
+        },
+        {
+          "track_id": 10,
+          "frame_index": 255,
+          "timestamp": 10.083,
+          "confirmed_at": 10.2,
+          "count": 2,
+          "direction": 1,
+          "point": [
+            652.8,
+            582
+          ]
+        },
+        {
+          "track_id": 11,
+          "frame_index": 310,
+          "timestamp": 12.282,
+          "confirmed_at": 12.4,
+          "count": 3,
+          "direction": 1,
+          "point": [
+            652.8,
+            591
+          ]
+        },
+        {
+          "track_id": 13,
+          "frame_index": 365,
+          "timestamp": 14.482,
+          "confirmed_at": 14.6,
+          "count": 4,
+          "direction": 1,
+          "point": [
+            652.8,
+            565
+          ]
+        }
+      ],
+      "all": {
+        "detection": {
+          "image_count": 16,
+          "gt_count": 44,
+          "prediction_count": 62,
+          "tp": 40,
+          "fp": 22,
+          "fn": 4,
+          "precision": 0.6451612903225806,
+          "recall": 0.9090909090909091,
+          "f1": 0.7547169811320755,
+          "map50": 0.8906858467001714,
+          "map50_95": 0.5698097585804384,
+          "frame_indices": [
+            0,
+            90,
+            120,
+            150,
+            180,
+            210,
+            250,
+            275,
+            300,
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 4,
+          "predicted_count": 4,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 1,
+              "track_id": 8,
+              "gt_timestamp": 7.88,
+              "predicted_timestamp": 7.783,
+              "absolute_time_error_s": 0.09699999999999953,
+              "line_coordinate_error_px": 8.0
+            },
+            {
+              "gt_index": 1,
+              "prediction_index": 1,
+              "gt_id": 2,
+              "track_id": 10,
+              "gt_timestamp": 10.12,
+              "predicted_timestamp": 10.083,
+              "absolute_time_error_s": 0.036999999999999034,
+              "line_coordinate_error_px": 1.0
+            },
+            {
+              "gt_index": 2,
+              "prediction_index": 2,
+              "gt_id": 3,
+              "track_id": 11,
+              "gt_timestamp": 12.34,
+              "predicted_timestamp": 12.282,
+              "absolute_time_error_s": 0.05799999999999983,
+              "line_coordinate_error_px": 8.0
+            },
+            {
+              "gt_index": 3,
+              "prediction_index": 3,
+              "gt_id": 4,
+              "track_id": 13,
+              "gt_timestamp": 14.54,
+              "predicted_timestamp": 14.482,
+              "absolute_time_error_s": 0.05799999999999983,
+              "line_coordinate_error_px": 18.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 62.5
+        },
+        "assigned_boxes": {
+          "image_count": 16,
+          "gt_count": 44,
+          "prediction_count": 39,
+          "tp": 38,
+          "fp": 1,
+          "fn": 6,
+          "precision": 0.9743589743589743,
+          "recall": 0.8636363636363636,
+          "f1": 0.9156626506024096,
+          "map50": 0.8560548362528559,
+          "map50_95": 0.5515731993037485
+        },
+        "sampled_tracking": {
+          "mota": 0.5909090909090909,
+          "idf1": 0.4578313253012048,
+          "hota": 0.4285641308966434,
+          "id_switches": 11,
+          "sampled_frame_count": 16,
+          "gt_detections": 44,
+          "predicted_detections": 39,
+          "gt_identities": 4,
+          "predicted_identities": 10,
+          "clear_tp": 38,
+          "clear_fp": 1,
+          "clear_fn": 6,
+          "id_tp": 19,
+          "id_fp": 20,
+          "id_fn": 25,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      },
+      "train": {
+        "detection": {
+          "image_count": 6,
+          "gt_count": 24,
+          "prediction_count": 28,
+          "tp": 23,
+          "fp": 5,
+          "fn": 1,
+          "precision": 0.8214285714285714,
+          "recall": 0.9583333333333334,
+          "f1": 0.8846153846153846,
+          "map50": 0.948844884488449,
+          "map50_95": 0.6975276991984913,
+          "frame_indices": [
+            0,
+            90,
+            120,
+            150,
+            180,
+            210
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 1,
+          "predicted_count": 1,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 1,
+              "track_id": 8,
+              "gt_timestamp": 7.88,
+              "predicted_timestamp": 7.783,
+              "absolute_time_error_s": 0.09699999999999953,
+              "line_coordinate_error_px": 8.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 97.0
+        },
+        "assigned_boxes": {
+          "image_count": 6,
+          "gt_count": 24,
+          "prediction_count": 24,
+          "tp": 23,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9583333333333334,
+          "recall": 0.9583333333333334,
+          "f1": 0.9583333333333334,
+          "map50": 0.948844884488449,
+          "map50_95": 0.6975276991984913
+        },
+        "sampled_tracking": {
+          "mota": 0.75,
+          "idf1": 0.75,
+          "hota": 0.7045642364203215,
+          "id_switches": 4,
+          "sampled_frame_count": 6,
+          "gt_detections": 24,
+          "predicted_detections": 24,
+          "gt_identities": 4,
+          "predicted_identities": 6,
+          "clear_tp": 23,
+          "clear_fp": 1,
+          "clear_fn": 1,
+          "id_tp": 18,
+          "id_fp": 6,
+          "id_fn": 6,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      },
+      "validation": {
+        "detection": {
+          "image_count": 3,
+          "gt_count": 11,
+          "prediction_count": 12,
+          "tp": 11,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9166666666666666,
+          "recall": 1.0,
+          "f1": 0.9565217391304348,
+          "map50": 1.0,
+          "map50_95": 0.5371174617461747,
+          "frame_indices": [
+            250,
+            275,
+            300
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 2,
+          "predicted_count": 2,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 2,
+              "track_id": 10,
+              "gt_timestamp": 10.12,
+              "predicted_timestamp": 10.083,
+              "absolute_time_error_s": 0.036999999999999034,
+              "line_coordinate_error_px": 1.0
+            },
+            {
+              "gt_index": 1,
+              "prediction_index": 1,
+              "gt_id": 3,
+              "track_id": 11,
+              "gt_timestamp": 12.34,
+              "predicted_timestamp": 12.282,
+              "absolute_time_error_s": 0.05799999999999983,
+              "line_coordinate_error_px": 8.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 47.5
+        },
+        "assigned_boxes": {
+          "image_count": 3,
+          "gt_count": 11,
+          "prediction_count": 10,
+          "tp": 10,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9090909090909091,
+          "f1": 0.9523809523809523,
+          "map50": 0.900990099009901,
+          "map50_95": 0.5110148514851486
+        },
+        "sampled_tracking": {
+          "mota": 0.6363636363636364,
+          "idf1": 0.6666666666666666,
+          "hota": 0.533748181670395,
+          "id_switches": 3,
+          "sampled_frame_count": 3,
+          "gt_detections": 11,
+          "predicted_detections": 10,
+          "gt_identities": 4,
+          "predicted_identities": 6,
+          "clear_tp": 10,
+          "clear_fp": 0,
+          "clear_fn": 1,
+          "id_tp": 7,
+          "id_fp": 3,
+          "id_fn": 4,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      },
+      "test": {
+        "detection": {
+          "image_count": 7,
+          "gt_count": 9,
+          "prediction_count": 22,
+          "tp": 6,
+          "fp": 16,
+          "fn": 3,
+          "precision": 0.2727272727272727,
+          "recall": 0.6666666666666666,
+          "f1": 0.3870967741935484,
+          "map50": 0.6179867986798679,
+          "map50_95": 0.2637788778877888,
+          "frame_indices": [
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 1,
+          "predicted_count": 1,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 4,
+              "track_id": 13,
+              "gt_timestamp": 14.54,
+              "predicted_timestamp": 14.482,
+              "absolute_time_error_s": 0.05799999999999983,
+              "line_coordinate_error_px": 18.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 58.0
+        },
+        "assigned_boxes": {
+          "image_count": 7,
+          "gt_count": 9,
+          "prediction_count": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.5555555555555556,
+          "f1": 0.7142857142857143,
+          "map50": 0.5544554455445545,
+          "map50_95": 0.23128712871287133
+        },
+        "sampled_tracking": {
+          "mota": 0.4444444444444444,
+          "idf1": 0.5714285714285714,
+          "hota": 0.3601212427705099,
+          "id_switches": 1,
+          "sampled_frame_count": 7,
+          "gt_detections": 9,
+          "predicted_detections": 5,
+          "gt_identities": 3,
+          "predicted_identities": 3,
+          "clear_tp": 5,
+          "clear_fp": 0,
+          "clear_fn": 4,
+          "id_tp": 4,
+          "id_fp": 1,
+          "id_fn": 5,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      }
+    },
+    "dense4_p4": {
+      "log_name": "run-02-2core.txt",
+      "log_sha256": "f803a43ba5086f5296801cb817af8c1e222d17d03a390860d15216a2989ab2ee",
+      "frame_count": 104,
+      "candidates": 441,
+      "predictions": [
+        {
+          "track_id": 8,
+          "frame_index": 200,
+          "timestamp": 7.783,
+          "confirmed_at": 8.0,
+          "count": 1,
+          "direction": 1,
+          "point": [
+            652.8,
+            591
+          ]
+        },
+        {
+          "track_id": 10,
+          "frame_index": 255,
+          "timestamp": 10.083,
+          "confirmed_at": 10.2,
+          "count": 2,
+          "direction": 1,
+          "point": [
+            652.8,
+            582
+          ]
+        },
+        {
+          "track_id": 11,
+          "frame_index": 310,
+          "timestamp": 12.282,
+          "confirmed_at": 12.4,
+          "count": 3,
+          "direction": 1,
+          "point": [
+            652.8,
+            591
+          ]
+        },
+        {
+          "track_id": 13,
+          "frame_index": 365,
+          "timestamp": 14.482,
+          "confirmed_at": 14.6,
+          "count": 4,
+          "direction": 1,
+          "point": [
+            652.8,
+            565
+          ]
+        }
+      ],
+      "all": {
+        "detection": {
+          "image_count": 16,
+          "gt_count": 44,
+          "prediction_count": 62,
+          "tp": 40,
+          "fp": 22,
+          "fn": 4,
+          "precision": 0.6451612903225806,
+          "recall": 0.9090909090909091,
+          "f1": 0.7547169811320755,
+          "map50": 0.8906858467001714,
+          "map50_95": 0.5698097585804384,
+          "frame_indices": [
+            0,
+            90,
+            120,
+            150,
+            180,
+            210,
+            250,
+            275,
+            300,
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 4,
+          "predicted_count": 4,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 1,
+              "track_id": 8,
+              "gt_timestamp": 7.88,
+              "predicted_timestamp": 7.783,
+              "absolute_time_error_s": 0.09699999999999953,
+              "line_coordinate_error_px": 8.0
+            },
+            {
+              "gt_index": 1,
+              "prediction_index": 1,
+              "gt_id": 2,
+              "track_id": 10,
+              "gt_timestamp": 10.12,
+              "predicted_timestamp": 10.083,
+              "absolute_time_error_s": 0.036999999999999034,
+              "line_coordinate_error_px": 1.0
+            },
+            {
+              "gt_index": 2,
+              "prediction_index": 2,
+              "gt_id": 3,
+              "track_id": 11,
+              "gt_timestamp": 12.34,
+              "predicted_timestamp": 12.282,
+              "absolute_time_error_s": 0.05799999999999983,
+              "line_coordinate_error_px": 8.0
+            },
+            {
+              "gt_index": 3,
+              "prediction_index": 3,
+              "gt_id": 4,
+              "track_id": 13,
+              "gt_timestamp": 14.54,
+              "predicted_timestamp": 14.482,
+              "absolute_time_error_s": 0.05799999999999983,
+              "line_coordinate_error_px": 18.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 62.5
+        },
+        "assigned_boxes": {
+          "image_count": 16,
+          "gt_count": 44,
+          "prediction_count": 39,
+          "tp": 38,
+          "fp": 1,
+          "fn": 6,
+          "precision": 0.9743589743589743,
+          "recall": 0.8636363636363636,
+          "f1": 0.9156626506024096,
+          "map50": 0.8560548362528559,
+          "map50_95": 0.5515731993037485
+        },
+        "sampled_tracking": {
+          "mota": 0.5909090909090909,
+          "idf1": 0.4578313253012048,
+          "hota": 0.4285641308966434,
+          "id_switches": 11,
+          "sampled_frame_count": 16,
+          "gt_detections": 44,
+          "predicted_detections": 39,
+          "gt_identities": 4,
+          "predicted_identities": 10,
+          "clear_tp": 38,
+          "clear_fp": 1,
+          "clear_fn": 6,
+          "id_tp": 19,
+          "id_fp": 20,
+          "id_fn": 25,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      },
+      "train": {
+        "detection": {
+          "image_count": 6,
+          "gt_count": 24,
+          "prediction_count": 28,
+          "tp": 23,
+          "fp": 5,
+          "fn": 1,
+          "precision": 0.8214285714285714,
+          "recall": 0.9583333333333334,
+          "f1": 0.8846153846153846,
+          "map50": 0.948844884488449,
+          "map50_95": 0.6975276991984913,
+          "frame_indices": [
+            0,
+            90,
+            120,
+            150,
+            180,
+            210
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 1,
+          "predicted_count": 1,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 1,
+              "track_id": 8,
+              "gt_timestamp": 7.88,
+              "predicted_timestamp": 7.783,
+              "absolute_time_error_s": 0.09699999999999953,
+              "line_coordinate_error_px": 8.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 97.0
+        },
+        "assigned_boxes": {
+          "image_count": 6,
+          "gt_count": 24,
+          "prediction_count": 24,
+          "tp": 23,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9583333333333334,
+          "recall": 0.9583333333333334,
+          "f1": 0.9583333333333334,
+          "map50": 0.948844884488449,
+          "map50_95": 0.6975276991984913
+        },
+        "sampled_tracking": {
+          "mota": 0.75,
+          "idf1": 0.75,
+          "hota": 0.7045642364203215,
+          "id_switches": 4,
+          "sampled_frame_count": 6,
+          "gt_detections": 24,
+          "predicted_detections": 24,
+          "gt_identities": 4,
+          "predicted_identities": 6,
+          "clear_tp": 23,
+          "clear_fp": 1,
+          "clear_fn": 1,
+          "id_tp": 18,
+          "id_fp": 6,
+          "id_fn": 6,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      },
+      "validation": {
+        "detection": {
+          "image_count": 3,
+          "gt_count": 11,
+          "prediction_count": 12,
+          "tp": 11,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9166666666666666,
+          "recall": 1.0,
+          "f1": 0.9565217391304348,
+          "map50": 1.0,
+          "map50_95": 0.5371174617461747,
+          "frame_indices": [
+            250,
+            275,
+            300
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 2,
+          "predicted_count": 2,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 2,
+              "track_id": 10,
+              "gt_timestamp": 10.12,
+              "predicted_timestamp": 10.083,
+              "absolute_time_error_s": 0.036999999999999034,
+              "line_coordinate_error_px": 1.0
+            },
+            {
+              "gt_index": 1,
+              "prediction_index": 1,
+              "gt_id": 3,
+              "track_id": 11,
+              "gt_timestamp": 12.34,
+              "predicted_timestamp": 12.282,
+              "absolute_time_error_s": 0.05799999999999983,
+              "line_coordinate_error_px": 8.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 47.5
+        },
+        "assigned_boxes": {
+          "image_count": 3,
+          "gt_count": 11,
+          "prediction_count": 10,
+          "tp": 10,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9090909090909091,
+          "f1": 0.9523809523809523,
+          "map50": 0.900990099009901,
+          "map50_95": 0.5110148514851486
+        },
+        "sampled_tracking": {
+          "mota": 0.6363636363636364,
+          "idf1": 0.6666666666666666,
+          "hota": 0.533748181670395,
+          "id_switches": 3,
+          "sampled_frame_count": 3,
+          "gt_detections": 11,
+          "predicted_detections": 10,
+          "gt_identities": 4,
+          "predicted_identities": 6,
+          "clear_tp": 10,
+          "clear_fp": 0,
+          "clear_fn": 1,
+          "id_tp": 7,
+          "id_fp": 3,
+          "id_fn": 4,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      },
+      "test": {
+        "detection": {
+          "image_count": 7,
+          "gt_count": 9,
+          "prediction_count": 22,
+          "tp": 6,
+          "fp": 16,
+          "fn": 3,
+          "precision": 0.2727272727272727,
+          "recall": 0.6666666666666666,
+          "f1": 0.3870967741935484,
+          "map50": 0.6179867986798679,
+          "map50_95": 0.2637788778877888,
+          "frame_indices": [
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 1,
+          "predicted_count": 1,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 4,
+              "track_id": 13,
+              "gt_timestamp": 14.54,
+              "predicted_timestamp": 14.482,
+              "absolute_time_error_s": 0.05799999999999983,
+              "line_coordinate_error_px": 18.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 58.0
+        },
+        "assigned_boxes": {
+          "image_count": 7,
+          "gt_count": 9,
+          "prediction_count": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.5555555555555556,
+          "f1": 0.7142857142857143,
+          "map50": 0.5544554455445545,
+          "map50_95": 0.23128712871287133
+        },
+        "sampled_tracking": {
+          "mota": 0.4444444444444444,
+          "idf1": 0.5714285714285714,
+          "hota": 0.3601212427705099,
+          "id_switches": 1,
+          "sampled_frame_count": 7,
+          "gt_detections": 9,
+          "predicted_detections": 5,
+          "gt_identities": 3,
+          "predicted_identities": 3,
+          "clear_tp": 5,
+          "clear_fp": 0,
+          "clear_fn": 4,
+          "id_tp": 4,
+          "id_fp": 1,
+          "id_fn": 5,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      }
+    },
+    "hl_s3": {
+      "log_name": "run-02-2core.txt",
+      "log_sha256": "75ac0c038711aed5cf1fe170b56b8348e246940e356660fcda82d813f41e75b9",
+      "frame_count": 104,
+      "candidates": 300,
+      "predictions": [
+        {
+          "track_id": 1,
+          "frame_index": 200,
+          "timestamp": 7.893,
+          "confirmed_at": 8.0,
+          "count": 1,
+          "direction": 1,
+          "point": [
+            652.8,
+            584
+          ]
+        },
+        {
+          "track_id": 2,
+          "frame_index": 255,
+          "timestamp": 10.119,
+          "confirmed_at": 10.2,
+          "count": 2,
+          "direction": 1,
+          "point": [
+            652.8,
+            584
+          ]
+        },
+        {
+          "track_id": 3,
+          "frame_index": 310,
+          "timestamp": 12.34,
+          "confirmed_at": 12.4,
+          "count": 3,
+          "direction": 1,
+          "point": [
+            652.8,
+            584
+          ]
+        },
+        {
+          "track_id": 4,
+          "frame_index": 365,
+          "timestamp": 14.526,
+          "confirmed_at": 14.6,
+          "count": 4,
+          "direction": 1,
+          "point": [
+            652.8,
+            584
+          ]
+        }
+      ],
+      "all": {
+        "detection": {
+          "image_count": 16,
+          "gt_count": 44,
+          "prediction_count": 43,
+          "tp": 42,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9767441860465116,
+          "recall": 0.9545454545454546,
+          "f1": 0.9655172413793104,
+          "map50": 0.9451991710798988,
+          "map50_95": 0.7999687751400268,
+          "frame_indices": [
+            0,
+            90,
+            120,
+            150,
+            180,
+            210,
+            250,
+            275,
+            300,
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 4,
+          "predicted_count": 4,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 1,
+              "track_id": 1,
+              "gt_timestamp": 7.88,
+              "predicted_timestamp": 7.893,
+              "absolute_time_error_s": 0.0129999999999999,
+              "line_coordinate_error_px": 1.0
+            },
+            {
+              "gt_index": 1,
+              "prediction_index": 1,
+              "gt_id": 2,
+              "track_id": 2,
+              "gt_timestamp": 10.12,
+              "predicted_timestamp": 10.119,
+              "absolute_time_error_s": 0.0009999999999994458,
+              "line_coordinate_error_px": 1.0
+            },
+            {
+              "gt_index": 2,
+              "prediction_index": 2,
+              "gt_id": 3,
+              "track_id": 3,
+              "gt_timestamp": 12.34,
+              "predicted_timestamp": 12.34,
+              "absolute_time_error_s": 0.0,
+              "line_coordinate_error_px": 1.0
+            },
+            {
+              "gt_index": 3,
+              "prediction_index": 3,
+              "gt_id": 4,
+              "track_id": 4,
+              "gt_timestamp": 14.54,
+              "predicted_timestamp": 14.526,
+              "absolute_time_error_s": 0.013999999999999346,
+              "line_coordinate_error_px": 1.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 7.0
+        },
+        "assigned_boxes": {
+          "image_count": 16,
+          "gt_count": 44,
+          "prediction_count": 43,
+          "tp": 42,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9767441860465116,
+          "recall": 0.9545454545454546,
+          "f1": 0.9655172413793104,
+          "map50": 0.9451991710798988,
+          "map50_95": 0.7999687751400268
+        },
+        "sampled_tracking": {
+          "mota": 0.9318181818181818,
+          "idf1": 0.9655172413793104,
+          "hota": 0.8678291910081596,
+          "id_switches": 0,
+          "sampled_frame_count": 16,
+          "gt_detections": 44,
+          "predicted_detections": 43,
+          "gt_identities": 4,
+          "predicted_identities": 5,
+          "clear_tp": 42,
+          "clear_fp": 1,
+          "clear_fn": 2,
+          "id_tp": 42,
+          "id_fp": 1,
+          "id_fn": 2,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      },
+      "train": {
+        "detection": {
+          "image_count": 6,
+          "gt_count": 24,
+          "prediction_count": 24,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "map50": 1.0,
+          "map50_95": 0.8527459610509547,
+          "frame_indices": [
+            0,
+            90,
+            120,
+            150,
+            180,
+            210
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 1,
+          "predicted_count": 1,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 1,
+              "track_id": 1,
+              "gt_timestamp": 7.88,
+              "predicted_timestamp": 7.893,
+              "absolute_time_error_s": 0.0129999999999999,
+              "line_coordinate_error_px": 1.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 13.0
+        },
+        "assigned_boxes": {
+          "image_count": 6,
+          "gt_count": 24,
+          "prediction_count": 24,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "map50": 1.0,
+          "map50_95": 0.8527459610509547
+        },
+        "sampled_tracking": {
+          "mota": 1.0,
+          "idf1": 1.0,
+          "hota": 0.9281090029333718,
+          "id_switches": 0,
+          "sampled_frame_count": 6,
+          "gt_detections": 24,
+          "predicted_detections": 24,
+          "gt_identities": 4,
+          "predicted_identities": 4,
+          "clear_tp": 24,
+          "clear_fp": 0,
+          "clear_fn": 0,
+          "id_tp": 24,
+          "id_fp": 0,
+          "id_fn": 0,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      },
+      "validation": {
+        "detection": {
+          "image_count": 3,
+          "gt_count": 11,
+          "prediction_count": 11,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "map50": 1.0,
+          "map50_95": 0.8544554455445544,
+          "frame_indices": [
+            250,
+            275,
+            300
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 2,
+          "predicted_count": 2,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 2,
+              "track_id": 2,
+              "gt_timestamp": 10.12,
+              "predicted_timestamp": 10.119,
+              "absolute_time_error_s": 0.0009999999999994458,
+              "line_coordinate_error_px": 1.0
+            },
+            {
+              "gt_index": 1,
+              "prediction_index": 1,
+              "gt_id": 3,
+              "track_id": 3,
+              "gt_timestamp": 12.34,
+              "predicted_timestamp": 12.34,
+              "absolute_time_error_s": 0.0,
+              "line_coordinate_error_px": 1.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 0.5
+        },
+        "assigned_boxes": {
+          "image_count": 3,
+          "gt_count": 11,
+          "prediction_count": 11,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "map50": 1.0,
+          "map50_95": 0.8544554455445544
+        },
+        "sampled_tracking": {
+          "mota": 1.0,
+          "idf1": 1.0,
+          "hota": 0.9197392384964438,
+          "id_switches": 0,
+          "sampled_frame_count": 3,
+          "gt_detections": 11,
+          "predicted_detections": 11,
+          "gt_identities": 4,
+          "predicted_identities": 4,
+          "clear_tp": 11,
+          "clear_fp": 0,
+          "clear_fn": 0,
+          "id_tp": 11,
+          "id_fp": 0,
+          "id_fn": 0,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      },
+      "test": {
+        "detection": {
+          "image_count": 7,
+          "gt_count": 9,
+          "prediction_count": 8,
+          "tp": 7,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.875,
+          "recall": 0.7777777777777778,
+          "f1": 0.8235294117647058,
+          "map50": 0.7586633663366337,
+          "map50_95": 0.6326980198019803,
+          "frame_indices": [
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 1,
+          "predicted_count": 1,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 4,
+              "track_id": 4,
+              "gt_timestamp": 14.54,
+              "predicted_timestamp": 14.526,
+              "absolute_time_error_s": 0.013999999999999346,
+              "line_coordinate_error_px": 1.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 14.0
+        },
+        "assigned_boxes": {
+          "image_count": 7,
+          "gt_count": 9,
+          "prediction_count": 8,
+          "tp": 7,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.875,
+          "recall": 0.7777777777777778,
+          "f1": 0.8235294117647058,
+          "map50": 0.7586633663366337,
+          "map50_95": 0.6326980198019803
+        },
+        "sampled_tracking": {
+          "mota": 0.6666666666666666,
+          "idf1": 0.8235294117647058,
+          "hota": 0.719993929992693,
+          "id_switches": 0,
+          "sampled_frame_count": 7,
+          "gt_detections": 9,
+          "predicted_detections": 8,
+          "gt_identities": 3,
+          "predicted_identities": 3,
+          "clear_tp": 7,
+          "clear_fp": 1,
+          "clear_fn": 2,
+          "id_tp": 7,
+          "id_fp": 1,
+          "id_fn": 2,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      }
+    },
+    "hl_p4": {
+      "log_name": "run-02-2core.txt",
+      "log_sha256": "56ffb2eaad03904ccb507de7e4934e3695e8a41a3c4867c7e9932cb02ea0b978",
+      "frame_count": 104,
+      "candidates": 300,
+      "predictions": [
+        {
+          "track_id": 1,
+          "frame_index": 200,
+          "timestamp": 7.893,
+          "confirmed_at": 8.0,
+          "count": 1,
+          "direction": 1,
+          "point": [
+            652.8,
+            584
+          ]
+        },
+        {
+          "track_id": 2,
+          "frame_index": 255,
+          "timestamp": 10.119,
+          "confirmed_at": 10.2,
+          "count": 2,
+          "direction": 1,
+          "point": [
+            652.8,
+            584
+          ]
+        },
+        {
+          "track_id": 3,
+          "frame_index": 310,
+          "timestamp": 12.34,
+          "confirmed_at": 12.4,
+          "count": 3,
+          "direction": 1,
+          "point": [
+            652.8,
+            584
+          ]
+        },
+        {
+          "track_id": 4,
+          "frame_index": 365,
+          "timestamp": 14.526,
+          "confirmed_at": 14.6,
+          "count": 4,
+          "direction": 1,
+          "point": [
+            652.8,
+            584
+          ]
+        }
+      ],
+      "all": {
+        "detection": {
+          "image_count": 16,
+          "gt_count": 44,
+          "prediction_count": 43,
+          "tp": 42,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9767441860465116,
+          "recall": 0.9545454545454546,
+          "f1": 0.9655172413793104,
+          "map50": 0.9451991710798988,
+          "map50_95": 0.7999687751400268,
+          "frame_indices": [
+            0,
+            90,
+            120,
+            150,
+            180,
+            210,
+            250,
+            275,
+            300,
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 4,
+          "predicted_count": 4,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 1,
+              "track_id": 1,
+              "gt_timestamp": 7.88,
+              "predicted_timestamp": 7.893,
+              "absolute_time_error_s": 0.0129999999999999,
+              "line_coordinate_error_px": 1.0
+            },
+            {
+              "gt_index": 1,
+              "prediction_index": 1,
+              "gt_id": 2,
+              "track_id": 2,
+              "gt_timestamp": 10.12,
+              "predicted_timestamp": 10.119,
+              "absolute_time_error_s": 0.0009999999999994458,
+              "line_coordinate_error_px": 1.0
+            },
+            {
+              "gt_index": 2,
+              "prediction_index": 2,
+              "gt_id": 3,
+              "track_id": 3,
+              "gt_timestamp": 12.34,
+              "predicted_timestamp": 12.34,
+              "absolute_time_error_s": 0.0,
+              "line_coordinate_error_px": 1.0
+            },
+            {
+              "gt_index": 3,
+              "prediction_index": 3,
+              "gt_id": 4,
+              "track_id": 4,
+              "gt_timestamp": 14.54,
+              "predicted_timestamp": 14.526,
+              "absolute_time_error_s": 0.013999999999999346,
+              "line_coordinate_error_px": 1.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 7.0
+        },
+        "assigned_boxes": {
+          "image_count": 16,
+          "gt_count": 44,
+          "prediction_count": 43,
+          "tp": 42,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9767441860465116,
+          "recall": 0.9545454545454546,
+          "f1": 0.9655172413793104,
+          "map50": 0.9451991710798988,
+          "map50_95": 0.7999687751400268
+        },
+        "sampled_tracking": {
+          "mota": 0.9318181818181818,
+          "idf1": 0.9655172413793104,
+          "hota": 0.8678291910081596,
+          "id_switches": 0,
+          "sampled_frame_count": 16,
+          "gt_detections": 44,
+          "predicted_detections": 43,
+          "gt_identities": 4,
+          "predicted_identities": 5,
+          "clear_tp": 42,
+          "clear_fp": 1,
+          "clear_fn": 2,
+          "id_tp": 42,
+          "id_fp": 1,
+          "id_fn": 2,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      },
+      "train": {
+        "detection": {
+          "image_count": 6,
+          "gt_count": 24,
+          "prediction_count": 24,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "map50": 1.0,
+          "map50_95": 0.8527459610509547,
+          "frame_indices": [
+            0,
+            90,
+            120,
+            150,
+            180,
+            210
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 1,
+          "predicted_count": 1,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 1,
+              "track_id": 1,
+              "gt_timestamp": 7.88,
+              "predicted_timestamp": 7.893,
+              "absolute_time_error_s": 0.0129999999999999,
+              "line_coordinate_error_px": 1.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 13.0
+        },
+        "assigned_boxes": {
+          "image_count": 6,
+          "gt_count": 24,
+          "prediction_count": 24,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "map50": 1.0,
+          "map50_95": 0.8527459610509547
+        },
+        "sampled_tracking": {
+          "mota": 1.0,
+          "idf1": 1.0,
+          "hota": 0.9281090029333718,
+          "id_switches": 0,
+          "sampled_frame_count": 6,
+          "gt_detections": 24,
+          "predicted_detections": 24,
+          "gt_identities": 4,
+          "predicted_identities": 4,
+          "clear_tp": 24,
+          "clear_fp": 0,
+          "clear_fn": 0,
+          "id_tp": 24,
+          "id_fp": 0,
+          "id_fn": 0,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      },
+      "validation": {
+        "detection": {
+          "image_count": 3,
+          "gt_count": 11,
+          "prediction_count": 11,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "map50": 1.0,
+          "map50_95": 0.8544554455445544,
+          "frame_indices": [
+            250,
+            275,
+            300
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 2,
+          "predicted_count": 2,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 2,
+              "track_id": 2,
+              "gt_timestamp": 10.12,
+              "predicted_timestamp": 10.119,
+              "absolute_time_error_s": 0.0009999999999994458,
+              "line_coordinate_error_px": 1.0
+            },
+            {
+              "gt_index": 1,
+              "prediction_index": 1,
+              "gt_id": 3,
+              "track_id": 3,
+              "gt_timestamp": 12.34,
+              "predicted_timestamp": 12.34,
+              "absolute_time_error_s": 0.0,
+              "line_coordinate_error_px": 1.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 0.5
+        },
+        "assigned_boxes": {
+          "image_count": 3,
+          "gt_count": 11,
+          "prediction_count": 11,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "map50": 1.0,
+          "map50_95": 0.8544554455445544
+        },
+        "sampled_tracking": {
+          "mota": 1.0,
+          "idf1": 1.0,
+          "hota": 0.9197392384964438,
+          "id_switches": 0,
+          "sampled_frame_count": 3,
+          "gt_detections": 11,
+          "predicted_detections": 11,
+          "gt_identities": 4,
+          "predicted_identities": 4,
+          "clear_tp": 11,
+          "clear_fp": 0,
+          "clear_fn": 0,
+          "id_tp": 11,
+          "id_fp": 0,
+          "id_fn": 0,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      },
+      "test": {
+        "detection": {
+          "image_count": 7,
+          "gt_count": 9,
+          "prediction_count": 8,
+          "tp": 7,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.875,
+          "recall": 0.7777777777777778,
+          "f1": 0.8235294117647058,
+          "map50": 0.7586633663366337,
+          "map50_95": 0.6326980198019803,
+          "frame_indices": [
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ]
+        },
+        "counting": {
+          "ground_truth_count": 1,
+          "predicted_count": 1,
+          "absolute_error": 0,
+          "relative_error": 0.0,
+          "relative_error_percent": 0.0,
+          "net_count_agreement": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "duplicate_count": 0,
+          "missed_count": 0,
+          "false_count": 0,
+          "duplicate_rate_per_gt": 0.0,
+          "missed_rate_per_gt": 0.0,
+          "false_rate_per_gt": 0.0,
+          "event_error_rate_per_gt": 0.0,
+          "matching": {
+            "method": "maximum-cardinality then minimum-cost Hungarian one-to-one",
+            "time_tolerance_s": 0.25,
+            "line_coordinate_tolerance_px": 80.0,
+            "normal_axis_tolerance_px": 80.0,
+            "time_definition": "geometric crossing timestamp, not confirmed_at",
+            "duplicate_definition": "Unmatched prediction eligible for an already matched GT; an operational event-level classification, not proof of physical identity."
+          },
+          "matches": [
+            {
+              "gt_index": 0,
+              "prediction_index": 0,
+              "gt_id": 4,
+              "track_id": 4,
+              "gt_timestamp": 14.54,
+              "predicted_timestamp": 14.526,
+              "absolute_time_error_s": 0.013999999999999346,
+              "line_coordinate_error_px": 1.0
+            }
+          ],
+          "duplicates": [],
+          "false_events": [],
+          "missed_events": [],
+          "warning": "Net count agreement can conceal equal numbers of false and missed events. Event F1 and all error counts must be reported alongside it.",
+          "status": "evaluated",
+          "matched_time_mae_ms": 14.0
+        },
+        "assigned_boxes": {
+          "image_count": 7,
+          "gt_count": 9,
+          "prediction_count": 8,
+          "tp": 7,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.875,
+          "recall": 0.7777777777777778,
+          "f1": 0.8235294117647058,
+          "map50": 0.7586633663366337,
+          "map50_95": 0.6326980198019803
+        },
+        "sampled_tracking": {
+          "mota": 0.6666666666666666,
+          "idf1": 0.8235294117647058,
+          "hota": 0.719993929992693,
+          "id_switches": 0,
+          "sampled_frame_count": 7,
+          "gt_detections": 9,
+          "predicted_detections": 8,
+          "gt_identities": 3,
+          "predicted_identities": 3,
+          "clear_tp": 7,
+          "clear_fp": 1,
+          "clear_fn": 2,
+          "id_tp": 7,
+          "id_fp": 1,
+          "id_fn": 2,
+          "implementation": {
+            "package": "trackeval",
+            "version": "1.3.0",
+            "license": "MIT",
+            "distribution_repository": "https://github.com/kovalp/TrackEval",
+            "algorithm_reference": "https://github.com/JonathonLuiten/TrackEval"
+          },
+          "output_policy": "All emitted tracks are evaluated, including unobserved prediction boxes; none are interpolated at unlabeled instants.",
+          "scope_warning": "Computed only at the manually labeled sample instants, with intervening frames omitted. Transient misses, ID changes and fragments between samples are unobservable. These diagnostic values are not full-video MOTA/IDF1/HOTA or independent-video validation."
+        }
+      }
+    }
+  },
+  "same_outputs_between_chips": {
+    "dense4": true,
+    "hl": true
+  }
+}

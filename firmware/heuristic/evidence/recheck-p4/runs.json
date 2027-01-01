@@ -1,0 +1,42 @@
+{
+  "emulator_version": "esp-emu 1.7.0",
+  "emulator_sha256": "a79aefaed92c1944943a534736f97fd2a564ebf495db16fe4dfb9c1b150f4aba",
+  "host_cpu": "AMD EPYC 9V74 80-Core Processor",
+  "host_os": "Linux",
+  "host_arch": "x86_64",
+  "order": "2",
+  "workers_meaning": "CNN execution workers. Both runs boot the dual-core P4.",
+  "host_scope": "Linux perf_counter_ns around the emulator process, including boot, UART and exit.",
+  "app_sha256": "09644c4de242371d7bc910cd0ebce3dc61ec2a10897e3e36fbef800f6e192f7a",
+  "app_bytes": 202544,
+  "source_tensor_sha256": "313b1bad7b1d8254fbd19329f74b148ecb35dec8934b3490833fe3e4f16d6657",
+  "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
+  "runs": [
+    {
+      "sequence": 1,
+      "workers": 2,
+      "log": "run-01-2core.txt",
+      "command": [
+        "esp-emu",
+        "--chip",
+        "esp32p4",
+        "--firmware",
+        "build/replay-2.bin",
+        "--psram-size",
+        "32M",
+        "--timeout",
+        "3600s",
+        "--exit-on",
+        "P4_RUN_FINISHED",
+        "--fail-text",
+        "Rebooting..."
+      ],
+      "image_sha256": "6a43961c12837a4d1ee9617db16eff7b5132f75d9df04099b6a7d4ba200a25c7",
+      "log_sha256": "f803a43ba5086f5296801cb817af8c1e222d17d03a390860d15216a2989ab2ee",
+      "host_wall_ns": 78954116658,
+      "user_s": 78.155161,
+      "system_s": 0.285587,
+      "host_peak_rss_kib": 143232
+    }
+  ]
+}

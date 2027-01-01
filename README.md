@@ -1,6 +1,42 @@
 # Bottle Line Counter
 
-**4,422バイトのCNNで、製造ラインを流れる透明なボトルを検出します。** ボトルをIDで追跡し、検出枠の中心が黄色い計測線を右から左へ通過したときに1本だけ加算します。モデルと素材を用意すれば、GPUもインターネット接続も不要です。
+製造ラインの透明なボトルを1本ずつ検出し、IDを付けて追跡します。ボトルの中心が計測線を右から左へ通過すると、対応するIDを1回だけ数えます。モデルと映像を用意すれば、GPUもインターネット接続も不要です。
+
+**[Heuristic Learning版](firmware/heuristic/)を追加しました。** 固定カメラで赤いキャップと透明なボトルの口を見分ける規則を学習し、整数演算だけで検出・追跡・計数します。従来の4,422バイトのCNN（Dense4）も引き続き利用できます。
+
+[比較動画を見る](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-dense4-vs-hl.mp4) · [単一Cファイル 4,596 B](firmware/heuristic/bottle-hl5k.c) · [実行用ZIP](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-hl5k-esp32-v0.1.0.zip) · [学習方法・測定条件・再現手順](firmware/heuristic/) · [リリース](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/heuristic-v0.1.0)
+
+## ESP32で2つの方式を比較する
+
+EspressifのESP Emulator v1.7.0で、同じ実写104枚を2コアで処理しました。画像のマッピングから検出・追跡・計数、マッピング解放までの**1枚あたりの平均仮想処理時間**です。撮影、動画復号、切り出し、縮小、描画、ログ出力は含みません。実機の速度は未測定です。
+
+| エミュレーター | Dense4 | Heuristic Learning | 処理時間の比 | 計数結果 |
+|---|---:|---:|---:|---:|
+| ESP32-S3・240 MHz | 65.978 ms | **0.2574 ms** | 256.3倍 | 両方式とも4/4本 |
+| ESP32-P4・400 MHz | 39.504 ms | **0.1539 ms** | 256.7倍 | 両方式とも4/4本 |
+
+[![同一のS3実行映像を比較。上がDense4、下が整数演算のHeuristic Learning。計測線を通過した2本目を両方式が加算する](docs/images/heuristic.webp)](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-dense4-vs-hl.mp4)
+
+[比較動画の全編（縦型MP4・20.68秒）](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-dense4-vs-hl.mp4) · [1,664件の計測値](firmware/heuristic/evidence/timing.csv) · [精度の内訳](firmware/heuristic/evidence/accuracy.json) · [テストと再集計](https://github.com/tsuyoshi-otake/bottle-line-counter/actions/workflows/heuristic.yml)
+
+上段がDense4、下段がHeuristic Learningです。同じ映像を毎秒5枚ずつ処理したため、両方式で2本目の計数が確定するのは同じ10.20秒です。映像は [Capping machine in action](https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm)（Work With Sounds / La Fonderie、[CC BY 3.0](VIDEO_CREDITS.md)）に測定結果を重ね、縮小・抜粋しました。
+
+### 何を学習したか
+
+[Heuristic Learningの記事](https://trinkle23897.github.io/beating-neural-nets/)を参考に、画面右の透明なボトルの口は **6,144組の候補から学習した16組の画素の明暗差** で判定します。画面左は装着後の赤いキャップを探します。この2つを別コアで処理し、検出枠を統合してIDを付けます。中心が元映像のx=652.8 pxを越えて左側の判定域まで進んだとき、1本を加算します。
+
+- [判定表](firmware/heuristic/rules.h) は96 B。実測した分割版の機械語・定数・2コア制御は [S3で1,460 B](firmware/heuristic/evidence/s3/size.json)、[P4で1,540 B](firmware/heuristic/evidence/p4/size.json)。SDK、OS、画像入出力と作業RAMは別です。Dense4の4,422 Bは配布モデル単体です。
+- [単一のCソース](firmware/heuristic/bottle-hl5k.c) はコメントと判定表込みで4,596 B。両機種向けにコンパイル済みです。解析と計測の詳細は [実験レポート](firmware/heuristic/) にあります。
+
+### この結果を適用できる範囲
+
+実写は同一ラインの録画1本です。4件の通過はいずれも一対一に一致し、重複と見逃しは0件でした。学習・検証区間を含む注釈16枚・44枠で、ID付き検出枠のF1はDense4が0.916、新方式が0.966。規則選択に使わなかった後半7枚・9枠に限ると0.714と0.824です。後半の通過は1本で、前半と同じ個体が映ります。
+
+**キャップの色やカメラ位置が変わる設備では再検証が必要です。** 同じ映像を白黒に加工したPC試験ではDense4が4本、新方式が0本でした。縮小画像を下に16 pxずらすと両方式が4本すべてを見逃しました。[加工試験の結果](firmware/heuristic/evidence/host-checks/stress.json)
+
+## Dense4のデモと使い方
+
+以下は4,422バイトのCNNで動く従来版です。PC用ダッシュボードもこちらを使用します。
 
 [スマホで縦動画を見る](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb-mobile.mp4) · [原映像との比較動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/v0.3.0/bottle-line-counter-5kb.mp4) · [学習済みモデル](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/v0.3.0)
 
@@ -12,7 +48,7 @@
 
 > **評価の範囲**　この20.68秒の映像では正解の通過4件と推定4件がすべて一致しました。同じ録画の一部を学習と校正に使った、固定カメラ向けの適応デモです。他工場の静止画8枚では正解90枠のうち検出できたものは0枠でした。実ラインでの99%精度は未確認です。
 
-## どこで1本と数えるのか
+## Dense4のPC版はどこで1本と数えるのか
 
 下の3コマは、**同じボトル（ID 12）** を追った実際の処理済み映像です。枠の中の白い四角は判定に使う中心点、黄色が計測線、左右の細い白線が判定を保留する範囲です。ボトルの先端や枠の端が線に触れても、まだ加算しません。
 
@@ -52,7 +88,7 @@
 
 [tiny-vision](https://github.com/tsuyoshi-otake/tiny-vision) を参考に、ASCII文字の累乗を64ビットで意図的にオーバーフローさせ、3×3のフィルターを生成する [Power8](src/detection/tiny5k_codec.py) も実装しました。検証区間の正解2件に対してPower8は3件、Dense4は2件と判定したため、デモにはDense4を採用しました。
 
-## ESP32-S3とESP32-P4を比較する
+## Dense4でESP32-S3とESP32-P4を比較する
 
 **同じ4,422バイトのモデルで、ESP32-S3は15.16 FPS、ESP32-P4は25.31 FPSでした。** EspressifのESP Emulator v1.7.0で、画像の読み込みから検出・追跡・計数までの仮想時間を測りました。実機やカメラの速度は未測定です。
 

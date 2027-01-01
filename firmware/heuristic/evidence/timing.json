@@ -1,0 +1,95 @@
+{
+  "measurement": "esp_timer_get_time; mean of mapping through count including unmap. Excludes logging, boot, model loading, video decoding and ROI preparation. No claim about camera/physical board FPS. Dense4 uses the matched ABBA reference, with a new byte-identical two-worker run on each chip.",
+  "s3": {
+    "flash_bytes": 1460,
+    "source_bytes": 4664,
+    "bss_bytes": 2936,
+    "app_bytes": 148112,
+    "dense4": {
+      "1": {
+        "n": 208,
+        "mean_us": 130989.22115384616,
+        "p95_us": 131073,
+        "max_us": 131090,
+        "simulated_fps": 7.634215939229879,
+        "host_mean_process_s": 33.825912917
+      },
+      "2": {
+        "n": 208,
+        "mean_us": 65978.23076923077,
+        "p95_us": 66068,
+        "max_us": 66099,
+        "simulated_fps": 15.156514328152527,
+        "host_mean_process_s": 32.032868403
+      }
+    },
+    "hl": {
+      "1": {
+        "n": 208,
+        "mean_us": 330.08653846153845,
+        "p95_us": 339,
+        "max_us": 340,
+        "simulated_fps": 3029.508578752658,
+        "host_mean_process_s": 0.416875379
+      },
+      "2": {
+        "n": 208,
+        "mean_us": 257.4230769230769,
+        "p95_us": 266,
+        "max_us": 268,
+        "simulated_fps": 3884.6556103391604,
+        "host_mean_process_s": 0.507080591
+      }
+    },
+    "speedups": {
+      "1": 396.8329692097061,
+      "2": 256.3027043179441
+    }
+  },
+  "p4": {
+    "flash_bytes": 1540,
+    "source_bytes": 4664,
+    "bss_bytes": 2936,
+    "app_bytes": 171696,
+    "dense4": {
+      "1": {
+        "n": 208,
+        "mean_us": 78397.68269230769,
+        "p95_us": 78417,
+        "max_us": 78423,
+        "simulated_fps": 12.755479060838606,
+        "host_mean_process_s": 74.0513894085
+      },
+      "2": {
+        "n": 208,
+        "mean_us": 39504.028846153844,
+        "p95_us": 39526,
+        "max_us": 39529,
+        "simulated_fps": 25.313873779670477,
+        "host_mean_process_s": 76.6934459015
+      }
+    },
+    "hl": {
+      "1": {
+        "n": 208,
+        "mean_us": 200.78846153846155,
+        "p95_us": 206,
+        "max_us": 207,
+        "simulated_fps": 4980.365865338569,
+        "host_mean_process_s": 0.7606279565
+      },
+      "2": {
+        "n": 208,
+        "mean_us": 153.8846153846154,
+        "p95_us": 159,
+        "max_us": 160,
+        "simulated_fps": 6498.375406148462,
+        "host_mean_process_s": 1.13275164
+      }
+    },
+    "speedups": {
+      "1": 390.4491428024135,
+      "2": 256.71200949762556
+    }
+  }
+}

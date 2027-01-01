@@ -1069,6 +1069,95 @@
       "flash_image_sha256": "1c2dac2e020e3beaf6fc49c5c82b51bb2e1437ee0f5284d4f748f6280492e8d9",
       "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
       "rgb_sha256": "313b1bad7b1d8254fbd19329f74b148ecb35dec8934b3490833fe3e4f16d6657"
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "CC-BY-3.0",
+      "author": "Work With Sounds / La Fonderie",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-02",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "path": "docs/images/heuristic.webp",
+      "kind": "demo_preview",
+      "sha256": "c30abf204227d502dad0dc0f774612a2c0a5c0a62ff9bed4b5db226a0a65a7ff",
+      "bytes": 483100,
+      "parent_source_sha256": "bde2f6f2cbdb5ad2c8986d40965d99953e6d39fe8ca4356fa2e2b3e39f4148d7",
+      "modifications": "Animated preview of the dual-method demo, 7.0–11.4 s, reduced to 396x704 at 5 Hz.",
+      "release_tag": "heuristic-v0.1.0",
+      "uart_sha256": "75ac0c038711aed5cf1fe170b56b8348e246940e356660fcda82d813f41e75b9",
+      "baseline_sha256": "04451293ca215fff023d55d76d0fdc7f4fcaf03bdf23a422ef59f3f17a11fa2c"
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "CC-BY-3.0",
+      "author": "Work With Sounds / La Fonderie",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "acquired_date": "2027-01-02",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications"
+      ],
+      "path": "demo/heuristic-v0.1.0/bottle-dense4-vs-hl.mp4",
+      "kind": "video_demo",
+      "sha256": "bde2f6f2cbdb5ad2c8986d40965d99953e6d39fe8ca4356fa2e2b3e39f4148d7",
+      "bytes": 6647725,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "modifications": "Silent H.264 at 1080x1920. Two synchronized views of 104 sampled frames at 5 Hz with ESP32-S3 Dense4 and integer heuristic detections, IDs, counts and both simulated average timings.",
+      "release_tag": "heuristic-v0.1.0",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-dense4-vs-hl.mp4",
+      "uart_sha256": "75ac0c038711aed5cf1fe170b56b8348e246940e356660fcda82d813f41e75b9",
+      "baseline_sha256": "04451293ca215fff023d55d76d0fdc7f4fcaf03bdf23a422ef59f3f17a11fa2c"
+    },
+    {
+      "source_id": "capping",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm",
+      "license": "Multiple, see licenses/ in the ZIP",
+      "author": "Tsuyoshi Otake (code and models), Work With Sounds / La Fonderie (video and frames), ESP-IDF and linked library authors",
+      "license_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/heuristic-v0.1.0/THIRD_PARTY_LICENSES.md",
+      "acquired_date": "2027-01-02",
+      "use_conditions": [
+        "Attribute title, Work With Sounds / La Fonderie, source and CC BY 3.0 URL",
+        "Indicate crops, overlays, annotation and other modifications",
+        "Retain project and component notices and see licenses/ in the ZIP"
+      ],
+      "path": "demo/heuristic-v0.1.0/bottle-hl5k-esp32-v0.1.0.zip",
+      "kind": "firmware_replay_archive",
+      "sha256": "c90cc202d9ec3b19b05274fa907eb51e956cb33de5f65f49e75b733864d86764",
+      "bytes": 39328854,
+      "parent_source_sha256": "eb8fc5e99ef515dfbceef74e59d533b696a4d735607c32295519a567b9ab2088",
+      "modifications": "Original video, annotations, 104 RGB crops, annotated MP4, code, learned rules, model, verified emulator image parts and logs for ESP32-S3 and ESP32-P4. See SHA256SUMS inside the ZIP for individual files.",
+      "release_tag": "heuristic-v0.1.0",
+      "download_url": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-hl5k-esp32-v0.1.0.zip",
+      "frame_license": "CC-BY-3.0",
+      "frame_license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "model_license": "MIT",
+      "model_sha256": "39c3cba5384c40cdc51902c86a3ba7b52a10369512a088c437ce8d073f6c6150",
+      "rgb_sha256": "313b1bad7b1d8254fbd19329f74b148ecb35dec8934b3490833fe3e4f16d6657",
+      "rules_sha256": "3aca264b18d6ba2131de3a7cfaf9f7858eaccce98a104e57b7830d056ef28813",
+      "single_c_sha256": "cfc512c73f661d5e246161cf65cfc4af3de97d0add67c8da59e6e5a31b176248",
+      "flash_sha256": {
+        "hl_s3": {
+          "1": "63dffdab7321d240b22dd456a65892297ee4f4ada16272cc3f7dc1e876dbbb64",
+          "2": "953db9f3810e2e39a795682e23baf302c8c6993aa41b438f90449d02ba9f9de5"
+        },
+        "hl_p4": {
+          "1": "dae4048fa0146e179232ea46b61e6c9b5011953d9fd5df3aca260f2c00880a2c",
+          "2": "f18de1cb9296a6d24a3a51e54991ad1e87070331605b9e8ba212566b50a7275e"
+        },
+        "dense4_s3": {
+          "1": "d2724903f1dc0f4e66f8fbfcf0374a80c28658636054150c76ba7eca89168693",
+          "2": "1c2dac2e020e3beaf6fc49c5c82b51bb2e1437ee0f5284d4f748f6280492e8d9"
+        },
+        "dense4_p4": {
+          "1": "2c0a3792810fd7fb8b2232ab0bee8277f80669c104115df4ff48333a1669cb21",
+          "2": "6a43961c12837a4d1ee9617db16eff7b5132f75d9df04099b6a7d4ba200a25c7"
+        }
+      }
     }
   ]
 }

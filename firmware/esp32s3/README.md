@@ -8,6 +8,12 @@
 
 [MP4を開く（20.68秒・音声なし）](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0/bottle-esp32s3-demo.mp4) · [リリースの全ファイル](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/esp32s3-v0.1.0) · [処理ログ](evidence/run-02-2core.txt) · [全416枚の計測値](evidence/samples.csv) · [GitHub Actionsで再実行](https://github.com/tsuyoshi-otake/bottle-line-counter/actions/workflows/esp32s3-replay.yml)
 
+### Heuristic Learningとの比較
+
+同じ104枚を使った2コアの平均仮想処理時間は、Dense4の **65.978 ms/枚** に対し、整数演算のHeuristic Learning版は **0.257 ms/枚** でした。両方式とも4本を計数しました。新方式は固定位置と赤いキャップに依存し、白黒に加工した映像をPCで試すと4本すべてを見逃しました。以下の手順はDense4用です。
+
+[両機種の比較と再現手順](../heuristic/) · [S3での比較動画](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-dense4-vs-hl.mp4) · [Heuristic Learning版の実行用ZIP](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/heuristic-v0.1.0/bottle-hl5k-esp32-v0.1.0.zip)
+
 ## 準備
 
 Linux x86-64向けの例です。空の作業ディレクトリで [ESP Emulator v1.7.0](https://github.com/espressif/esp-emulator/releases/tag/v1.7.0) を取得し、公開アーカイブのハッシュを検証します。以下は同じBashのシェルで順に実行します。ほかのOSでは対応する配布ファイルを使い、`esp-emu` をPATHに追加してください。自動計測スクリプトはLinux用です。
