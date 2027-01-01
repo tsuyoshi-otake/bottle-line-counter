@@ -1,0 +1,87 @@
+name: ESP32-S3 replay
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/esp32s3-replay.yml']
+  workflow_dispatch:
+    inputs:
+      order:
+        description: '2 runs one replay. 1221 benchmarks both worker counts twice.'
+        type: choice
+        options: ['2', '1221']
+        default: '2'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-tiny5k.txt
+      - name: Verify the public video, ZIP and both measured firmware images
+        run: |
+          set -euo pipefail
+          cd firmware/esp32s3
+          base=https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0
+          for asset in esp32s3-replay-v0.1.0.zip bottle-esp32s3-demo.mp4 SHA256SUMS; do
+            curl --retry 3 -fsSL "$base/$asset" -o "$asset"
+          done
+          sha256sum -c SHA256SUMS
+          echo 'd0f2bf750d2144278719031afda035b2f937545170cd0a5a1ddc921a2017258e  bottle-esp32s3-demo.mp4' | sha256sum -c -
+          python unpack.py esp32s3-replay-v0.1.0.zip
+      - name: Get Espressif ESP Emulator 1.7.0 and verify its archive
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          emu=esp-emu-1.7.0-x86_64-unknown-linux-gnu
+          curl --retry 3 -fsSL "https://github.com/espressif/esp-emulator/releases/download/v1.7.0/$emu.tar.gz" -o "$emu.tar.gz"
+          echo "1f76d0a7857846cbbb5d2f0c2ab56bc1c3109097722e003b859b9c6b544dc95d  $emu.tar.gz" | sha256sum -c -
+          tar -xzf "$emu.tar.gz"
+          echo "$PWD/$emu" >> "$GITHUB_PATH"
+      - name: Run the published ESP32-S3 firmware against all 104 input images
+        working-directory: firmware/esp32s3
+        env:
+          ORDER: ${{ inputs.order || '2' }}
+        run: |
+          set -euo pipefail
+          [[ "$ORDER" == 2 || "$ORDER" == 1221 ]]
+          esp-emu --version
+          python benchmark.py --order "$ORDER" --out local-results
+          grep -ahE '^(DENSE4|WORKER|CROSS|INPUT|SOURCE|RESULT|MEMORY|S3_RUN_FINISHED)' local-results/run-*.txt
+      - name: Compare detections and crossings against native C and the original labels
+        run: |
+          set -euo pipefail
+          python -m pip install -q -r requirements-tiny5k.txt
+          cd firmware/esp32s3
+          gcc -O3 -Wall -Wextra -ffp-contract=fast host.c main/dense.c main/track.c -lm -o check
+          ./check > host.trace
+          python verify.py local-results --host host.trace --write
+          python verify.py local-results --host host.trace > /dev/null
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads(Path("local-results/summary.json").read_text())
+          score = report["evaluation_per_run"]
+          assert (score["tp"], score["fp"], score["fn"]) == (4, 0, 0)
+          assert report["candidates_per_run"] == 441 and report["same_reported_detections_and_events"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print("### ESP32-S3 v0.1.0 replay of the published image", file=out)
+              print("104 inputs. 441 reported detections and track assignments match ESP32-P4 v0.2.0. 4/4 events match the known recording. No physical hardware was timed.\n", file=out)
+              print("|CNN workers|Trials|Guest inference ms|Guest read-to-count ms|Guest FPS|vs P4 v0.2.0 (guest)|Host process FPS|", file=out)
+              print("|---:|---:|---:|---:|---:|---:|---:|", file=out)
+              for key, stats in report["by_workers"].items():
+                  infer = stats["guest"]["infer_us"]["mean"] / 1000
+                  total = stats["guest"]["total_us"]["mean"] / 1000
+                  gain = report['comparisons'][key]['guest_total_speedup']
+                  print(f"|{key}|{stats['runs']}|{infer:.3f}|{total:.3f}|{stats['guest_total_fps']:.3f}|{gain:.3f}x|{stats['host_fps']:.3f}|", file=out)
+          PY

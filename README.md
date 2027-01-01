@@ -70,7 +70,7 @@
 
 [![S3の実行結果。透明ボトルが計測線を越えるとIDの表示が緑に変わり、2本目を加算する](docs/images/esp32s3.webp)](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0/bottle-esp32s3-demo.mp4)
 
-[全編を見る（MP4・20.68秒）](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0/bottle-esp32s3-demo.mp4) · [S3のリリース](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/esp32s3-v0.1.0) · [計測ログと集計](firmware/esp32s3/evidence/) · [各通過時刻と再測定手順](firmware/esp32s3/README.md)
+[全編を見る（MP4・20.68秒）](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0/bottle-esp32s3-demo.mp4) · [S3のリリース](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/esp32s3-v0.1.0) · [計測ログと集計](firmware/esp32s3/evidence/) · [各通過時刻と再測定手順](firmware/esp32s3/README.md) · [GitHub Actionsで再実行](https://github.com/tsuyoshi-otake/bottle-line-counter/actions/workflows/esp32s3-replay.yml)
 
 動画は実写に2コアでの検出結果を重ね、元の時間軸で再生しています。映像は [Capping machine in action](https://commons.wikimedia.org/wiki/File:Capping_machine_in_action.webm)（Work With Sounds / La Fonderie、[CC BY 3.0](VIDEO_CREDITS.md)）を加工しました。
 

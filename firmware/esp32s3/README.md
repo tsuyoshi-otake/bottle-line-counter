@@ -6,7 +6,7 @@
 
 [![2コアでの検出結果。7.00秒から2本目の通過までのプレビュー](../../docs/images/esp32s3.webp)](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0/bottle-esp32s3-demo.mp4)
 
-[MP4を開く（20.68秒・音声なし）](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0/bottle-esp32s3-demo.mp4) · [リリースの全ファイル](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/esp32s3-v0.1.0) · [処理ログ](evidence/run-02-2core.txt) · [全416枚の計測値](evidence/samples.csv)
+[MP4を開く（20.68秒・音声なし）](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/download/esp32s3-v0.1.0/bottle-esp32s3-demo.mp4) · [リリースの全ファイル](https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/esp32s3-v0.1.0) · [処理ログ](evidence/run-02-2core.txt) · [全416枚の計測値](evidence/samples.csv) · [GitHub Actionsで再実行](https://github.com/tsuyoshi-otake/bottle-line-counter/actions/workflows/esp32s3-replay.yml)
 
 ## 準備
 
